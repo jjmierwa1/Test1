@@ -1,0 +1,158 @@
+﻿<%@ Master Language="VB" CodeFile="MasterPage.master.vb" Inherits="MasterPage" %>
+<%@ Register TagPrefix="oem" Namespace="OboutInc.EasyMenu_Pro" Assembly="obout_EasyMenu_Pro" %>
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" >
+
+<head id="Head1" runat="server">
+    <link rel="stylesheet" type="text/css" href="css/stylesheet.css" />
+    <link rel="stylesheet" type="text/css" href="css/niftyCorners.css"/>
+    <link rel="stylesheet" type="text/css" href="css/niftyPrint.css" media="print" />
+    <script type="text/javascript" src="css/nifty.js" ></script>
+    <script type="text/javascript" src="css/layout.js" ></script>
+
+     <meta http-equiv="X-UA-Compatible" content="IE=8" />
+      
+    <title>Frederick County Work Release System</title>
+</head>
+
+<script type="text/javascript">
+
+    function _OpenLink(thisURL){ 
+        window.open(thisURL,'Search1','toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=no,titlebar=0,top=50,left=100,width=800,height=500');
+    }
+
+    function _OpenMemo(thisURL) {
+        window.open(thisURL, 'Search2', 'toolbar=no,location=no,directories=no,status=no,menubar=yes,scrollbars=yes,resizable=yes,copyhistory=no,titlebar=0,top=50,left=20,width=1050,height=800');
+    }
+
+    function _OpenMemo2(thisURL) {
+        window.open(thisURL, 'Search3', 'toolbar=no,location=no,directories=no,status=no,menubar=yes,scrollbars=yes,resizable=yes,copyhistory=no,titlebar=0,top=50,left=20,width=1050,height=800');
+    }
+
+    function _OpenReport(thisURL){ window.open(thisURL,'Search4','toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars=yes,resizable=yes,copyhistory=no,titlebar=0,top=50,left=100,width=1000,height=1500');
+    }
+
+    function openpopup(targ) {
+        var newwindow = window.open(targ, 'Report5', 'menubar=yes,resizable=yes,toolbar=no,scrollbars=yes,left=0,top=0,width=1200,height=600')
+    }
+
+    function opendefn(targ) {
+        var newwindow = window.open(targ, 'Report6', 'menubar=no,resizable=no,toolbar=no,scrollbars=no,left=300,top=200,width=750,height=300')
+    }
+</script>
+
+
+
+
+<body>
+
+<form id="form1" runat="server">
+    <ajaxToolkit:ToolkitScriptManager ID="ToolkitScriptManager1" runat="server"></ajaxToolkit:ToolkitScriptManager>
+
+           <%-- <asp:Timer ID="KeepAliveTimer" runat="server"/>
+                <asp:UpdatePanel ID="upKeepAlive" runat="server">
+                    <Triggers>
+                        <asp:AsyncPostBackTrigger ControlID="KeepAliveTimer" />
+                    </Triggers>
+                    <ContentTemplate>
+                        <asp:Label ID="StatusLabel" runat="server" />
+                    </ContentTemplate>
+                </asp:UpdatePanel>--%>
+
+
+<div id="container">
+    
+    	    <div id="header">
+    	        <asp:Image ID="Image1" AlternateText="System Inventory" runat="server" /> 
+            </div>
+
+       
+       <div align="center">
+            <%--<table>
+                <tr>
+                    <td width="700px" align="center"><%--<cc2:myMenu ID="myMenu2" runat="server" />
+                    
+                    <oem:EasyMenu Position="Horizontal" StyleFolder="css/horizontal6" id="EasyMenuMain" runat="server" ShowEvent="Always" Width="700px" 
+                     CSSMenu="ParentMenu" CSSMenuItemContainer="ParentItemContainer"
+                    DataIdField="ID" DataTextField="InnerHtml" DataUrlField="Url" DataParentIdField="ParentId" EnableViewState="true" SubMenuPlaceHolderID="EasyMenuItemsContainer">
+                     <CommonSubMenuProperties Align="Under" Width="155" OffsetHorizontal="2" ShowEvent = "MouseOver" StyleFolder="styles/horizontal1" RepeatColumns="1" Position="Vertical"  />
+                     <CSSClassesCollection>
+                        <oem:CSSClasses ObjectType="OboutInc.EasyMenu_Pro.MenuItem" ComponentSubMenuCellOver="ParentItemSubMenuCellOver"
+	                        ComponentContentCell="ParentItemContentCell" Component="ParentItem" ComponentSubMenuCell="ParentItemSubMenuCell"
+	                        ComponentIconCellOver="ParentItemIconCellOver" ComponentIconCell="ParentItemIconCell"
+	                        ComponentOver="ParentItemOver" ComponentContentCellOver="ParentItemContentCellOver"></oem:CSSClasses>
+                        <oem:CSSClasses ObjectType="OboutInc.EasyMenu_Pro.MenuSeparator" ComponentSubMenuCellOver="ParentSeparatorSubMenuCellOver"
+	                        ComponentContentCell="ParentSeparatorContentCell" Component="ParentSeparator"
+	                        ComponentSubMenuCell="ParentSeparatorSubMenuCell" ComponentIconCellOver="ParentSeparatorIconCellOver"
+	                        ComponentIconCell="ParentSeparatorIconCell" ComponentOver="ParentSeparatorOver"
+	                        ComponentContentCellOver="ParentSeparatorContentCellOver"></oem:CSSClasses>
+                    </CSSClassesCollection>
+                    </oem:EasyMenu>
+                    <asp:PlaceHolder ID="EasyMenuItemsContainer" runat="server"></asp:PlaceHolder>
+                                        
+                                        
+                    
+                    
+                    </td>
+                </tr>
+            </table>
+
+           <br /><br />--%>
+
+           <table>
+               <tr>
+                   <td class="ui-corner-all" style="width:120px"><a href="AdLogin.aspx">Logout</a></td>
+                   <td style="width:5px"></td>
+                   <%--<td class="ui-corner-all" style="width:120px"><a href="Default2.aspx?menuid=14">Home</a></td>
+                   <td style="width:5px"></td>--%>
+                   <td class="ui-corner-all" style="width:120px"><a href="Default2.aspx?menuid=14">Inmate</a></td>
+                   <td style="width:5px"></td>
+                   <td class="ui-corner-all" style="width:120px"><a href="Default2.aspx?menuid=13">Reports</a></td>
+                   <td style="width:5px"></td>
+                   <td class="ui-corner-all" style="width:120px"><a href="Default2.aspx?menuid=3">Admin</a></td>
+               </tr>
+           </table>
+            
+       </div>
+        
+            <div id="content">
+            
+                    
+                            
+                        <table style="width: 1000px; height: 100%">
+            
+                            <tr>
+                                <td style="width: 1000px" valign="top" align="left">
+                                       
+                                                <asp:ContentPlaceHolder ID="MainPlaceHolder" runat="server">
+                                                </asp:ContentPlaceHolder>
+                                        
+                                </td>
+                            </tr>
+                        </table>      
+
+                  
+                  
+             </div>
+
+    
+            <div id="footer" align="center">
+       	      <p class="footerText"><asp:Label ID="Label2" runat="server"></asp:Label><br  />
+                                    Build Version <asp:Label ID="Label1" runat="server"></asp:Label>
+                     <asp:Panel ID="Panel1" runat="server">
+                     <br /> Copyright &#169; 2007 - <asp:Label ID="lblCurYear" runat="server"></asp:Label>
+                      </asp:Panel>
+                                       </p>
+            </div>
+        
+ </div>       
+    
+
+
+
+    </form>
+</body>
+</html>

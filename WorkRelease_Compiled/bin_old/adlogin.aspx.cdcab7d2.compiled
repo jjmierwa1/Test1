@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<preserve resultType="3" virtualPath="/PRD1/AdLogin.aspx" hash="90b41cf0f" filehash="bd922ea301b29d0b" flags="110000" assembly="WorkReleaseDll" type="ASP.adlogin_aspx">
+  <filedeps>
+    <filedep name="/PRD1/AdLogin.aspx" />
+    <filedep name="/PRD1/Adlogin.aspx.vb" />
+    <filedep name="/PRD1/MasterLoginPage.master" />
+    <filedep name="/PRD1/MasterLoginPage.master.vb" />
+  </filedeps>
+</preserve>

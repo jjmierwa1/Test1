@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<preserve resultType="3" virtualPath="/PRD1/UserControls/CkDeposit.ascx" hash="90b41cf0f" filehash="d853647c79c387b7" flags="110000" assembly="WorkReleaseDll" type="ASP.usercontrols_ckdeposit_ascx">
+  <filedeps>
+    <filedep name="/PRD1/UserControls/CkDeposit.ascx" />
+    <filedep name="/PRD1/UserControls/CkDeposit.ascx.vb" />
+  </filedeps>
+</preserve>

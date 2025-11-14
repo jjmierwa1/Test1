@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<preserve resultType="3" virtualPath="/PRD1/sp_Roles.aspx" hash="90b41cf0f" filehash="290c22dd2a409405" flags="110000" assembly="WorkReleaseDll" type="ASP.sp_roles_aspx">
+  <filedeps>
+    <filedep name="/PRD1/MasterPage.master" />
+    <filedep name="/PRD1/MasterPage.master.vb" />
+    <filedep name="/PRD1/sp_Roles.aspx" />
+    <filedep name="/PRD1/sp_Roles.aspx.vb" />
+  </filedeps>
+</preserve>

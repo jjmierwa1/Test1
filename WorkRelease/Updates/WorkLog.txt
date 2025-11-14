@@ -1,0 +1,2782 @@
+﻿Use this page to track work and thinking as I go along.  This will help me know where I stopped and the ideas I have 
+as I go along
+Run code whenever database is restored at home.
+update sp_xlat set Value_Longtext = 'E:\Storage\Web\Development\WorkRelease\FilePrint' where TranslateName = 'SysDefaults' and Description = 'FileLocation'
+update sp_xlat set Value_Longtext = 'E:\Storage\Web\Development\WorkRelease\FilePrint\' where TranslateName = 'SysDefaults' and Description = 'POSDestinationLoc'
+
+--work
+update sp_xlat set Value_Longtext = 'C:\Files\webdevelopment\WorkRelease\WorkFiles' where TranslateName = 'SysDefaults' and Description = 'FileLocation'
+
+
+My supervisor is Theresa Benner.    - Claudia Pearl
+Pearl -- 11724
+May -- 12553
+Cathy? -- 13003
+
+put in script
+update wrk_CkProcess_Checks_Trans set acct_id = 9978 where acct_id = 10016 and inmateid = (select inmateid from wrk_inmate where Book_No = '048306') 
+and Trans_Code = 'rp'
+
+BACKUP DATABASE WorkReleasePRD
+TO DISK = '\\vowhsql01\Transfer01\WorkReleasePRD_20161128.bak'
+to Disk = 'G:\Work\Recycle\Database\Recycle_20170725.bak'
+WITH COPY_ONLY;
+
+RESTORE DATABASE WorkReleasePRD
+FROM DISK = 'D:\Storage\Web\WorkRelease\Database\WorkReleasePRD_20170817.bak' 
+WITH REPLACE
+GO
+
+RESTORE DATABASE WorkReleasePRD
+FROM DISK = 'D:\Storage\Web\WorkRelease\Database\WorkRelease_20180517.bak' 
+WITH REPLACE,
+move 'FCADCWorkReleaseV2' to 'D:\Storage\MSSQL\Data\DC_WorkRelease.mdf',
+move 'FCADCWorkReleaseV2_log' to 'D:\Storage\MSSQL\Data\DC_WorkRelease_log.ldf'
+GO
+
+test server nt1s164vm
+RESTORE DATABASE WorkReleasePRD
+FROM DISK = 'E:\Websites\Development\WorkRelease\Database\WorkRelease_20180806.bak' 
+WITH REPLACE,
+move 'FCADCWorkReleaseV2' to 'C:\Program Files\Microsoft SQL Server\MSSQL12.SQL_2014\MSSQL\DATA\DC_WorkRelease.mdf',
+move 'FCADCWorkReleaseV2_log' to 'C:\Program Files\Microsoft SQL Server\MSSQL12.SQL_2014\MSSQL\DATA\DC_WorkRelease.ldf'
+GO
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+Reset this in production and figure out how to get 625 on this guys account.
+
+select top 100 * from wrk_ckprocess_temp1 where ProcessID = 8206 and InmateID = 6741
+
+select * from dbo.wrk_Inmate where Book_No = '054616'
+
+update wrk_ckprocess_temp1 set Processstatus = 'P',Trans_Amt = 625,payamt = 625 where ProcessID = 8206 and InmateID = 6741 and ProcessStatus = 'D' and Trans_Amt = 0
+and Trans_Code = 'C'
+
+select * from wrk_CkProcess_Checks_Trans where InmateID = 6741
+
+select * from vwAccount where AcctDBID = 13329
+
+select * from wrk_CkProcess_Checks_Hdr where Processid = 8206
+select * from [dbo].[wrk_CkProcess_Checks_Trans] where InmateID = 6741
+select * from [dbo].[wrk_CKProcess_Temp1]  where InmateID = 6741
+select * from [dbo].[wrk_CkProcess_Start_InmateBalances] where Inmateid = 6741 --Increment all balances by 620 since processid 8206
+select * from [dbo].[wrk_CkProcess_Checks_hdr]  where processid = 8206
+
+update wrk_CkProcess_Checks_Trans set payamt = 625 where InmateID = 6741 and payamt = 0 and CKTransDBID = 1174017
+
+
+
+BACKUP DATABASE WorkReleasePRD
+TO DISK = '\\vowhsql01\Transfer01\WorkRelease_20180517.bak'
+--to Disk = 'D:\Storage\Web\JobTitle\Database\Identity_20180505HM.bak'
+WITH COPY_ONLY;
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+8/8/2017
+USE [WorkReleasePRD]
+GO
+
+/****** Object:  Index [_dta_index_wrk_Inmate_PaySched_7_1013578649__K6_K13_K2_K4_1]    Script Date: 8/8/2017 11:39:07 AM ******/
+CREATE NONCLUSTERED INDEX [_dta_index_wrk_Inmate_PaySched_7_1013578649__K6_K13_K2_K4_1] ON [dbo].[wrk_Inmate_PaySched]
+(
+	[WRID] ASC,
+	[InmateID] ASC,
+	[TransCode] ASC,
+	[AcctID] ASC
+)
+INCLUDE ( 	[SchdID]) WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+GO
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+conversion balancing
+---Create this view in the source database.
+CREATE VIEW [dbo].[vw_InmateBalances1]
+AS
+SELECT     TOP 100 PERCENT a.TRANS_TYPE, CASE WHEN a.Trans_Type = 'c' THEN - 1 * (SUM(a.TRANS_AMT)) ELSE (SUM(a.TRANS_AMT)) END AS aSUM, 
+                      a.BOOK_NO
+FROM         dbo.tblTrans a INNER JOIN
+                      dbo.tblTransCode b ON a.TRANS_CODE = b.TRANS_CODE INNER JOIN
+                      dbo.tblAccount c ON a.ACCT_ID = c.ACCT_ID
+GROUP BY a.TRANS_TYPE, a.BOOK_NO
+ORDER BY a.BOOK_NO
+
+--This will list the inmate accounts not in balance.
+select book_no, sum(asum) as balance
+from vw_InmateBalances1
+where BOOK_NO NOT LIKE 'A%'
+group by BOOK_NO
+having sum(asum) <> 0
+
+
+----Reset the database.
+		delete from wrk_ckprocess_checks_trans
+       delete  from wrk_CkProcess_Checks_Ln
+       delete   from wrk_CkProcess_Checks_Hdr
+       delete   from wrk_CKProcess_Temp1
+       delete   from wrk_Receipts
+       delete   from wrk_Receipt_wf
+       delete   from WRK_PROCESS_SCHEDULE
+       delete   from ProcessingWF_Ln
+	   delete from wrk_runctnl
+	   delete from wrk_CkProcess_Start_InmateBalances
+
+
+	   update wrk_paycalendar set status = 'C' where ProcessDate < getdate()
+
+
+Step 2 I have to run manually because of the lenght of time the query runs.
+
+***************System Balancing************************
+select a.*
+--Select A.Inmateid,A.Deposits,A.Expenses,A.Accruals,(Expenses-Accruals) - Deposits as currentbalance
+,b.FirstName,b.LastName,b.Book_No 
+from vwCkFinal_InmateBalance A,wrk_inmate b
+where a.balance <> 0
+and (Expenses-Accruals) - Deposits <> 0
+--and a.inmateid in (
+--select inmateid from vwinmate_wr_active
+--)
+and a.InmateID = b.InmateID
+
+
+select *
+from wrk_CkProcess_Checks_Trans
+where inmateid = 365
+
+select *
+from wrk_CkProcess_Checks_Trans
+where processdt > '2015-05-15'
+
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+10/18/2016 - In testing Not posted production yet. 164vm right now.
+ProcessPayDetail WrkRelFunctions and SysFunctions
+
+Insert into sp_xlat(instance,TranslateName,Description,Value_Text,Value_Number,Value_Integer,Value_Longtext,OrderByNbr,Lstupdt)
+	values('1','ClearingException','ClearingAcct','P103D',0,0,'Tran code allowed for clearing account.',0,getdate())
+
+	Insert into sp_xlat(instance,TranslateName,Description,Value_Text,Value_Number,Value_Integer,Value_Longtext,OrderByNbr,Lstupdt)
+	values('1','ClearingException','ClearingAcct','SD',0,0,'Tran code allowed for clearing account.',0,getdate())
+
+	Insert into sp_xlat(instance,TranslateName,Description,Value_Text,Value_Number,Value_Integer,Value_Longtext,OrderByNbr,Lstupdt)
+	values('1','ClearingException','ClearingAcct','BH',0,0,'Tran code allowed for clearing account.',0,getdate())
+
+	Insert into sp_xlat(instance,TranslateName,Description,Value_Text,Value_Number,Value_Integer,Value_Longtext,OrderByNbr,Lstupdt)
+	values('1','XlatNames','ClearingException','ClearingException',0,0,'Tran code allowed for clearing account.',0,getdate())
+
+	select * from sp_xlat where TranslateName = 'ProgramMessages' and Value_text = 'SD'
+
+
+	Insert into sp_xlat(instance,TranslateName,Description,Value_Text,Value_Number,Value_Integer,Value_Longtext,OrderByNbr,Lstupdt)
+	values('1','ProgramMessages','Message','',0,5,'The clearing account is for BH, SD and P103D transactions only.',0,getdate())
+
+	Insert into sp_xlat(instance,TranslateName,Description,Value_Text,Value_Number,Value_Integer,Value_Longtext,OrderByNbr,Lstupdt)
+	values('1','ProgramMessages','Message','',0,6,'The account needs to be Clearing for BH, SD and P103D transactions.',0,getdate())
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+6/21/2016
+1) Add Audit to system
+alter table wrk_Audit add InmateID int
+	 go
+	 update wrk_audit set InmateID = 0
+
+2) Fix processing account creating.  Remove Balance of Account and Canteen calculation.
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+1/14/2016
+This code line has all the changes.  Check out the indexes on the accounting checks report.  It runs really slow at home.
+
+1) Add report for accounting for checks issued.
+Insert into sp_xlat(instance,TranslateName,Description,Value_Text,Value_Number,Value_Integer,Value_Longtext,OrderByNbr,Lstupdt)
+	values('1','Roles','AcctRpts','AcctRpts',0,0,'Allow Accounts to run check reports',100,getdate())
+
+Create report reports/ckReport_Acct.aspx for the accounting department.  Add the AcctRpts role to the people that need to run the report.
+insert into sp_menu(MenuID, Instance, Description, URL, ParentID, MenuName, LinkType, Status, Effdate, OrderByNbr, CategorySort, MetaKeywords, MetaDescription, documentation)
+values(40,1,'Issued Checks','reports/ckReport_Acct.aspx','13','Main','L','A',getdate(),'100','20','','','Accounting report of checks issued for a selected period of time.')
+
+insert into sp_menulist(menuid,RoleName)
+values(40,'SysAdmin')
+
+insert into sp_menulist(menuid,RoleName)
+values(40,'AcctRpts')
+
+insert into sp_menulist(menuid,RoleName)
+values(40,'ProcessChecks')
+
+
+create index wrk_CkProcess_Checks_Ln_G on wrk_CkProcess_Checks_Ln (EffDate)
+
+
+2) The update for the BH and BD validation has not been posted.
+
+3) THere is a button inactivate on the ProcessPayDetail.ascx page.
+ btnAddTrans.Enabled = False 'Turn the button off so there is not double posting.
+
+
+
+
+Not Done Yet.
+
+1) Good afternoon Dan:
+
+Hope you had a relaxing cruise and vacation !!
+We  had a couple of issues during the last week or so with processing.  On my side, we need the 
+statements to print out with deductions shown the same as the pay seq. (processing order)   Also
+need the check  name/address to be printed down a bit in order to show in envelope correctly at least one line down.
+I noticed that the new rates do not populate in security deposit, room and board and start up kits.  Can we
+get them to show new rates ?    
+
+
+2) From: May, Tammy 
+Sent: Tuesday, December 1, 2015 8:23 AM
+To: Cree, Daniel
+Subject: RE: Move 043271
+ 
+Dan,
+     It would be easier to go over this on the phone than email if you have a chance give me a call… the only one we have an issue with right now.  
+	 Johnny Norris # 039562.  We processed his account and when we went to print checks we got to the check register report before the printing 
+	 checks and seen that his Canteen was set up as a BA not a CT so we went back to the batch opened him corrected it there posted again and went back to the check register report it still showed as a BA not CT then we continued to print checks thought everything was fine but if you look at his statement for 11-16-15 process it duplicated his transactions and printed 2 checks for personal expense but statement shows it sent 35.00 to CT and BA which we only got one check for… everything on statement was doubled not sure why.
+ 
+Thanks 
+
+THe query is:
+select * from wrk_ckprocess_checks_trans where inmateid = 210 and processid = 8061 order by cktransdbid.
+
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+10/27/2015
+1) Fixed Arrearage Report to show Balance Hold, Arrearages and Security Deposits to include only Active Inmates.
+Found a bug where the Balance Hold info was not displaying properly.
+
+2) Added process to Administrator scripts to reset batch to step 3.  Requires a restart of step 4 but allows
+processing to be reset.  If checks were printed this requires a reprinting of the checks.
+
+3) Fixed the validation of BH and SD to be put into the clearing account. Also, prevent other transactions from being
+posted to the clearing account.  Validation only worked the 1st way and only when adding.  Added fix to updating
+transactions as well.
+
+4)  Look a fixing printing problem.  Look at checkRegister.RDLC with work printer..
+
+
+5)  Look at the balancing issue.  Make sure the balance is correct.  The signs are different when posting but the may be corrected downstream.
+
+select sum(PayAmt) as totalTreasurer 
+--select *
+from [dbo].[wrk_CkProcess_Checks_Trans]  where processid = 8052 and acct_id = 7182 trans_code in ('RB','SK','HD')
+
+select cktransdbid,Inmateid,trans_code,PayAMtCalc from [dbo].[vwCkProcess_Checks_Trans] where processid = 8052 and acct_id = 7182  --This amount is paid to treasurer.
+select cktransdbid,Inmateid,trans_code,PayAMtCalc from [dbo].[vwCkProcess_Checks_Trans_Bal] where processid = 8052 and acct_id = 7182
+select cktransdbid,Inmateid,trans_code,PayAmt from [dbo].[wrk_CkProcess_Checks_Trans]  where processid = 8052 and acct_id = 7182
+
+Create view [dbo].[vwCkProcess_Checks_Trans_Bal]
+as
+select A.CKTransDBID,CkProcDBID,A.ProcessID,A.InmateID,A.Trans_Code,A.PayAmt,A.Trans_Note
+,B.Book_No,B.FirstName,B.LastName,B.Street1,B.AptNbr,B.City,B.State,B.Zip
+,A.Acct_ID,C.Acct_ID as AcctNbr,C.AcctName,C.Address1 as AcctAddress1,C.Address2 as AcctAddress2,C.Zip as AcctZip,C.City as AcctCity,C.State as AcctState
+,F.Type as TransType
+,C.UniversalAcct,C.PrintCk
+,Case when F.Type = 'A' then PayAmt else PayAmt end as PayAmtCalc
+,A.ReturnCk
+,A.Case_No
+from wrk_CkProcess_Checks_Trans A
+,vwInmate_Hdr B
+,vwAccount C
+,vwTransCodes F
+Where A.InmateID = B.InmateID
+and A.Acct_ID = C.AcctDBID
+and A.Trans_Code = F.Trancode
+
+--and c.PrintCk = 'N'
+
+
+GO
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+10/5/2015 - Create scripts to reset Step 4 of CheckProcessing.aspx.  This will roll back transactions to beginning of
+check creation process.
+
+SK + RB + HD should be the amount of the Treasurer Check as a possible audit.
+Make sure when slecting Canteen to default to correct acccount would fix problem earlier.
+
+update WRK_PAYCALENDAR set status = 'O' where Status = 'C' and payid = 46
+		update wrk_RunCtnl set batchstatus = 'O', effdtclosed = getdate() where ProcessID = '8055'
+		Update wrk_CkProcess_Checks_hdr set ProcessStatus = 'O', ProcessDt = getdate() where processid = '8055'
+		update sp_xlat set value_text = 'O', lstupdt=getdate() where TranslateName = 'PayPeriods' and description = 'weekly'
+
+		select * from sp_xlat where TranslateName = 'PayPeriods'
+		select * from wrk_CkProcess_Checks_hdr where ProcessID = '8055'
+		select * from wrk_RunCtnl where ProcessID = '8055'
+
+
+select * 
+--delete
+from wrk_CkProcess_Checks_Ln where processid = '8055'
+
+
+select * 
+--delete
+from wrk_CkProcess_Checks_Trans where processid = '8055'
+
+
+select * 
+--delete
+from ProcessingWF_Ln where processid = '8055' and status = 'C'
+
+
+Update wrk_CkProcess_Checks_Hdr set createtransactions = 2 where processid = '8055'
+Update wrk_CkProcess_Checks_Hdr set createchecknbrs = 0 where processid = '8055'
+Update wrk_CkProcess_Checks_Hdr set createvendors = 0 where processid = '8055'
+
+
+10/26/2015
+2) Fix the ProcessPayDetail.ascx page to only allow BH and SD to be put into the clearing account.
+
+THey picked Room and Board and put it in clearing.  The system should not allow anything but BH and SD into the clearing account.
+
+
+3)
+
+Yes, pay account set up – actually my fault- I went from amount box and clicked on edit account to check 
+current address and hadn’t finished completing the fill in boxes prior to checking on address.  ( I wanted to make sure had current address in place) didn’t 
+think about having to fill in all boxes before dropping down to check address.   Claudia 
+
+From: SysInv_System@frederickcounty.gov [mailto:SysInv_System@frederickcounty.gov] 
+Sent: Monday, October 26, 2015 2:47 PM
+To: Cree, Daniel
+Subject: Work Release Error
+
+
+4)
+
+From: Pearl, Claudia 
+Sent: Monday, October 26, 2015 3:00 PM
+To: Cree, Daniel
+Cc: Hawkins, Patti; May, Tammy
+Subject: Adjustment on check print outs
+
+Dan-
+
+Could you adjust the printing on the checks to have the address dropped down 1 line on the print out of the
+name and address  for the checks which we send out as disbursements.   When we put them in the envelopes,
+it does not show the names of the people that are receiving the checks just the address.     
+Please advise if you can do this .  Thanks. 
+
+
+
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+5/29/2015 - Not Run on Production Yet.
+1) Add the Case Number so that it prints on pay stub.  Need to fix a field so that Claudia can update the value.
+Balances are now tracked to the case number on restitution.  
+
+alter table wrk_Inmate_PaySched add Case_No varchar(15)
+Go
+update  wrk_Inmate_PaySched set Case_no = ''
+
+alter table wrk_CKProcess_Temp1 add Case_No varchar(15)
+Go
+update wrk_CKProcess_Temp1 set Case_no = ''
+
+
+alter table wrk_CkProcess_Checks_Ln add Case_No varchar(15)
+Go
+update wrk_CkProcess_Checks_Ln set Case_no = ''
+
+
+alter table wrk_CkProcess_Checks_Trans add Case_No varchar(15)
+Go
+update wrk_CkProcess_Checks_Trans set Case_no = ''
+
+
+
+drop view vwCkProcessing_Ln
+go
+Create view [dbo].[vwCkProcessing_Ln]
+as
+Select A.*,B.TransCodeDescr,C.AcctName,c.Acct_ID as acctnbr
+from wrk_CKProcess_Temp1 A,vwTransCodes B,wrk_Account C
+where A.Trans_Code = B.tranCode
+and A.Acct_id = C.AcctDBID
+
+GO
+drop view vwCkProcessing_Ln_WFStatus
+go
+Create view [dbo].[vwCkProcessing_Ln_WFStatus]
+as
+Select A.*,B.Status as WFStatus
+From vwCkProcessing_Ln A,vwProcessingWF_Status B
+where A.ProcessID = B.ProcessID
+and A.InmateID = B.InmateID
+and A.CKProcDBID = B.CkProcDBID
+
+GO
+
+drop view vwCkProcessing_Ln
+go
+Create view [dbo].[vwCkProcessing_Ln]
+as
+Select A.*,B.TransCodeDescr,C.AcctName,c.Acct_ID as acctnbr
+from wrk_CKProcess_Temp1 A,vwTransCodes B,wrk_Account C
+where A.Trans_Code = B.tranCode
+and A.Acct_id = C.AcctDBID
+
+
+GO
+
+
+drop view vwCkProcessing_Ln_WFStatus
+go
+Create view [dbo].[vwCkProcessing_Ln_WFStatus]
+as
+Select A.*,B.Status as WFStatus
+From vwCkProcessing_Ln A,vwProcessingWF_Status B
+where A.ProcessID = B.ProcessID
+and A.InmateID = B.InmateID
+and A.CKProcDBID = B.CkProcDBID
+
+
+GO
+
+drop view vwCkProcess_Checks_Trans
+go
+Create view [dbo].[vwCkProcess_Checks_Trans]
+as
+select A.CKTransDBID,CkProcDBID,A.ProcessID,A.InmateID,A.Trans_Code,A.PayAmt,A.Trans_Note
+,B.Book_No,B.FirstName,B.LastName,B.Street1,B.AptNbr,B.City,B.State,B.Zip
+,A.Acct_ID,C.Acct_ID as AcctNbr,C.AcctName,C.Address1 as AcctAddress1,C.Address2 as AcctAddress2,C.Zip as AcctZip,C.City as AcctCity,C.State as AcctState
+,F.Type as TransType
+,C.UniversalAcct,C.PrintCk
+,Case when F.Type = 'A' then PayAmt * -1 else PayAmt end as PayAmtCalc
+,A.ReturnCk
+,A.Case_No
+from wrk_CkProcess_Checks_Trans A
+,vwInmate_Hdr B
+,vwAccount C
+,vwTransCodes F
+Where A.InmateID = B.InmateID
+and A.Acct_ID = C.AcctDBID
+and A.Trans_Code = F.Trancode
+
+--and c.PrintCk = 'N'
+
+GO
+
+drop view vwCkProcessing_Ln_WFStatus
+go
+Create view [dbo].[vwCkProcessing_Ln_WFStatus]
+as
+Select A.*,B.Status as WFStatus
+From vwCkProcessing_Ln A,vwProcessingWF_Status B
+where A.ProcessID = B.ProcessID
+and A.InmateID = B.InmateID
+and A.CKProcDBID = B.CkProcDBID
+
+GO
+
+drop view vwCkProcessing_Ln_WFStatus_Clear
+go
+Create view [dbo].[vwCkProcessing_Ln_WFStatus_Clear]
+as
+Select A.*,B.Status as WFStatus
+From vwCkProcessing_Ln A,vwProcessingWF_Status B
+where A.ProcessID = B.ProcessID
+and A.InmateID = B.InmateID
+and A.CKProcDBID = B.CkProcDBID
+and B.Status not in ('C')
+
+GO
+
+drop view vwCkProcessing_Ln_WFStatus_Cleared
+go
+Create View [dbo].[vwCkProcessing_Ln_WFStatus_Cleared]
+as
+select A.*,B.Status 
+from vwCkProcessing_Ln_WFStatus A,vwProcessingWF_Status_NoClear B
+where A.ProcessID = B.ProcessID
+--and A.InmateID = B.inmateid
+and A.CKProcDBID = B.CkProcDBID
+GO
+
+
+
+drop view vwPaySchedule
+go
+Create view [dbo].[vwPaySchedule]
+as
+Select A.SchdID,A.InmateID,A.AcctID,A.TotalAmount,A.PrdAmount,A.Sequence,
+A.TransCode,A.EffDate,A.Case_No
+,B.Acct_ID,B.AcctName,B.Address1,B.Address2,B.Zip,B.City,B.State
+,C.TransCodeDescr as Trans_Descr,C.Trancode as Trans_Type
+--,D.WRID,CONVERT(VARCHAR(10), D.CKRunFirst, 101) as StartDate,CONVERT(VARCHAR(10), D.CkRunLast, 101) as StopDate
+,CONVERT(VARCHAR(10), A.PrdStart, 101) as StartDate,CONVERT(VARCHAR(10), A.Prdend, 101) as StopDate
+,A.Comments,A.PrdStart,A.Prdend,D.WR_Began,d.WR_End,d.WRID
+From wrk_inmate_paysched A, vwAccount B,vwTransCodes C,wrk_inmate_wr D
+where A.AcctID = B.AcctDBID
+and A.TransCode = C.Trancode
+and A.WRID = D.WRID
+GO
+
+drop view vwPaySchedule_Balances
+go
+create view [dbo].[vwPaySchedule_Balances]
+as
+Select A.* 
+,Case When B.TotalAmts is Null then '0' else B.TotalAmts end as AmountPaid
+,Case When A.TransCode = 'BA' then '99999' else A.TotalAmount end as SchedAmt
+,((Case When A.TransCode = 'BA' then '99999' else A.TotalAmount end) - (Case When B.TotalAmts is Null then '0' else B.TotalAmts end)) as Balance
+--select *
+from vwPaySchedule A
+Left Join vwCkProcessing_Expenses_Ln B
+on A.InmateID = B.inmateid
+and A.AcctID = B.Acct_Id
+and A.TransCode = B.Trans_Code
+GO
+
+
+drop view vwCkFinal_InmateDetail
+go
+Create view [dbo].[vwCkFinal_InmateDetail]
+--vwCkProcess_Checks_Trans is the same definition delete one of them
+as
+select A.CKTransDBID,CkProcDBID,A.ProcessID,E.CkDate,A.InmateID,A.Trans_Code,D.Type as TranCodeType,A.PayAmt,A.Trans_Note,A.Case_No
+,B.Book_No,B.FirstName,B.LastName,B.Street1,B.AptNbr,B.City,B.State,B.Zip
+,A.Acct_ID,C.Acct_ID as AcctNbr,C.AcctName,C.Address1 as AcctAddress1,C.Address2 as AcctAddress2,C.Zip as AcctZip,C.City as AcctCity,C.State as AcctState
+,C.UniversalAcct
+,Case when D.Type = 'A' then PayAmt * -1 else PayAmt end as PayAmtCalc
+,D.TransCodeDescr
+,D.DisplaySort
+from wrk_CkProcess_Checks_Trans A
+,vwInmate_Hdr B
+,vwAccount C
+,vwTransCodes D
+,wrk_CkProcess_Checks_Hdr E
+Where A.InmateID = B.InmateID
+and A.Acct_ID = C.AcctDBID
+and A.Trans_Code = D.Trancode
+and A.ProcessID = E.Processid
+
+
+GO
+
+drop view vwCkFinal_AcctDetail
+go
+
+Create view [dbo].[vwCkFinal_AcctDetail]
+		as
+		select A.*,B.* 
+		from wrk_CkProcess_Checks_Ln A,vwAccount B
+		where A.VendorAcctID = B.AcctDBID 
+
+
+GO
+
+
+
+Drop view vwCkProcessing_Expenses_Ln
+go
+
+Create View [dbo].[vwCkProcessing_Expenses_Ln]
+as
+select InmateID,Trans_Code,Acct_ID,Case_No,Sum(PayAmt) as TotalAmts
+from wrk_CkProcess_Checks_Trans 
+group by InmateID,Trans_Code,Acct_ID,Case_No
+GO
+
+drop view vwPaySchedule_Balances
+go
+create view [dbo].[vwPaySchedule_Balances]
+as
+Select A.* 
+,Case When B.TotalAmts is Null then '0' else B.TotalAmts end as AmountPaid
+,Case When A.TransCode = 'BA' then '99999' else A.TotalAmount end as SchedAmt
+,((Case When A.TransCode = 'BA' then '99999' else A.TotalAmount end) - (Case When B.TotalAmts is Null then '0' else B.TotalAmts end)) as Balance
+--select *
+from vwPaySchedule A
+Left Join vwCkProcessing_Expenses_Ln B
+on A.InmateID = B.inmateid
+and A.AcctID = B.Acct_Id
+and A.TransCode = B.Trans_Code
+and A.Case_No = B.Case_No
+GO
+
+
+
+DECLARE	@INSTANCE VARCHAR(255)
+ DECLARE	@TRANSLATENAME VARCHAR(255)
+ DECLARE	@DESCRIPTION VARCHAR(255)
+ DECLARE	@VALUE_TEXT VARCHAR(255)
+ DECLARE	@VALUE_NUMBER VARCHAR(255)
+ DECLARE	@VALUE_INTEGER VARCHAR(255)
+ DECLARE	@VALUE_LONGTEXT VARCHAR(255)
+ DECLARE	@ORDERBYNBR VARCHAR(255)
+ DECLARE	@LSTUPDT VARCHAR(255)
+
+ SET	@INSTANCE = ''
+ SET	@TRANSLATENAME = 'SysDefaults'
+ SET	@DESCRIPTION = 'POSDestinationLoc'
+ SET	@VALUE_TEXT = ''
+ SET	@VALUE_NUMBER = '0'
+ SET	@VALUE_INTEGER = '0'
+ SET	@VALUE_LONGTEXT = '\\nt1s57vm\PSOFT\temp\WorkRelease\'
+ SET	@ORDERBYNBR = '0'
+ 
+INSERT
+ INTO	SP_XLAT(INSTANCE,TRANSLATENAME,DESCRIPTION,VALUE_TEXT,VALUE_NUMBER,VALUE_INTEGER,VALUE_LONGTEXT,ORDERBYNBR,LSTUPDT) 
+ VALUES (@INSTANCE,@TRANSLATENAME,@DESCRIPTION,@VALUE_TEXT,@VALUE_NUMBER,@VALUE_INTEGER,@VALUE_LONGTEXT,@ORDERBYNBR,getdate()); 
+ 
+
+SET	@INSTANCE = ''
+ SET	@TRANSLATENAME = 'SysDefaults'
+ SET	@DESCRIPTION = 'POSAcctNbr'
+ SET	@VALUE_TEXT = ''
+ SET	@VALUE_NUMBER = '0'
+ SET	@VALUE_INTEGER = '0'
+ SET	@VALUE_LONGTEXT = '446015630799'
+ SET	@ORDERBYNBR = '0'
+ 
+INSERT
+ INTO	SP_XLAT(INSTANCE,TRANSLATENAME,DESCRIPTION,VALUE_TEXT,VALUE_NUMBER,VALUE_INTEGER,VALUE_LONGTEXT,ORDERBYNBR,LSTUPDT) 
+ VALUES (@INSTANCE,@TRANSLATENAME,@DESCRIPTION,@VALUE_TEXT,@VALUE_NUMBER,@VALUE_INTEGER,@VALUE_LONGTEXT,@ORDERBYNBR,getdate()); 
+
+
+ alter table wrk_CkProcess_Checks_Hdr add PosPayFile integer
+ go
+ update wrk_CkProcess_Checks_Hdr set PosPayFile = '1'
+
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+Assumptions:
+Checks + Arrearages = Expenses + Holding
+
+Holding accounts used to hold cash from period to period
+SD would be a holding account. 
+HD for Holding account could be an account to park money in from period to period.
+To reduce the holding account would use a negative number.
+
+Postive number increase the arrearage with a matching expense.
+Negative number descreases the arrearage.
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+new problem to resolve:
+select max(checkprocessdate) from vw_CheckReport where checkprocessdate > '4/1/2015'
+select * from vw_checkreport where bank_ref_no = 'C0399237'
+
+select * from vwchecknumbers where startcheckno = '211105'
+
+select * from tblTrans where bank_ref_no = 'C0399237'
+
+25494
+25495
+
+select * from tblpayto where uniqueid = 25494
+
+select * from tblaccount where acct_id = '25494'
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+5/19/2015 - 5/26/2015 outstanding not installed yet
+
+--Partial Complete Rpt_InmateStatement.aspx uses Statement2.aspx to create statement for group.  Hookup Statement2 for the individual statement.
+Then this needs to be hooked up under statement info.  Try to use same code for all.
+When on InmateInfo screen instead of pop up use hide/unhide to display statement.
+
+
+1) Created this table to track starting balances for statement
+create table wrk_CkProcess_Start_InmateBalances(
+ID integer Primary Key identity(1,1)
+,ProcessID integer
+,Inmateid integer
+,Deposits decimal(9,2)
+,Expenses decimal(9,2)
+,Accruals decimal(9,2)
+,BalanceHold decimal(9,2)
+,SecurityHold decimal(9,2)
+,Effdate datetime
+,UpDtBy varchar(20)
+)
+
+//////////////Create these views to display account number while processing.
+--Source table for Returned Check
+  alter table wrk_CKProcess_Temp1 add ReturnCk varchar(1)
+ go
+ update wrk_CKProcess_Temp1 set returnck = 'N'
+
+ alter table wrk_CkProcess_Checks_Trans add ReturnCk varchar(1)
+ go
+ update wrk_CkProcess_Checks_Trans set returnck = 'N'
+
+
+drop view vwCkProcessing_Ln
+go
+Create view [dbo].[vwCkProcessing_Ln]
+as
+Select A.*,B.TransCodeDescr,C.AcctName,c.Acct_ID as acctnbr
+from wrk_CKProcess_Temp1 A,vwTransCodes B,wrk_Account C
+where A.Trans_Code = B.tranCode
+and A.Acct_id = C.AcctDBID
+
+GO
+drop view vwCkProcessing_Ln_WFStatus
+go
+Create view [dbo].[vwCkProcessing_Ln_WFStatus]
+as
+Select A.*,B.Status as WFStatus
+From vwCkProcessing_Ln A,vwProcessingWF_Status B
+where A.ProcessID = B.ProcessID
+and A.InmateID = B.InmateID
+and A.CKProcDBID = B.CkProcDBID
+
+GO
+
+drop view vwCkProcessing_Ln
+go
+Create view [dbo].[vwCkProcessing_Ln]
+as
+Select A.*,B.TransCodeDescr,C.AcctName,c.Acct_ID as acctnbr
+from wrk_CKProcess_Temp1 A,vwTransCodes B,wrk_Account C
+where A.Trans_Code = B.tranCode
+and A.Acct_id = C.AcctDBID
+
+
+GO
+
+
+drop view vwCkProcessing_Ln_WFStatus
+go
+Create view [dbo].[vwCkProcessing_Ln_WFStatus]
+as
+Select A.*,B.Status as WFStatus
+From vwCkProcessing_Ln A,vwProcessingWF_Status B
+where A.ProcessID = B.ProcessID
+and A.InmateID = B.InmateID
+and A.CKProcDBID = B.CkProcDBID
+
+
+GO
+
+drop view vwCkProcess_Checks_Trans
+go
+Create view [dbo].[vwCkProcess_Checks_Trans]
+as
+select A.CKTransDBID,CkProcDBID,A.ProcessID,A.InmateID,A.Trans_Code,A.PayAmt,A.Trans_Note
+,B.Book_No,B.FirstName,B.LastName,B.Street1,B.AptNbr,B.City,B.State,B.Zip
+,A.Acct_ID,C.Acct_ID as AcctNbr,C.AcctName,C.Address1 as AcctAddress1,C.Address2 as AcctAddress2,C.Zip as AcctZip,C.City as AcctCity,C.State as AcctState
+,F.Type as TransType
+,C.UniversalAcct,C.PrintCk
+,Case when F.Type = 'A' then PayAmt * -1 else PayAmt end as PayAmtCalc
+,A.ReturnCk
+from wrk_CkProcess_Checks_Trans A
+,vwInmate_Hdr B
+,vwAccount C
+,vwTransCodes F
+Where A.InmateID = B.InmateID
+and A.Acct_ID = C.AcctDBID
+and A.Trans_Code = F.Trancode
+
+--and c.PrintCk = 'N'
+
+GO
+
+
+
+
+
+
+2) Balance Hold report does work.  The values are not being reported because these transactions do not exist
+after the conversion.  THey will start working when transactions are created in the new system.
+3) Duplicate checks were cretaed when pushing buttons twice. I put if statements to check if the vendor checks have been 
+created yet.  THere was no insert process on the check numbering.  But there was no validation on the vendor creation processes.
+4) Fixed the No CHeck nbr at the bottom.  I took off the note "See attached Note."
+5) Widened the memofield on the payadvice.  I set the cutoff to 50 characters when creating the memo.
+6) All checks that have been deposited will be imported to the batch to be processed. If the cash preceeds any expenses then
+the money should be put in Balance Hold for later use in processing.  If the inmate time has expired the funds can be refunded
+in full or use to pay any last minute expenses.
+7) Created a pop page to view comments attached to Payment schedule.  This page is better for printing as well.
+8) Fixed statement to show starting balances and then balances after processing. 
+9) On the CheckProcessing.aspx btnCreateVendor fix the 3 queries to not select any record where the ReturnCk = 'R'.
+On the ProcessPayDetail.ascx an additional row was added with a check box to flag a transaction as a Returned Check.  This is done
+to credit back the amount to the vendor being paid.  This allows the money to be reissued elsewhere or for another transaction.
+This flag only prevents the issueing of a check for the transaction amount.
+
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+5/15/2015 outstanding not fixed yet
+2) I cannot decrypt my note about Joshua Ashley 048580 Security not converting.
+4) Figure a way to have balances in the current work release perod be displayed.  The system looks at all transactions.
+This affects Start Up Kit and any other code where the amount owed needs to include another period. Restitution amounts need 
+to start over.  Maybe write a script to update all transactions with the WRID number for the transaction.
+5) Statement not working on the popup screen.
+6) Thinking of adding WRID to the wrk_CkProcess_Checks_Trans table and then script values into the system.  This would make 
+balancing easier.
+7) Statement prior to conversion needs to exclude starting and ending balances.  Maybe just exclude the the starting balance 
+and show the ending balances for Security Deposit, Balance hold and Arrearage amounts.
+
+NOTE: The statement on the Inmate is better than the report that goes out as group.  Combine the 2 ideas.
+
+
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+5/15/2015
+1) Fixed memos to sort by Expire Date.  Also added the ability to edit the expire date.
+2) Role Filter to find users with specific roles.  Add Role to filer on the display page.  Add if statement as roles are added.
+3) Added button to add checks if a check was cancelled.  It queries canceled checks in the batch and allows a readd.
+4) Add Sort Date Descending to the report/Transaction.aspx page.  This should fix the sort problem when clicking on the View Details link beside the arrearage,BH and security deposit balances.
+5) Fixed Inmate transactions when returning to search and selecting a new inmate.  It auto refreshes the data.  Because the transactions are sortable the Objectdatasource has to be reloaded on page load.
+6) Returned checks are going to be handled by Tammy and Patti.  They have to make transactions at Bank of America
+and they currently make the adjusting entries in the system to the proper accounts.  Give all returned checks to
+Patty and Tammy for processing.
+7) Barry Fleming, Brain Wage (025453) and Wilcom(046638) canteen transactions did not come over.  Changed the program to treat Canteen accounts like Balance of account.
+The only way to turn this off is change the date.  Because the transaction amount can be 0.00 it will always come over.  No calculation will be done to try and prepopulate
+and amount.
+
+8) Reorder the Menu to reflect the steps for depositing and processing checks.
+ DECLARE	@ORDERBYNBR VARCHAR(255)
+ DECLARE	@TXTCOMMENTS VARCHAR(255)
+ DECLARE	@MENUID VARCHAR(255)
+ SET	@ORDERBYNBR = '45'
+ SET	@TXTCOMMENTS = 'Step 2: Create batch to Process checks and payments to inmates and vendors'
+ SET	@MENUID = '18'
+
+UPDATE SP_MENU 
+ SET	DOCUMENTATION = @TXTCOMMENTS,OrderByNbr = @ORDERBYNBR
+ WHERE	MENUID = @MENUID
+
+ SET	@ORDERBYNBR = '40'
+ SET	@TXTCOMMENTS = 'Step1: Create check deposit and create check processing run control.'
+ SET	@MENUID = '17'
+
+UPDATE SP_MENU 
+ SET	DOCUMENTATION = @TXTCOMMENTS,OrderByNbr = @ORDERBYNBR
+ WHERE	MENUID = @MENUID
+
+ SET	@ORDERBYNBR = '50'
+ SET	@TXTCOMMENTS = 'Step 3: Check Processing inmate batch information. Creates check transactions to pay restituion and inmate expenses while in Work Release'
+ SET	@MENUID = '19'
+
+UPDATE SP_MENU 
+ SET	DOCUMENTATION = @TXTCOMMENTS,OrderByNbr = @ORDERBYNBR
+ WHERE	MENUID = @MENUID
+
+
+ SET	@ORDERBYNBR = '55'
+ SET	@TXTCOMMENTS = 'Step 4: Create and Print Checks for open batches.'
+ SET	@MENUID = '20'
+
+UPDATE SP_MENU 
+ SET	DOCUMENTATION = @TXTCOMMENTS,OrderByNbr = @ORDERBYNBR
+ WHERE	MENUID = @MENUID
+
+
+
+
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+4/23/2015
+
+I have questions on a few screens:
+1)	  Are you going to put in the Admin. Screen a place where I can add the approved officers who will be using this system to enter checks into the system ?   There are about 10 officers who will be allowed access to entering checks only into the system.   These officers change periodically so I would  need the ability to activate/deactivate as necessary.
+
+2)	On the check deposit /review screen when I entered a duplicate amount (to represent the double entry made on the original deposit) and I cancelled it (made notation that it was a duplicate) it removed the charge however, I can’t find and it didn’t list on sheet that I had deleted that entry.
+Can the listing still show that entry and the notation that it was cancelled for tracking purposes ?
+
+3)	 Also when the check deposit/review page came back up after posting – it still had “duplicate” in the check cancel box, and had somehow moved all the deposits around so that they weren’t in order of collection.
+
+As I continue to work through process- I will advise of any other issues I find – thanks.
+
+
+
+1)  Create security Admin Role
+DECLARE	@INSTANCE VARCHAR(255)
+ DECLARE	@TRANSLATENAME VARCHAR(255)
+ DECLARE	@DESCRIPTION VARCHAR(255)
+ DECLARE	@VALUE_TEXT VARCHAR(255)
+ DECLARE	@VALUE_NUMBER VARCHAR(255)
+ DECLARE	@VALUE_INTEGER VARCHAR(255)
+ DECLARE	@VALUE_LONGTEXT VARCHAR(255)
+ DECLARE	@ORDERBYNBR VARCHAR(255)
+ DECLARE	@LSTUPDT VARCHAR(255)
+
+ SET	@INSTANCE = ''
+ SET	@TRANSLATENAME = 'ROLES'
+ SET	@DESCRIPTION = 'SECURITY SETUP'
+ SET	@VALUE_TEXT = 'SECURITY SETUP'
+ SET	@VALUE_NUMBER = '0'
+ SET	@VALUE_INTEGER = '0'
+ SET	@VALUE_LONGTEXT = 'ADD/MAINTAIN SYSTEM SECURITY'
+ SET	@ORDERBYNBR = '100'
+ SET	@LSTUPDT = '4/23/2015 11:29:00 AM'
+
+INSERT
+ INTO	SP_XLAT(INSTANCE,TRANSLATENAME,DESCRIPTION,VALUE_TEXT,VALUE_NUMBER,VALUE_INTEGER,VALUE_LONGTEXT,ORDERBYNBR,LSTUPDT) VALUES (@INSTANCE,@TRANSLATENAME,@DESCRIPTION,@VALUE_TEXT,@VALUE_NUMBER,@VALUE_INTEGER,@VALUE_LONGTEXT,@ORDERBYNBR,@LSTUPDT); 
+ SELECT	@@IDENTITY AS 'IDENTITY'
+
+
+  DECLARE	@USERDBID VARCHAR(255)
+ DECLARE	@ROLENAME VARCHAR(255)
+ DECLARE	@INSTANCE VARCHAR(255)
+
+ SET	@USERDBID = '3'
+ SET	@ROLENAME = 'SECURITY SETUP'
+ SET	@INSTANCE2 = ''
+
+INSERT
+ INTO	SP_ROLE(USERDBID,ROLENAME,INSTANCE) VALUES (@USERDBID,@ROLENAME,@INSTANCE2); 
+ SELECT	@@IDENTITY AS 'IDENTITY'
+
+
+ DECLARE	@ROLENAME VARCHAR(255)
+ SET	@ROLENAME = 'SECURITY SETUP'
+
+INSERT
+ INTO	SP_MENULIST(ROLENAME,MENUID) VALUES ( @ROLENAME,'5')
+
+
+ -------------View created to display all checks including canceled for the purposes of the reporting.
+ Create view [dbo].[vwReceipts_Temp3]
+as
+select A.RecptID,A.InmateID,A.InmateReceiptID,A.CheckDate,A.CkAmt,A.CkVendor,A.CkNbr,A.Notes,A.ReferenceInfo,B.RecWfDBID,B.ProcessID,B.Processstatus,B.EffDate,B.UpDtBy,C.LoginID,C.FirstName,C.LastName
+From vwReceipts A,wrk_Receipt_wf B,sp_user C
+where A.RecptID = B.RecptID
+and B.upDtBy = C.UserDBID
+--and B.RecWFDBID = (Select Max(BF.RecWFDBID) from wrk_Receipt_wf BF where B.InmateID = BF.InmateID and B.RecptID = BF.RecptID)
+--and B.ProcessStatus In ('D','C')
+--and b.ProcessID = 7504
+GO
+
+ Create view [dbo].[vwReceipts_WF_Deposits_All]
+as
+select A.Book_No,Rtrim(A.FirstName) as InmateFirst,Rtrim(A.LastName) as InmateLast,B.*,C.Description as WRType 
+from wrk_inmate A, vwReceipts_Temp3 B,sp_xlat C
+Where A.InmateID = B.InmateID
+and C.TranslateName = 'Wrtype'
+and C.Value_text = A.WrType
+go
+
+
+ 1) Gave Claudia access to the security screen.  When giving officers access to accept checks she needs to give them the role of AddCHeck.
+ 2) Removed Security Deposit from drop down box on Deposit Screen.  All transaction types are cash. Put note if cash is for Security Deposit.  There should be a 
+ security Deposit transaction at the inmate level to post against.
+ 3) added Trans_Type = 'I' to the PopulateChecks process.  This should insure no matter how checks are coded the processing trigger should come over.
+ 4) Added sort to check recon screen to sort by InmateReceiptID when the list refreshes itself after clearing some items.
+ 5) Reset the Cancel Reason box to empty for additional transactions and hide it if review checks comes after cancel checks.
+ 6) Added Cancelation note to the batch print out.  If a check was cancelled by intake staff before being processed then it will display under the Review batch.
+ 7) Updated all the cash transactions to be a transaction code of C and put a comment in the notes field for Secruity Deposit transctions for the 4 unprocessed transactions.
+ 8) Added a Create/Edit batch link to add transactions for inmates not included in the batch.  It displays under step 2 and after the adjustments are added they need to be cleared
+ like other inmate transactions.   When making the adjustment it verifies whether an authorizing transaction exists and if not it adds one.  This is needed for balance purpose.
+ It also gives visabilty to adjustments added after an Inmate leaves.
+
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+4/16/2015 Claudia testing requests/findings.
+A -1)  On entering receipts it would be nice to have a "add inmate button" on this screen across from the search button so that you don't have to leave this screen and go back to inmate information to enter the inmate and then return to the receipt screen and start all over.
+
+   2)   It would be nice to have the curser return to the search box instead of having to manually move it to the box in order to enter information.
+
+B -  Printed Receipts need to have the entering officers name on them for verification.   (could pick up from log-in I believe)
+
+C -  Inmate Information Screen:   When I change a "Work Release End" date for any reason (example: Anthony Cilluffo #48420 got rehoused on 4/11/15 but his paycheck was received 4/13/15) it tells me that "the last check date is after the release date has expired".   Quite frequently an inmate will be rehoused prior to his paycheck being brought in.  In these cases, it will not allow me to update/save information with a new date.
+
+D-    Add charges page:  If I change the  "work release end" date on the information screen it should automatically change all active accounts to the new date of release or end of work release.(Stop Date). The date range should NOT change on any charges that have already been paid in full- in order to reflect the actual date account is paid to keep the dates accurate.
+
+Call me if you have any questions - 
+Sorry-  Claudia 
+
+A) When Adding a new user the role for adding a check is automatically added.
+C) Removed the validation logic.
+D) Change only transactions that have the old end date.  So if the date was 10/1/2015 and the date changes to 10/15/2015 then only the the dates that were 10/1/2015 will be updated.
+This should prevent any changes to transactions that you have dated to stop.
+
+1) Added focus logic to search box on load.
+2)
+DECLARE	@INSTANCE VARCHAR(255)
+ DECLARE	@TRANSLATENAME VARCHAR(255)
+ DECLARE	@DESCRIPTION VARCHAR(255)
+ DECLARE	@VALUE_TEXT VARCHAR(255)
+ DECLARE	@VALUE_NUMBER VARCHAR(255)
+ DECLARE	@VALUE_INTEGER VARCHAR(255)
+ DECLARE	@VALUE_LONGTEXT VARCHAR(255)
+ DECLARE	@ORDERBYNBR VARCHAR(255)
+ DECLARE	@LSTUPDT VARCHAR(255)
+
+ SET	@INSTANCE = ''
+ SET	@TRANSLATENAME = 'ROLES'
+ SET	@DESCRIPTION = 'Security'
+ SET	@VALUE_TEXT = 'Security'
+ SET	@VALUE_NUMBER = '0'
+ SET	@VALUE_INTEGER = '0'
+ SET	@VALUE_LONGTEXT = 'Alow Users to administer security'
+ SET	@ORDERBYNBR = '100'
+ SET	@LSTUPDT = '4/16/2015 3:02:22 PM'
+
+INSERT
+ INTO	SP_XLAT(INSTANCE,TRANSLATENAME,DESCRIPTION,VALUE_TEXT,VALUE_NUMBER,VALUE_INTEGER,VALUE_LONGTEXT,ORDERBYNBR,LSTUPDT) VALUES (@INSTANCE,@TRANSLATENAME,@DESCRIPTION,@VALUE_TEXT,@VALUE_NUMBER,@VALUE_INTEGER,@VALUE_LONGTEXT,@ORDERBYNBR,@LSTUPDT); 
+ SELECT	@@IDENTITY AS 'IDENTITY'
+
+ DECLARE	@USERDBID VARCHAR(255)
+ DECLARE	@ROLENAME VARCHAR(255)
+ DECLARE	@INSTANCE1 VARCHAR(255)
+
+ SET	@USERDBID = '3'
+ SET	@ROLENAME = 'SECURITY'
+ SET	@INSTANCE1 = ''
+
+INSERT
+ INTO	SP_ROLE(USERDBID,ROLENAME,INSTANCE) VALUES (@USERDBID,@ROLENAME,@INSTANCE1); 
+ SELECT	@@IDENTITY AS 'IDENTITY'
+
+
+ 3) This makes it possible to put the officer name on the receipt.
+ drop view vwReceipts
+go
+create view [dbo].[vwReceipts]
+as
+select A.*,B.FirstName,B.LastName,B.Book_No,C.Description as WRType
+,D.UpdtBy,E.FirstName as OfficerFirst,E.LastName as OfficerLast
+from wrk_Receipts A,wrk_Inmate B,sp_xlat C
+,wrk_Receipt_WF D,sp_user E
+where A.InmateID = B.InmateID
+and C.TranslateName = 'Wrtype'
+and C.Value_text = B.WrType
+and A.RecptID = D.RecptID
+and D.ProcessStatus = 'R'
+and D.UpdtBy = E.UserDBID
+--and d.effdate > '2015-04-01'
+GO
+
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+4/15/2015
+1) On CheckReviewList the grid not longer shows batches with $0.00 Balances.  No checks were cleared so this is confusing information.
+2) On step 1 of the Create Processing Batch I added a link that will report number of checks to be imported and the total amount of
+the checks that will be imported.  This should eliminate the need to search for this information.
+3) Fix arrearage liquation language to. Liquidation of Arrearage as "Date".  The liquidation is always a negative number and is not reqired
+to be processed.  It is a transaction calcuation.  I turned this transaction off as auto populate but I left it in place to turn on if you change your mind.
+4) Clear confirmation message when adding adjustments while processing.  The message was holding over from previous messages.
+
+5) Prepopulate Rules.
+	A) if there is no check but there is a balance of account do nothing.
+	B) If no check and BA is nothing then it creates an arrearage and checks the RB and RBC as ok to process.
+	C) Automatically check the box for RB and HD as ok to process.
+	D) Checks are automatically checked as OK to process.
+	E) Arrearages are shown in the balances box put to liquidate you need to add the transaction as negative number to liquidate.
+	F) If there is a check the program populates the Pay amount box based on the schedule for the inmate.  Then any BA is populated with any remaining money.
+		These transactions are not checked as OK to process but clicking the OK To Pay All will accept all the calculations.  You can adjust any transaction
+		even if the system has prepopulated an amount.
+	G) Negative pay amounts are showing up for Start Up Kit.  The reason for this is multiple visits are charged for each visit.  THis skews the balance in the system.
+		I need a suggestion on how I can balance the transaction out.  On way would be to adjust the amount due.  Total Due should be adjusted to match the amount paid
+		and that would prevent the transaction from being processed in the future.  Claudia would need to due this on setup.  We can discuss other options.
+
+
+
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+4/9/2015
+1) Fixed the CheckProcessing page to select only PrintCks = Y.  I add to fix the view as well.  I rebuilt the view in
+production and test.
+
+Create view [dbo].[vwCkProcess_Checks_Trans]
+as
+select A.CKTransDBID,CkProcDBID,A.ProcessID,A.InmateID,A.Trans_Code,A.PayAmt,A.Trans_Note
+,B.Book_No,B.FirstName,B.LastName,B.Street1,B.AptNbr,B.City,B.State,B.Zip
+,A.Acct_ID,C.Acct_ID as AcctNbr,C.AcctName,C.Address1 as AcctAddress1,C.Address2 as AcctAddress2,C.Zip as AcctZip,C.City as AcctCity,C.State as AcctState
+,F.Type as TransType
+,C.UniversalAcct,C.PrintCk
+,Case when F.Type = 'A' then PayAmt * -1 else PayAmt end as PayAmtCalc
+from wrk_CkProcess_Checks_Trans A
+,vwInmate_Hdr B
+,vwAccount C
+,vwTransCodes F
+Where A.InmateID = B.InmateID
+and A.Acct_ID = C.AcctDBID
+and A.Trans_Code = F.Trancode
+
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+4/9/2015
+1) Added notes field when cancelling a check(s).
+2) Create a statement that is like your current report.  It is accessed via the Inmate Info screen.  On the Transaction screen click on the Statement.
+Then you will be prompted for a start and end date for the statement.  All arrearage information is reported at the bottom of the
+statement.  Other balances are based on the data selected.
+3) On Check deposit/review screen swapped the ckdate and amount fields.  Then removed the Line ID number.
+4) Add check count when clicking on the Print Checks button,
+5) The minimum date that can be used for a check date is the beginning of the check period.  Validation was put in to insure
+that check numbers have been assigned before proceeding to the next step.
+6) Fixed the lines between transactions on the inmate statement.
+7) Added button to Inmate Offense to pull information from Ileads.
+8) While I have made every effort to convert the information accurately, there is no way I can guartanee that I get the work Release Schedule correct.
+If you are looking for transactions, especially older transactions, you can always use the Transaction tab.  The panel
+gets the oldest transaction in the system and uses that start date when you bring the page up.  You can then move on from there by printing a 
+statement for any period of time by clicking on the statement link and then putting a start and end date for the period you want to see.
+Curtis Johnson #018251 has transactions going back to 1994.  There is no work release schedule in the old system for me to convert but I can see all the transactions.
+I manually added a period under the work Release Schedule to pull in all the transactions.  On some of the older ones this may be necessary because of incomplete information.
+9) When a new check is added to the system the Last Check Date is updated to the date the check was received.  This value is on the Work Release Schedule. Changed the field
+name to "Date Last Check Received".
+10) Added the last date processed to the table with Arrearage, BH and Security.  The date last processed will be the newest RB or HD transaction found in the database.  Since
+these transactions should be processed every time this date should be accurate.  Now the info most needed is on the processing screen.  Then Click on Inmate Info to access
+all other information.
+11) Fixed as many as I could find padding a leading zero.  THe system was written where you need to type the entire Arrest Number with leading zeros.  I have changed many of the
+search criteria to allow numbers without leading zero.  If running something and you get no results.  Try running the transaction with adding the zero.  If that works
+let me know the screen so I can fix the search criteria.
+12) I checked all the scheduled BA accounts and I did not find any that were set up to go to Detention Center.  It looks like the accounts were changed to the canteen account already.
+Thanks Claudia.
+13) I solved the mystery of the disappearing button.  I think I found some code where you click edit the button would decide not to show up.
+14) When adding a new account the search box and the grid are cleared before starting the search process. It no longer holds the last value.
+15) I checked the Arrearage and it appears to update properly when you check the process check box and then click save. WHen you process next let me know if you see the problem again.
+16) I fixed the date on batch 7737 to be 04/09/2015 instead of 1999.
+17) When updating the work release period if the Ending Date changes for the work release period the program will automatically set the Schedule Charges to the ending date for all 
+charges for the period.  The drawback would be if a transaction date was set to be hidden by ending the date early that date will be reset as well.  Claudia indicated that this
+should not be a problem because that date would only change if the inmate was leaving.
+18) Fixed the bottom part of the statement.  The Check Number and the Name, Arrestnbr and inmate Amount should print on the check.
+
+
+
+
+
+
+
+
+-----Scripts
+drop view vwInmate_WR
+go
+create view [dbo].[vwInmate_WR]
+as
+Select A.WRID,A.InmateID,C.Book_No,CONVERT(VARCHAR(10), A.WR_Began, 101) as WR_Began,CONVERT(VARCHAR(10), A.Wr_End, 101) as Wr_End,A.PayFreq,CONVERT(VARCHAR(10), A.Ckrunfirst, 101) as Ckrunfirst,CONVERT(VARCHAR(10), A.ckrunlast, 101) as ckrunlast,A.Effdate
+,B.Description as PayFreqDescr,C.FirstName,C.LastName,A.Updtby,A.HrlyRate ,A.StdHrs,
+Case A.CkRunDt 
+when '0' then 'Sunday'
+when '1' then 'Monday'
+when '2' then 'Tuesday'
+when '3' then 'Wednesday'
+when '4' then 'Thursday'
+when '5' then 'Friday'
+when '6' then 'Saturday'
+else 'NA'
+end as CkRunDate
+,A.CkRunDt
+,C.WrType 
+,A.WR_Began as WrkRelBegan
+from wrk_Inmate_WR A,vwPayFrequency B,wrk_Inmate C
+where A.PayFreq = B.xlatdbid
+and A.InmateId = C.InmateID
+
+
+GO
+
+
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+3/31/2015
+Used for processing BH,Accrual,Security Deposit processing.
+create view vwCkFinal_InmateBalance_Processing
+ as
+ Select InmateID,Trans_Type,'0' as Deposits,'0' as expenses,SUM(PayAmt) as Accruals,'0' as SecurityDeposit,'0' as BalanceHold
+from VWCKPROCESSING_LN_WFSTATUS where Trans_type = 'A' and wfstatus = 'O'
+group by InmateID,Trans_Type
+union all
+Select InmateID,Trans_Type,'0' as Deposits,'0' as expenses,'0' as Accruals,SUM(PayAmt) as SecurityDeposit,'0' as BalanceHold
+from VWCKPROCESSING_LN_WFSTATUS where Trans_Code = 'SD' and wfstatus = 'O'
+group by InmateID,Trans_Type
+union all
+Select InmateID,Trans_Type,'0' as Deposits,'0' as expenses,'0' as Accruals,'0' as SecurityDeposit,SUM(PayAmt) as BalanceHold
+from VWCKPROCESSING_LN_WFSTATUS where Trans_Code = 'BH' and wfstatus = 'O'
+group by InmateID,Trans_Type
+
+
+this view is fed by the view below. vwCkFinal_InmateBalance_Processing
+
+drop view vwCkFinal_InmateBalance_Temp_Process
+go
+
+create view [dbo].[vwCkFinal_InmateBalance_Temp_Process]
+as
+Select InmateID,TrancodeType,SUM(PayAmt) as Deposits,'0' as expenses,'0' as Accruals,'0' as SecurityDeposit,'0' as BalanceHold
+from vwCkFinal_InmateDetail 
+where Trancodetype = 'D'
+group by InmateID,TrancodeType
+union all
+Select InmateID,TrancodeType,'0' as Deposits,SUM(PayAmt) as expenses,'0' as Accruals,'0' as SecurityDeposit,'0' as BalanceHold
+from vwCkFinal_InmateDetail where Trancodetype = 'E'
+group by InmateID,TrancodeType
+union all
+Select InmateID,TrancodeType,'0' as Deposits,'0' as expenses,SUM(PayAmt) as Accruals,'0' as SecurityDeposit,'0' as BalanceHold
+from vwCkFinal_InmateDetail where Trancodetype = 'A'
+group by InmateID,TrancodeType
+union all
+Select InmateID,TrancodeType,'0' as Deposits,'0' as expenses,'0' as Accruals,SUM(PayAmt) as SecurityDeposit,'0' as BalanceHold
+from vwCkFinal_InmateDetail where Trans_Code = 'SD'
+group by InmateID,TrancodeType
+union all
+Select InmateID,TrancodeType,'0' as Deposits,'0' as expenses,'0' as Accruals,'0' as SecurityDeposit,SUM(PayAmt) as BalanceHold
+from vwCkFinal_InmateDetail where Trans_Code = 'BH'
+group by InmateID,TrancodeType
+union all
+Select InmateID,TrancodeType,SUM(PayAmt) as Deposits,'0' as expenses,'0' as Accruals,'0' as SecurityDeposit,'0' as BalanceHold
+from vwCkFinal_InmateDetail 
+where Trancodetype = 'D'
+group by InmateID,TrancodeType
+union all
+Select InmateID,TrancodeType,'0' as Deposits,SUM(PayAmt) as expenses,'0' as Accruals,'0' as SecurityDeposit,'0' as BalanceHold
+from vwCkFinal_InmateDetail where Trancodetype = 'E'
+group by InmateID,TrancodeType
+union all
+ Select InmateID,Trans_Type,'0' as Deposits,'0' as expenses,SUM(PayAmt) as Accruals,'0' as SecurityDeposit,'0' as BalanceHold
+from VWCKPROCESSING_LN_WFSTATUS where Trans_type = 'A' and wfstatus = 'O'
+group by InmateID,Trans_Type
+union all
+Select InmateID,Trans_Type,'0' as Deposits,'0' as expenses,'0' as Accruals,SUM(PayAmt) as SecurityDeposit,'0' as BalanceHold
+from VWCKPROCESSING_LN_WFSTATUS where Trans_Code = 'SD' and wfstatus = 'O'
+group by InmateID,Trans_Type
+union all
+Select InmateID,Trans_Type,'0' as Deposits,'0' as expenses,'0' as Accruals,'0' as SecurityDeposit,SUM(PayAmt) as BalanceHold
+from VWCKPROCESSING_LN_WFSTATUS where Trans_Code = 'BH' and wfstatus = 'O'
+group by InmateID,Trans_Type
+go
+
+
+
+drop view vwCkFinal_InmateBalance_Processing
+go
+
+create view [dbo].[vwCkFinal_InmateBalance_Processing]
+as
+select InmateID,SUM(Deposits) as Deposits,SUM(expenses) as Expenses,SUM(Accruals) as Accruals,Sum(BalanceHold) as BalanceHold,SUM(SecurityDeposit) as SecurityDeposit
+,SUM(Deposits) - SUM(expenses) as balance
+,(SUM(Deposits) + SUM(Accruals)) - SUM(expenses) as AccrualBalance 
+from vwCkFinal_InmateBalance_Temp_Process
+--where inmateid = 322
+group by Inmateid
+
+
+GO
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+3/27/2015
+
+1) Added Arrearage, Balance Hold and Security information to the Processing page.
+2) Added Balance Hold transaction code to the transaction database.
+3) Processing Info - Put Money to be held into the Balance Hold Account.  To reduce the account use negative numbers.
+4) When looking at Inmate Transaction information.  The grid default sort is by date descending with most curren transaction at top.
+THe grid is now sortable.
+5) Balance HOld was added to the grid information at the top of the transactions screen.
+6) The save button was moved to the top of the memo section.  Each memo is listed separately.  At conversion I can only bring them all
+together like they are saved in the source database.
+7) For By-weekly inmates the program picks the week to process based on the First Check date in the system.  
+Under Reports > Inmate Check Dropoff you can see the day of the week the check will be dropped off for both weekly and Bi-weekly.
+You can select any date in the future and you can see who should be dropping a check off and the date.
+For processing you can click the checkbox for Display Bi-Weekly Only and it will list the staff that should drop a check for the week.
+
+I deleted the 2 types of Bi-weekly from the drop down when setting an inmate up.  So the inmate is either Weekly or Biweekly.  They the
+report will show who will be processed based on the First Check date in the system.
+
+Let's try processing with these changes and see if things improve.
+
+All the arrearages in the current system should be in the converted system that you will be testing.  The data is current as of Friday last
+week.
+
+I reset the database so I want the processing to start over with step 1.  The check deposit was left in place.
+
+
+8) Created a Function that adds the scheduled charges in to match the transactions in the database.  The transactions and scheduled charges need to stay in 
+balance to get balance for creating amount owed.
+
+
+
+
+
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+3/24/2015
+
+''''Use this audit to make sure all accrual transactions get posted.  Make sure to get all inmates added before transactions.
+select * from wrk_inmate where book_no in (
+select Distinct '''' + rtrim(Book_no) + '''' + ',' from xxLegacyArrearage where Book_no not in (
+select distinct B.Book_No
+from wrk_CkProcess_Checks_trans A,wrk_Inmate B
+where Trans_Code in (select Trancode from vwTransCodes where Type = 'A')
+and A.InmateID = B.InmateID)
+)
+
+
+
+
+drop view vwCkFinal_InmateBalance
+go
+create view [dbo].[vwCkFinal_InmateBalance]
+as
+select InmateID,SUM(Deposits) as Deposits,SUM(expenses) as Expenses,SUM(Accruals) as Accruals,SUM(SecurityDeposit) as SecurityDeposit
+,SUM(Deposits) - SUM(expenses) as balance
+,(SUM(Deposits) + SUM(Accruals)) - SUM(expenses) as AccrualBalance 
+from vwCkFinal_InmateBalance_Temp
+group by InmateiD
+
+
+'Use this audit to find accounts with differences
+select A.InmateID,A.Deposits,A.Expenses,A.Accruals, A.AccrualBalance,A.balance,B.Book_No,B.FirstName,B.LastName
+from vwCkFinal_InmateBalance A,wrk_Inmate B
+where A.AccrualBalance <> 0
+and A.InmateID = B.InmateID
+
+
+Insert into sp_xlat(instance,TranslateName,Description,Value_Text,Value_Number,Value_Integer,Value_Longtext,OrderByNbr,Lstupdt)
+	values('1','TransCodes','Weekender/Sheriff - Arrearage','W1C',0,2,'',950,getdate())
+
+
+Insert into sp_xlat(instance,TranslateName,Description,Value_Text,Value_Number,Value_Integer,Value_Longtext,OrderByNbr,Lstupdt)
+	values('1','TransCodes','Unknown','RX',0,-1,'',950,getdate())
+
+update sp_Xlat set Value_Text = 'MCC' where TranslateName = 'TransCodes' and Value_Text = 'MDC'
+
+
+drop view vwAccount
+go
+create view vwAccount
+as
+select A.*
+,Case when B.City is null  then '' else B.City end as city
+,Case when B.State is null then '' else B.State end as State
+,case when B.Type is null then 'Standard' else B.type end Type
+from wrk_Account A
+left outer join sp_ZipCode B
+on A.Zip = B.ZipCode
+
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+3/17/2015
+
+1) Run the account update form and then move the canteen and clearing accounts into a temp delete area for after conversion.
+
+	Insert into sp_xlat(instance,TranslateName,Description,Value_Text,Value_Number,Value_Integer,Value_Longtext,OrderByNbr,Lstupdt)
+	values('1','TransCodes','Commissary Dept - Arrearage','CDC',0,2,'',950,getdate())
+
+	Insert into sp_xlat(instance,TranslateName,Description,Value_Text,Value_Number,Value_Integer,Value_Longtext,OrderByNbr,Lstupdt)
+	values('1','TransCodes','Security Deposit - Arrearage','SDC',0,2,'',950,getdate())
+
+	Insert into sp_xlat(instance,TranslateName,Description,Value_Text,Value_Number,Value_Integer,Value_Longtext,OrderByNbr,Lstupdt)
+	values('1','TransCodes','Medical Recovery - Arrearage','MDC',0,2,'',950,getdate())
+
+	Insert into sp_xlat(instance,TranslateName,Description,Value_Text,Value_Number,Value_Integer,Value_Longtext,OrderByNbr,Lstupdt)
+	values('1','TransCodes','Drug Test - Arrearage','DTC',0,2,'',950,getdate())
+
+	Insert into sp_xlat(instance,TranslateName,Description,Value_Text,Value_Number,Value_Integer,Value_Longtext,OrderByNbr,Lstupdt)
+	values('1','TransCodes','Weekender/Sheriff - Arrearage','W2C',0,2,'',950,getdate())
+
+	Insert into sp_xlat(instance,TranslateName,Description,Value_Text,Value_Number,Value_Integer,Value_Longtext,OrderByNbr,Lstupdt)
+	values('1','TransCodes','Commissary Dept - Arrearage','CDC',0,2,'',950,getdate())
+
+	Insert into sp_xlat(instance,TranslateName,Description,Value_Text,Value_Number,Value_Integer,Value_Longtext,OrderByNbr,Lstupdt)
+	values('1','TransCodes','Startup Kit - Arrearage','SKC',0,2,'',950,getdate())
+
+	Insert into sp_xlat(instance,TranslateName,Description,Value_Text,Value_Number,Value_Integer,Value_Longtext,OrderByNbr,Lstupdt)
+	values('1','TransCodes','Transportation Fee - Arrearage','TFC',0,2,'',950,getdate())
+
+	CREATE TABLE [dbo].[xxLegacyArrearage](
+	[Book_no] [varchar](10) NULL,
+	[Paid_ToDate] [datetime] NULL,
+	[Arrearage] [decimal](9, 2) NULL,
+	[Total_Due] [decimal](9, 2) NULL,
+	[Total_Paid] [decimal](9, 2) NULL,
+	[Acct_ID] [varchar](25) NULL,
+	[TransCode] [varchar](10) NULL,
+	[EffDate] [datetime] NULL
+) ON [PRIMARY]
+
+GO
+
+select ISNULL(P.TOTAL_DUE, 0) - ISNULL(P.TOTAL_PAID, 0) AS Arrearage, P.BOOK_NO,ISNULL(P.TOTAL_DUE, 0) as TOTAL_DUE, ISNULL(P.TOTAL_PAID, 0) as TOTAL_PAID, P.PAID_TO, P.CASE_NO,P.Trans_Code,
+isnull(dbo.tblInmate.FULL_NAME,'NA') as FULL_NAME, isnull(T.TRANS_DESC,'NA') as TRANS_DESC, isnull(dbo.tblAccount.ACCT_DESC,'NA') as ACCT_DESC,isnull(dbo.tblAccount.acct_id,'NA') as acct_id
+
+		FROM         dbo.tblPayTo P INNER JOIN
+		                      dbo.tblTransCode T ON P.TRANS_CODE = T.TRANS_CODE LEFT OUTER JOIN
+		                      dbo.tblAccount ON P.ACCT_ID = dbo.tblAccount.ACCT_ID LEFT OUTER JOIN
+		                      dbo.tblInmate ON P.BOOK_NO = dbo.tblInmate.BOOK_NO
+		WHERE     (T.ARREAR_FLAG = 'Y') AND (P.PAY_STATUS = 'A') /*AND (P.BOOK_NO = '000136') */and P.PAID_To <= '2015-02-25'
+		--and P.BOOK_NO = '038650'
+		and P.TOTAL_DUE <> 0
+		order by P.BOOK_NO, P.PAID_TO, T.TRANS_CODE
+
+
+--THis looks like it may be the detail
+CREATE PROCEDURE [dbo].[sp_ArrearageReport]
+	@BookNo varchar(25)
+AS
+
+SELECT     dbo.tblPayTo.BOOK_NO, dbo.tblTransCode.ARREAR_FLAG, dbo.tblPayTo.TOTAL_PAID, dbo.tblPayTo.PAY_STATUS, dbo.tblAccount.ACCT_NAME,tblAccount.ACCT_ID, 
+                      dbo.tblPayTo.TOTAL_DUE, dbo.tblPayTo.PAID_TO, tblTransCode_1.TRANS_DESC,tblTransCode_1.TRANS_CODE
+FROM         dbo.tblPayTo LEFT OUTER JOIN
+                      dbo.tblTransCode tblTransCode_1 ON dbo.tblPayTo.TRANS_CODE = tblTransCode_1.TRANS_CODE LEFT OUTER JOIN
+                      dbo.tblAccount ON dbo.tblPayTo.ACCT_ID = dbo.tblAccount.ACCT_ID LEFT OUTER JOIN
+                      dbo.tblTransCode ON dbo.tblPayTo.TRANS_CODE = dbo.tblTransCode.TRANS_CODE
+WHERE     (dbo.tblPayTo.PAY_STATUS = 'A') AND (dbo.tblTransCode.ARREAR_FLAG = 'Y') AND 
+                      (dbo.tblPayTo.TOTAL_DUE > 0)
+					  order by tblPayTo.BOOK_NO,tblTransCode_1.TRANS_CODE,tblPayTo.PAID_TO
+GO
+
+
+'Put accounts in temp table until after conversion'
+
+
+select * from wrk_Account where acct_id in (
+'005158-1',
+'005158-2',
+'013865-1',
+'013865-2',
+'014703-3',
+'018747-2',
+'023719-1',
+'026145-2',
+'026145-3',
+'027688-1',
+'027992-1',
+'029562-2',
+'029605-1',
+'029660-1',
+'029913-1',
+'029913-2',
+'029954-1',
+'030666-1',
+'030666-2',
+'030723-3',
+'032419-1')
+
+
+
+--RUn the query to get the acct dbid
+update wrk_CkProcess_Checks_Trans 
+set acct_id = 7179
+where acct_id in (
+select acctdbid from wrk_Account where acctname like '%canteen%')
+
+
+--delete the old accounts that are being replaced.
+select *
+--delete 
+from wrk_account where acctdbid in (
+select acctdbid from wrk_Account where acctname like '%canteen%')
+
+
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+3/2/2015
+1) Trying to figure out the accrual amounts to show on the screen when processing each applicant.
+
+This query pulls arrearage amounts from the old system.  We need to make a decision on how to process these or post at conversion
+time.
+
+SELECT     ISNULL(P.TOTAL_DUE, 0) - ISNULL(P.TOTAL_PAID, 0) AS Arrearage, P.BOOK_NO, P.TOTAL_DUE, P.TOTAL_PAID, P.PAID_TO, P.CASE_NO, 
+		                      isnull(dbo.tblInmate.FULL_NAME,'NA') as FULL_NAME, isnull(T.TRANS_DESC,'NA') as TRANS_DESC, isnull(dbo.tblAccount.ACCT_DESC,'NA') as ACCT_DESC
+		FROM         dbo.tblPayTo P INNER JOIN
+		                      dbo.tblTransCode T ON P.TRANS_CODE = T.TRANS_CODE LEFT OUTER JOIN
+		                      dbo.tblAccount ON P.ACCT_ID = dbo.tblAccount.ACCT_ID LEFT OUTER JOIN
+		                      dbo.tblInmate ON P.BOOK_NO = dbo.tblInmate.BOOK_NO
+		WHERE     (T.ARREAR_FLAG = 'Y') AND (P.PAY_STATUS = 'A') /*AND (P.BOOK_NO = '000136') */and P.PAID_To <= '2015-02-25'
+		--and P.BOOK_NO = '038650'
+		and P.TOTAL_DUE <> 0
+		order by P.BOOK_NO, P.PAID_TO, T.TRANS_CODE
+	
+
+		
+		SELECT     ISNULL(P.TOTAL_DUE, 0) - ISNULL(P.TOTAL_PAID, 0) AS Arrearage, P.BOOK_NO, P.TOTAL_DUE, P.TOTAL_PAID, P.PAID_TO, P.CASE_NO, 
+		                      isnull(dbo.tblInmate.FULL_NAME,'NA') as FULL_NAME, isnull(T.TRANS_DESC,'NA') as TRANS_DESC, isnull(dbo.tblAccount.ACCT_DESC,'NA') as ACCT_DESC
+		FROM         dbo.tblPayTo P INNER JOIN
+		                      dbo.tblTransCode T ON P.TRANS_CODE = T.TRANS_CODE LEFT OUTER JOIN
+		                      dbo.tblAccount ON P.ACCT_ID = dbo.tblAccount.ACCT_ID LEFT OUTER JOIN
+		                      dbo.tblInmate ON P.BOOK_NO = dbo.tblInmate.BOOK_NO
+		WHERE     (T.ARREAR_FLAG = 'Y') AND (P.PAY_STATUS = 'A') /*AND (P.BOOK_NO = '000584')*/ and P.PAID_To <= '2015-02-25' and P.Trans_Code Not in ('RB','W1','W2')
+		--and P.BOOK_NO = '038650'
+		and P.TOTAL_DUE <> 0
+		order by P.BOOK_NO, P.PAID_TO, T.TRANS_CODE
+
+
+
+
+Discuss this idea for conversion.
+1) Bring over all transactions like now.
+2) Balance all accounts to zero by placing a dummy balancing number to get the accounts back to zero.
+3) Add the arrearage amount and this would be the starting point for all accounts.
+
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+2/25/2015
+select * from wrk_Account
+where Acct_ID in (
+'005158-1',
+'005158-2',
+'013865-1',
+'013865-2',
+'014703-3',
+'018747-2',
+'023719-1',
+'026145-2',
+'026145-3',
+'027688-1',
+'027992-1',
+'029562-2',
+'029605-1',
+'029660-1',
+'029913-1',
+'029913-2',
+'029954-1',
+'030666-1',
+'030666-2',
+'030723-3',
+'032419-1')
+Canteen accounts from old System
+
+update wrk_Inmate_PaySched
+set AcctID = 7179
+where AcctID in (
+7246,
+7247,
+7333,
+7334,
+7343,
+7404,
+7478,
+7551,
+7552,
+7593,
+5442,
+7626,
+7629,
+7631,
+7634,
+7635,
+7636,
+7658,
+7659,
+7660,
+6201)
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+2/24/2015
+
+Delete from wrk_Receipt_WF where RecptID in (
+select RecptID from wrk_Receipts where checkdate >= '2015-02-20'
+) and ProcessStatus not in ('R')
+
+
+Delete from [wrk_CkProcess_Checks_ln] where processid = 904
+
+Delete  from [wrk_CkProcess_Checks_Trans] where processid = 904
+
+Delete  from [wrk_CkProcess_Checks_hdr] where  processid = 904
+
+update sp_xlat set Value_Integer = 5639  where TranslateName = 'SysDefaults' and Description = 'LastProcessID'
+update sp_xlat set Value_Integer = 6630  where TranslateName = 'SysDefaults' and Description = 'CheckProcessID'
+
+delete from wrk_RunCtnl
+
+ update wrk_PayCalendar set status = 'C' where processdate <= '2015-02-20 00:00:00.000'
+	 delete from wrk_PayCalendar where calendarid not in ('115')
+
+
+--RUn the query to get the acct dbid
+update wrk_CkProcess_Checks_Trans 
+set acct_id = 7179
+where acct_id in (
+select acctdbid from wrk_Account where acctname like '%canteen%')
+
+
+--delete the old accounts that are being replaced.
+select *
+--delete 
+from wrk_account where acctdbid in (
+select acctdbid from wrk_Account where acctname like '%canteen%')
+
+
+
+ DECLARE	@ACCT_ID VARCHAR(255)
+ DECLARE	@ACCTNAME VARCHAR(255)
+ DECLARE	@ADDRESS1 VARCHAR(255)
+ DECLARE	@ADDRESS2 VARCHAR(255)
+ DECLARE	@ZIP VARCHAR(255)
+ DECLARE	@UNIVERSALACCT VARCHAR(255)
+ DECLARE	@EFFDT VARCHAR(255)
+ DECLARE	@PRINTCK VARCHAR(255)
+
+ SET	@ACCT_ID = 'Holding'
+ SET	@ACCTNAME = 'Cash Holding Account'
+ SET	@ADDRESS1 = '12 E. CHURCH STREET'
+ SET	@ADDRESS2 = ''
+ SET	@ZIP = '21703'
+ SET	@UNIVERSALACCT = 'N'
+ SET	@EFFDT = '2/24/2015 2:08:23 PM'
+ SET	@PRINTCK = 'N'
+
+INSERT
+ INTO	WRK_ACCOUNT(ACCT_ID,ACCTNAME,ADDRESS1,ADDRESS2,ZIP,UNIVERSALACCT,EFFDT,PRINTCK) VALUES (@ACCT_ID,@ACCTNAME,@ADDRESS1,@ADDRESS2,@ZIP,@UNIVERSALACCT,@EFFDT,@PRINTCK); 
+ SELECT	@@IDENTITY AS 'IDENTITY'
+
+
+drop view vwInmate_WR_Current
+go
+Create view [dbo].[vwInmate_WR_Current]
+as
+select A.*,B.Book_No,b.FirstName,b.LastName,b.Gender,b.wrtype,C.Description as wrtypeDescr,D.Description as FrequencyDescr,
+CONVERT(VARCHAR(10), WR_Began, 101) WRStart,CONVERT(VARCHAR(10), WR_End, 101) as WREnd
+from wrk_Inmate_wr A,wrk_Inmate B,vwWRType C,vwPayFrequency D
+where A.InmateId = B.InmateID
+and A.WR_Began = (Select MAX(B.wr_began) from wrk_Inmate_wr B where A.InmateId = B.InmateId)
+and B.WRType = C.XlatValue
+and A.PayFreq = D.XlatDBID
+
+GO
+
+Printing check detail on check is not working.  I am tired and I need to put this off for another day.
+change field length to 2000 in wrk_CkProcess_Checks_Ln ckmemo
+
+
+--RUn the query to get the acct dbid
+update wrk_CkProcess_Checks_Trans 
+set acct_id = 7182
+where acct_id in (
+select acctdbid from wrk_Account where acctname like '%treasurer%')
+and acct_id not in (7182)
+
+
+--delete the old accounts that are being replaced.
+select *
+--delete 
+from wrk_account where acctdbid in (
+select acctdbid from wrk_Account where acctname like '%treasurer%')
+and acctdbid not in (7182)
+
+////////Create a check run from existing checks in transaction table and date range///////////////////////////////////////////////////
+
+************************************************************************************************************************
+ Insert into wrk_Receipts(inmateid,InmateReceiptID,CheckDate,CkAmt,CkVendor,CkNbr,Notes,ReferenceInfo)
+  
+ SELECT	Inmateid,'22512' as InmatereceiptID,'2015-02-23' as CheckDate,(HrlyRate * StdHrs) as CkAmtamt,'Dcree' as ckvendor,'' as cknbr,'' as notes,'C' as ReferenceInfo
+ FROM	VWINMATE_WR_CURRENT
+ WHERE	WR_BEGAN <= '2/21/2015'
+	 AND	(WR_END >='2/21/2015' OR (WR_END > '2/21/2015'
+	 AND	WR_END <= '2/21/2015') OR (WR_BEGAN > '2/21/2015'
+	 AND	WR_BEGAN <= '2/21/2015'))
+	 and PayFreq = '115'
+ and inmateid not in (
+
+ SELECT	inmateid
+ FROM	VWRECEIPTS_WF
+ WHERE	PROCESSSTATUS NOT IN ('P')
+)
+
+insert into wrk_Receipt_WF(inmateid,RecptID,ProcessStatus,ProcessID,EffDate,UpdtBy)
+Select inmateid,recptid,'R' as Processstatus,'0' as ProcessID,getdate(),'1'
+from wrk_Receipts
+where RecptID not in (select RecptID from wrk_Receipt_WF)
+select * from wrk_Receipt_wf
+************************************************************************************************************************
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+2/13/2015
+1) Issed found with last round of check processing.
+
+A) On Step 2 of processing after checks have been processed view Unprocessed.  They did not post the accrual and the Room and board
+Suggest not allowing the deletion of payment for room and board.
+
+Process Batch > View Batch 3370 > Click on the SHow Unprocessed.  
+
+B) On Inmate Account search Canteen for Name and then search the account of Canteen.  Inmates are tied to different Canteen accounts so there are multiple checks.
+This query lists payments scheduled to go to different canteen accounts.
+select * from wrk_Inmate_PaySched where acctid in (select acctdbid from wrk_account where AcctName like '%Canteen%')
+
+
+C) Brian Korrell had 2 checks posted and then balance of account was paid to Violet R. Korrel.  This resulted in over payment.
+026643 - CHRISTINA GREEN had 2 checks to be processed to  balance of account to MARILYN MOYERS
+
+d) Create this view so after the transactions status has been set to C it will return what happened
+vwProcessingWF_Status - Is the old view on line 309 of ProcessBatch.
+
+create view [dbo].[vwProcessingWF_Status_NoClear]
+as
+select A.* from ProcessingWF_Ln A
+Where A.IDLNWF = (select MAX(B.idlnwf) from ProcessingWF_Ln B where A.CkProcDBID = B.CkProcDBID and B.status not in ('C'))
+go
+
+2) In looking at the statements there is one with a Balance even though Expenses and Revenue balance on the statement.  The program is summing 
+all expenses and all revenues.  Rework statements but how.
+
+3) Created rpt_checkmemo.aspx to report inmate info feeding the check.
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+2/10/2015
+
+1) Create these transactions in production
+
+  DECLARE	@PARENTID VARCHAR(255)
+ DECLARE	@NEXTNBR VARCHAR(255)
+ DECLARE	@CATEGORYSORT VARCHAR(255)
+ DECLARE	@DESCRIPTION VARCHAR(255)
+ DECLARE	@URL VARCHAR(255)
+ DECLARE	@ORDERBYNBR VARCHAR(255)
+ DECLARE	@MENUNAME VARCHAR(255)
+ DECLARE	@LINKTYPE VARCHAR(255)
+ DECLARE	@STATUS VARCHAR(255)
+ DECLARE	@EFFDATE VARCHAR(255)
+ DECLARE	@METAKEYWORDS VARCHAR(255)
+ DECLARE	@METADESCRIPTION VARCHAR(255)
+ DECLARE	@TXTCOMMENTS VARCHAR(255)
+ DECLARE	@INSTANCE VARCHAR(255)
+
+ SET	@PARENTID = '14'
+ SET	@NEXTNBR = '34'
+ SET	@CATEGORYSORT = '10'
+ SET	@DESCRIPTION = 'Check/Review Batch List'
+ SET	@URL = 'CHECKREVIEWLIST.ASPX'
+ SET	@ORDERBYNBR = '22'
+ SET	@MENUNAME = 'MAIN'
+ SET	@LINKTYPE = 'L'
+ SET	@STATUS = 'A'
+ SET	@EFFDATE = '2/10/2015 9:15:45 AM'
+ SET	@METAKEYWORDS = ''
+ SET	@METADESCRIPTION = ''
+ SET	@TXTCOMMENTS = 'Access batch listings for review and deposit batches.'
+ SET	@INSTANCE = '1'
+
+INSERT
+ INTO	SP_MENU (MENUID,INSTANCE,CATEGORYSORT,DESCRIPTION,PARENTID,URL,ORDERBYNBR,MENUNAME,LINKTYPE,STATUS,EFFDATE,METAKEYWORDS,METADESCRIPTION,DOCUMENTATION) VALUES (@NEXTNBR,@INSTANCE,@CATEGORYSORT,@DESCRIPTION,@PARENTID,@URL,@ORDERBYNBR,@MENUNAME,@LINKTYPE,@STATUS,@EFFDATE,@METAKEYWORDS,@METADESCRIPTION,@TXTCOMMENTS)
+
+DECLARE	@PARENTID VARCHAR(255)
+ DECLARE	@NEXTNBR VARCHAR(255)
+ DECLARE	@CATEGORYSORT VARCHAR(255)
+ DECLARE	@DESCRIPTION VARCHAR(255)
+ DECLARE	@URL VARCHAR(255)
+ DECLARE	@ORDERBYNBR VARCHAR(255)
+ DECLARE	@MENUNAME VARCHAR(255)
+ DECLARE	@LINKTYPE VARCHAR(255)
+ DECLARE	@STATUS VARCHAR(255)
+ DECLARE	@EFFDATE VARCHAR(255)
+ DECLARE	@METAKEYWORDS VARCHAR(255)
+ DECLARE	@METADESCRIPTION VARCHAR(255)
+ DECLARE	@TXTCOMMENTS VARCHAR(255)
+ DECLARE	@INSTANCE VARCHAR(255)
+
+ SET	@PARENTID = '14'
+ SET	@NEXTNBR = '34'
+ 
+INSERT
+ INTO	SP_MENULIST (ROLENAME,MENUID) VALUES ('SYSADMIN',@NEXTNBR)
+
+ INSERT
+ INTO	SP_MENULIST (ROLENAME,MENUID) VALUES ('ProcessChecks',@NEXTNBR)
+
+ Insert into sp_Role (UserDBID,RoleName,Instance)
+ Values('3','ProcessChecks','1')
+
+
+
+ Insert into sp_xlat(instance,translatename,description,value_text,value_number,value_integer,value_longtext,orderbynbr,lstupdt)
+values('1','CheckWF','Received','R','0','0','Workflow Codes used to process checks','10',getdate())
+
+Insert into sp_xlat(instance,translatename,description,value_text,value_number,value_integer,value_longtext,orderbynbr,lstupdt)
+values('1','CheckWF','Reviewed','C','0','0','Workflow Codes used to process checks','20',getdate())
+
+Insert into sp_xlat(instance,translatename,description,value_text,value_number,value_integer,value_longtext,orderbynbr,lstupdt)
+values('1','CheckWF','Deposited','D','0','0','Workflow Codes used to process checks','30',getdate())
+
+Insert into sp_xlat(instance,translatename,description,value_text,value_number,value_integer,value_longtext,orderbynbr,lstupdt)
+values('1','CheckWF','Cancelled','X','0','0','Workflow Codes used to process checks','50',getdate())
+
+Insert into sp_xlat(instance,translatename,description,value_text,value_number,value_integer,value_longtext,orderbynbr,lstupdt)
+values('1','CheckWF','Processing','P','0','0','Workflow Codes used to process checks','40',getdate())
+
+Insert into sp_xlat(instance,translatename,description,value_text,value_number,value_integer,value_longtext,orderbynbr,lstupdt)
+values('1','Xlatnames','CheckWF','CheckWF','0','0','Workflow Codes used to process checks','0',getdate())
+
+Create View vwCheckWF
+as
+Select XlatDBID,Description,Value_Text,OrderByNbr 
+from sp_xlat where TranslateName = 'CheckWF'
+
+
+drop view vwReceipts_WF
+go
+Create view [dbo].[vwReceipts_WF]
+as
+select B.RecptID,B.InmateID,B.CheckDate,Convert(varchar(10),B.CheckDate,101) as DisplayCheckDate,B.CkAmt,B.CkNbr,B.CkVendor,B.FirstName,B.InmateReceiptID,B.LastName,B.Notes,B.ProcessID,B.Processstatus
+,B.ReferenceInfo,B.RecWfDBID,B.EffDate,Convert(varchar(10),B.EffDate,101) as DisplayEffectiveDate
+,A.Book_No,A.FirstName as InmateFirst,A.LastName as InmateLast
+,C.AcctDBID,C.AcctName,C.Address1,C.Address2,C.Zip 
+,D.Description as WRType
+,E.Description as WFDescr
+from wrk_inmate A, vwReceipts_Temp B
+,wrk_Account C,sp_xlat D,vwCheckWF E
+Where A.InmateID = B.InmateID
+and A.Book_No = C.Acct_ID
+and D.TranslateName = 'Wrtype'
+and D.Value_text = A.WrType
+and B.Processstatus = E.Value_Text
+GO
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+12/16/2014
+1)
+
+drop view vwInmate_WR_Current
+go
+Create view [dbo].[vwInmate_WR_Current]
+as
+select A.*,B.Book_No,b.FirstName,b.LastName,b.Gender,b.wrtype,
+CONVERT(VARCHAR(10), WR_Began, 101) WRStart,CONVERT(VARCHAR(10), WR_End, 101) as WREnd
+from wrk_Inmate_wr A,wrk_Inmate B
+where A.InmateId = B.InmateID
+and A.WR_Began = (Select MAX(B.wr_began) from wrk_Inmate_wr B where A.InmateId = B.InmateId)
+
+GO
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+12/9/2014
+
+
+1) Run this sql on production database.
+
+drop view vwPayFrequency
+go
+create view [dbo].[vwPayFrequency]
+as
+select XlatDBID,Description,Value_Number as NbrDays,Value_Longtext as LongDescr,Value_Text as Status,Lstupdt as LastAccrueDt , OrderByNbr
+--select *
+--Status = O=Currently Open C=Completed/Closed
+from sp_Xlat where TranslateName = 'Payperiods'
+GO
+
+update sp_xlat set Description = 'Bi-Weekly 1',OrderByNbr = 20 where  TranslateName = 'payperiods' and XlatDBID = 116
+update sp_xlat set OrderByNbr = 40 where  TranslateName = 'payperiods' and XlatDBID = 117
+update sp_xlat set OrderByNbr = 50 where  TranslateName = 'payperiods' and XlatDBID = 118
+update sp_xlat set OrderByNbr = 10 where  TranslateName = 'payperiods' and XlatDBID = 115
+
+Insert into sp_xlat(instance,translatename,description,value_text,value_number,value_integer,value_longtext,orderbynbr,lstupdt)
+values('1','payperiods','Bi-Weekly 2','C','14.0','0','Pay every 2 weeks. Opposite Bi-weekly 1','30',getdate())
+
+Insert into wrk_PayCalendar(CalendarID,ProcessDate,Status)
+values(115,'12/12/2014','P')
+
+Insert into wrk_PayCalendar(CalendarID,ProcessDate,Status)
+values(116,'12/12/2014','P')
+
+Insert into wrk_PayCalendar(CalendarID,ProcessDate,Status)
+values(391,'12/5/2014','P')
+
+drop table wrk_PayCalendar
+go
+Create table wrk_PayCalendar(
+PayID int primary key identity(1,1)
+,CalendarID int
+,ProcessDate datetime
+,Status varchar(1)
+)
+go
+
+drop view vwPayCalendar
+go
+Create View vwPayCalendar
+as
+Select A.PayID,A.Calendarid,CONVERT(VARCHAR(10), A.ProcessDate, 101) AS AccrueThruDate,A.ProcessDate
+,A.Status
+,case when A.Status = 'C' then 'Closed' when A.status = 'O' then 'Open' else 'Pending' end as statusDescr
+,B.Description,B.NbrDays
+from wrk_paycalendar A,vwPayFrequency B
+Where B.XlatDBID = A.Calendarid
+go
+
+
+DECLARE	@PARENTID VARCHAR(255)
+ DECLARE	@NEXTNBR VARCHAR(255)
+ DECLARE	@CATEGORYSORT VARCHAR(255)
+ DECLARE	@DESCRIPTION VARCHAR(255)
+ DECLARE	@URL VARCHAR(255)
+ DECLARE	@ORDERBYNBR VARCHAR(255)
+ DECLARE	@MENUNAME VARCHAR(255)
+ DECLARE	@LINKTYPE VARCHAR(255)
+ DECLARE	@STATUS VARCHAR(255)
+ DECLARE	@EFFDATE VARCHAR(255)
+ DECLARE	@METAKEYWORDS VARCHAR(255)
+ DECLARE	@METADESCRIPTION VARCHAR(255)
+ DECLARE	@TXTCOMMENTS VARCHAR(255)
+ DECLARE	@INSTANCE VARCHAR(255)
+
+ SET	@PARENTID = '3'
+ SET	@NEXTNBR = '32'
+ SET	@CATEGORYSORT = '10'
+ SET	@DESCRIPTION = 'Processing Periods'
+ SET	@URL = 'PAYCALENDAR.ASPX'
+ SET	@ORDERBYNBR = '80'
+ SET	@MENUNAME = 'MAIN'
+ SET	@LINKTYPE = 'L'
+ SET	@STATUS = 'A'
+ SET	@EFFDATE = '12/9/2014 12:47:12 PM'
+ SET	@METAKEYWORDS = ''
+ SET	@METADESCRIPTION = ''
+ SET	@TXTCOMMENTS = 'Add processing periods to the inmate calendar. THese are the accrue thru date for processing.'
+ SET	@INSTANCE = '1'
+
+INSERT
+ INTO	SP_MENU (MENUID,INSTANCE,CATEGORYSORT,DESCRIPTION,PARENTID,URL,ORDERBYNBR,MENUNAME,LINKTYPE,STATUS,EFFDATE,METAKEYWORDS,METADESCRIPTION,DOCUMENTATION) 
+ VALUES (@NEXTNBR,@INSTANCE,@CATEGORYSORT,@DESCRIPTION,@PARENTID,@URL,@ORDERBYNBR,@MENUNAME,@LINKTYPE,@STATUS,@EFFDATE,@METAKEYWORDS,@METADESCRIPTION,@TXTCOMMENTS)
+
+
+ INSERT
+ INTO	SP_MENULIST (ROLENAME,MENUID) VALUES ('SYSADMIN','32')
+
+
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+11/16/2014
+
+
+update sp_xlat set value_integer = '6000'  where TranslateName = 'SysDefaults' And Description = 'LastProcessID'
+update sp_xlat set value_integer = '6000'  where TranslateName = 'SysDefaults' And Description = 'LastReceiptNbr'
+update sp_menu set URL = 'CheckDepositProcessing.aspx?review=R'  where MenuID = 23
+update sp_menu set URL = 'CheckDepositProcessing.aspx?review=D'  where MenuID = 17
+update sp_menu set URL='chkrunctnl.aspx', Documentation = 'Check Processing Step 1: Create batch to Process checks and payments to inmates and vendors'  where MenuID = 18
+update sp_menu set url='processbatch.aspx', Documentation = 'Check Processing Step 2: Process inmate batch information. Creates check transactions to pay restituion and inmate expenses while in Work Release'  where MenuID = 19
+update sp_menu set url='CheckProcessing.aspx', Documentation = 'Check Processing Step 3: Create and Print Checks for open batches.'  where MenuID = 20
+
+
+insert into sp_xlat(instance,TranslateName,Description,Value_Text,Value_Integer,Value_Number,Value_Longtext,OrderByNbr,lstupdt)
+select instance,TranslateName,'CheckProcessID' as Description,Value_Text,'5000' as Value_Integer,Value_Number,'Increment for Check Run Processing' as Value_Longtext,OrderByNbr,lstupdt
+from sp_xlat where TranslateName = 'SysDefaults' And Description = 'LastProcessID'
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+'When Updateing the database inserting info or alter/adding tables.
+select * from sp_xlat where translatename = 'sysdefaults' and Description='DevVersion'
+update sp_xlat set Value_Text = '2.20140623',Lstupdt=getdate() where translatename = 'sysdefaults' and Description='DevVersion'
+
+1) Add this index to the database.
+
+CREATE NONCLUSTERED INDEX [wrk_Account_A] ON [dbo].[wrk_Account]
+(
+	[Acct_ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+GO
+
+12/04/2014 ----Add these to the database
+CREATE NONCLUSTERED INDEX [wrk_Receipt_wf_D] ON [dbo].[wrk_Receipt_WF]
+(
+	[upDtBy] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+GO
+
+CREATE NONCLUSTERED INDEX [wrk_inmate_E] ON [dbo].[wrk_inmate]
+(
+	[Book_No] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+GO
+
+CREATE NONCLUSTERED INDEX [wrk_Account_A] ON [dbo].[wrk_Account]
+(
+	[Acct_ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+GO
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+3/25/2014
+
+1) Desgined and created 2 tables.  All check received on the account will be posted and tracked in these 2 tables.
+The workflow steps are:
+1) a) Receive the check and print a receipt.  Create a separate ReceiptID so I can merge the info with existing data.
+b) When depositing checks to the bank create a report that lists all checks in a status of "R".  Report list the check
+informaton and change status from R to D.
+c) When selecting the check to process a check run put a status of "N" and then put the check information in the processing table.
+d) Change status to "C" when check run is complete.
+E) If check is canceled for any reason insert an x row to cancel.
+f) The wrk_Receipts table is written to when check is recieved.  All status changes are added to the workflow table.
+g) Create view with the most current status.  Also, a screen will be need to drill down on the work flow.
+
+create table wrk_Receipts(
+RecptID integer Primary Key identity(1,1)
+,InmateID int
+,InmateReceiptID int --System Generated
+,CheckDate datetime
+,CkAmt decimal(9,2)
+,CkVendor varchar(100)
+,CkNbr varchar(15)
+,Notes varchar(250)
+,ReferenceInfo varchar(30)
+,ProcessStatus varchar(1) --R=Recieve D=Deposited N=Check Run Started C=Check Run Completed X=Deposit Canceled
+)
+
+Create Table wrk_Receipt_WF(
+RecWfDBID int Primary Key identity(1,1)
+,InmateID int
+,RecptID int --insert a row for each step in the processing
+,ProcessStatus varchar(1) --R=Recieve D=Deposited R=Check Run Started C=Check Run Completed X=Deposit Canceled
+,ProcessID int --Batch ID number for each step.
+,EffDate datetime
+,UpdtBy int
+)
+
+2) Created CkReceipt.ascx as a user control to be used to input and print receipts.  Code is written but not debugged yet.
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+3/30/2014
+1) Use this value to track the last Process ID for check runs and deposits.
+
+Insert into sp_xlat(instance,translatename,description,value_text,value_number,value_integer,value_longtext,orderbynbr,lstupdt)
+values('1','SysDefaults','LastProcessID','','0.0','1000','Increment ProcessID for deposits and Check Runs','0',getdate())
+
+2) ProcessRunctnl.aspx - Created to create the run control.  Use for deposits and to create check runs.  Worked on deposits today.
+3) CkDeposit.ascx - Form pulls a checks that have been received but not deposited.
+4) wrk_Process_Schedule table was created to store run control in.
+5) vwReceipts_Temp is a staging table for vwReceipts_WF.  This view returns all information about a check deposit and the last effective date row to display
+the most current status of the deposit.
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+4/1/2014
+select * from tblaccount where ACCT_DESC <> acct_name and ACCT_DESC <> '' and ZIP <> '' and ACCT_ADDR1 <> ''
+
+update tblaccount set ACCT_NAME = ACCT_DESC
+where ACCT_ID in ('034110-1','001541','020534-1','024292-1','024489-1','025334-1','025334-2','026145-1','029592','033277-1','034110-2','030862-2','033874-2') 
+
+--This logic may be all that needs to be imported as acct
+select * from tblaccount where ACCT_ID not in (
+select distinct book_no from tblInmate
+) and
+ACCT_ID not like '%-%'
+
+and
+select * from tblaccount where ACCT_ID in (
+select distinct book_no from tblInmate
+)
+
+--Get people that have a security deposit.
+select * from tblinmate where BOOK_NO not in (
+select distinct BOOK_NO from tbltrans where TRANS_CODE = 'SD'
+) and BOOK_NO in
+(select distinct ACCT_ID from tblaccount)
+
+1) Use these queries for conversion of Account information.  Going forward add Inmate account using Bookno for default Inmate account and then
+increment 5000 for additional accounts or maybe just leave it like it is.  Why fix it. It works.  Give some more thought.
+
+2) On check screen use the following transactions.  RC=ReturnCheck,RF=ReturnCheckFee,SD=SecurityDeposit,C=CashorCheck 
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+5/6/2014
+
+1) created InsertProcessingTable function.
+
+Select from wrk_Inmate_PaySched to insert into wrk_CKProcess_Temp1 temp table.  This table will be used for processing transactions.
+Any Transactions that effect processing should be input to the wrk_Inmate_PaySched table. Access from Inmate screen Schedule Charges Screen.
+
+2) Thinking about using wrk_Inmate_PaySched dates to determine what should be processed.
+
+3) Maybe set a flag when the first check is input to the system.
+
+4) Started to create custom processing logic based on Trancode.
+
+5) Still need to figure out starting and ending logic for transaction being selected.
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+5/13/2014
+1) Created batch process for checks that don't cover the amount of the expenses.
+2) On ProcessBatch.aspx added panels to Post a check that was received after the pay run control was created.
+3) Views Created to get balances of processing. vwCkProcessing_Processing contains totals of expenses and one for checks.  Reports transactions
+that have gone the calcuation process.
+
+4) Batch Processing Pulls all checks in the date range and puts the values in the temp table.
+
+--Step 1 == select * from wrk_RunCtnl where frequencyid = 115 and ProcessID = 1023
+The run control is created in this table.  There should only be 1 open run control for each of the different frequencies.
+The same frequency should not be open at the same time
+
+--Step 1a ++ get the last processing id for run control== select * from sp_xlat where TranslateName = 'PayPeriods' --These are the periods to select from.
+	select * from sp_xlat where Translatenmae = 'SysDefaults' And Description = 'LastProcessID'
+--step 2 == Pull Inmates that are in the processing frequency and workrelease begin and end dates in the range of processing.
+	select * from vwInmate_WR_Current where PayFreq = 115 and WR_Began <= '4/11/2014' and Wr_End >= '4/18/2014'
+	Or (wr_end > '4/11/2014' and Wr_End <= '4/18/2014')
+	or (WR_Began > '4/11/2014' and WR_Began <= '4/18/2014')
+	
+--Step 3 == --Loop thru inmates selected in step 2 WRID is the period DBID of the period in work release.
+	select * from wrk_Inmate_PaySched where InmateID = 	12 and WRID = 4
+	and (PrdStart <= '4/11/2014' and PrdEnd >= '4/18/2014'
+	Or (PrdStart >= '4/11/2014' and PrdStart <= '4/18/2014')
+	or (PrdEnd >= '4/11/2014' and PrdEnd <= '4/18/2014'))
+
+	
+--Step 4 ++ --Loop thru inmate transactions selected in step 3 and post to temp table.  All transactions are posted as P for processing.
+select * from wrk_CKProcess_Temp1 --Insert transactions into this temp table.  Contain raw transactions before starting processing.
+
+    'Flag settings on Processing table.
+    'P = Pending
+    'Z = OK To Process
+    'U = Unavaliable check amt to pay but reviewed
+
+5) Panel 4 lists the amounts that were processed and shows totals of transactions that matched.  If not matched they are not set to 0.
+This panel will be used to check the box to OK to Pay.  Maybe create a table to track which inmates are cleared.  Not sure how to clear yet.
+
+6) Panel 5 will list the detail transactions for each Inmate.  Working on view to display transactions.
+
+7) Put this in the code when a new account is added to create the account for the inmate so that checks and other items can be sent to the inmate.
+insert into wrk_Account(Acct_id,AcctName,Address1,Address2,Zip,UniversalAcct,EffDt)
+Select A.Book_No as Acct_id,rtrim(A.FirstName) + ' ' + Rtrim(A.LastName) as Name,Street1, AptNbr,Zip,'N' as UniversalAcct,GETDATE()
+from wrk_Inmate A,wrk_Inmate_Address B
+where A.InmateID = B.InmateID
+and a.book_no not in ('034680')
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+5/20/2014
+1) Created processing views.
+
+select * from wrk_CKProcess_Temp1 --Source of all processing transactions.
+select * from vw_CKProcess_Temp1_Expenses
+select * from vw_CKProcess_Temp1_Checks
+select * from vw_CKProcess_Temp1_Calculated
+select * from vwProcessingCalcs_Temp Order By ProcessID,InmateID --Total Check, Expenses to be paid, Calculated Due Amts,Calc Remain Bal
+Select * from ProcessingWF --This is the header for payment
+Select * from vwProcessingWF_HdrStatus --Latest Status for the Inmate being processed.
+Select * from ProcessingWF_Ln --Status of each row. History detail
+select * from vwProcessingWF_Status --Latest Status of each row
+select * from vwCkProcessing_Ln_WFStatus --Detail and status of each row.
+select * from vwCkProcessing_WF_TempSum_O --Temporary processing table.  Combines 2 views to get totalling information.
+--select * from vwCkProcessing_Expenses --Previoususly created not used now.
+--vwCkProcessing_Checks --Previoususly created not used now.
+---vwCkProcessing_Processing --Previoususly created not used now.
+
+2) Need to test the status tables.  Created to track history of each transaction.  Need to decide if this is way to go.
+3) Created ProcessBatch.aspx to see the batch and drill down and work to approve the transaction.  Not complete at this point. Working on 
+the Detail screen.
+4) ProcessPayDetial.ascx is detail screen.  Needs to be finished.
+5) Use wrk_Audit table to write all changes to data.  May be the easiest way to deal with history information.
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+5/27/2014
+1) Created processing Tables.
+
+select * from wrk_Audit --Write old and new values for transaction during transaction processing.
+Select * from vwCkProcessing_ProcessingBal Where ProcessDiff = 0  --Used to pull rows that have been cleared to pay.
+select * from wrk_CkProcess_Checks_Trans - --Put the transactions to be paid in this table.
+select * from wrk_CkProcess_Checks_Hdr --Put check range for printing.
+select * from wrk_CkProcess_Checks_Ln --Put the status of each check in this table = I = Issued X=Cancelled
+select * from wrk_CkProcess_Checks_Proc --Put the last check issued to the transaction.  Could have a cancelled check and Issued check
+
+_-The page was created but no programming started yet. CheckProcessing.aspx
+
+----THese 2 queries will pull expenses that are OK to pay and balanced to zero with incoming check amounts.
+--1st put the expenses to be processed into this table for a check to be created.
+insert into wrk_CkProcess_Checks_Trans(CkProcDBID,ProcessID,InmateID,Trans_Code,Acct_ID,PayAmt,Trans_Note,ProcessorID,ProcessDT)
+Select CkProcDBID,ProcessID,InmateID,Trans_Code,Acct_ID,PayAmt,Trans_Note,'' as ProcessorID,GETDATE() as ProcessDT
+from vwCkProcessing_Ln_WFStatus 
+where ProcessID = '1035'  and WFStatus = 'O' and InmateID in (
+Select InmateID from vwCkProcessing_ProcessingBal Where ProcessDiff = 0 and ProcessID = '1035')
+
+
+--Flag Workflow as processed so they don't get picked up again. Do this step last
+insert into ProcessingWF_Ln (CkProcDBID,ProcessID,InmateID,Status,EffDate)
+select CkprocDBID,ProcessID,InmateID,'C' as Status,GETDATE() 
+from vwCkProcessing_Ln_WFStatus where ProcessID = '1035'  and WFStatus = 'O' and InmateID in (
+Select InmateID from vwCkProcessing_ProcessingBal Where ProcessDiff = 0 and ProcessID = '1035')
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+6/13/2014
+1) Created function to spell out the name of a value for putting on a check. 
+ strAmount = "4589.42"
+
+        Dim x As New clsConversion
+        Label1.Text = x.ConvertNumberToWords(strAmount)
+
+2) Post checks to wrk_CkProcess_Checks_Trans table. Marked as completed in temp table.  Pull only transactions that are flagged
+as Ok To Pay and the Inmate has to be marked as OK to pay.
+
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+6/23/2014
+
+1) Create/edit two tables to create the checks.  The Items in line will be pulled by vendor from wrk_CkProcess_Checks_trans.  Checks are issued to vendors
+so check numbers should be assigned to each vendor.
+2) Use the Function from previous day to create the english version of the check.
+3) Tie hdr check range to each ckec in the batch.
+
+select * from vwCkFinal_InmateDetail
+
+drop table wrk_CkProcess_Checks_Ln
+go
+Create table wrk_CkProcess_Checks_Ln
+(
+CkLnDBID int primary key identity(1,1)
+,CkHdrDBID int
+,ProcessID int --This is the batch number where the transactions came from
+,VendorAcctID int
+,CheckNbr int
+,Reference varchar(15)
+,CkAmount decimal(9,2)
+,CkAmtLong varchar(250)
+,CkDate varchar(15)
+,CKMemo varchar(200)
+,CKStatus varchar(1)
+,EffDate datetime
+
+)
+
+drop table wrk_CkProcess_Checks_Hdr
+go
+CREATE TABLE [dbo].[wrk_CkProcess_Checks_Hdr](
+	[CkHdrDBID] [int] IDENTITY(1,1) NOT NULL,
+	[CheckStartNbr] [int] NULL,
+	[CheckEndNbr] [int] NULL,
+	ProcessStatus varchar(1),
+	Processid int, --This is the batch number where the transactions came from
+	[ProcessorID] [varchar](15) NULL,
+	[ProcessDt] [datetime] NULL)
+
+	4) Use this to do the insert
+		select Acct_ID,Sum(PayAmt) as VendorTotal
+		from wrk_CkProcess_Checks_trans
+		where ProcessID = 1035 and Trans_code not in ('C')
+		group by acct_id
+
+	5) This stuff is not done yet.  This is currently being worked on do this tuesday.
+
+	/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+07/01/2014
+1) All transaction have been cleared out to start process from beginning.
+2) Check views and tables to insure proper values are being picked up.  All Inmates in system have allowances to pay.
+3) starting the clean up phase and working out bugs.  Created a definition of all tables in the System File Query.txt table.
+
+	/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+07/02/2014
+1) What account should checks be deposited to.  Right now 7184 is Home Detention Funds.  Then come out of that account while processing.
+
+	/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+07/25/2014
+1) Add Contra accounts to the calcualations. The vw_CKProcess views look like they are calculating properly to take into account
+the contra account.
+
+2) update wrk_account set PrintCk = 'Y' Added this field to the account screen so for Contra Accounts no checks would be printed and these
+would become balance only accounts. Screen not built to add this value to the account.
+
+3) The contra account has not been added into the process yet to when importing balance information for processing.  I just finished processing
+accounts and OK to pay for contra accounts.
+
+4) My thinking on contra prococessing.
+	1) When reconciling the Process Batch screen they would add a Contra account and put a positive number in to get the expenses + contra
+	and subtract that balance from the cash coming in.  
+	2) When putting transactions in contra account they would use a non check printing account.
+	3) I think the problem is comingling balance sheet and Income transactions together.  Contra accounts will carry a balance.
+
+5) Not written yet is when processing the Contra account balance use a negative number to bring the balance out or down to zero.  The normal balance
+for the contra account should be zero.
+
+
+	/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+8/5/2014
+1) Set up Account to park Contra Account Money in.
+
+
+	/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+8/15/2014 Check formulat definition
+
+=Fields!AcctName.Value & vbcrlf & Fields!Address1.Value & 
+ iif( Fields!Address2.Value <> "", vbcrlf & Fields!Address2.Value , "")
+ & vbcrlf & Fields!City.Value & ", " & Fields!State.Value & " " & Fields!Zip.Value
+
+ =Fields!CkAmtLong.Value
+ =Fields!CkDate.Value
+ =Fields!CkAmount.Value
+
+ ="Check Date: " & Fields!CkDate.Value & vbcrlf & "Check Number: " & Fields!CheckNbr.Value & vbcrlf & "Check Amount: $ " & Fields!CkAmount.Value
+
+ =Fields!AcctName.Value & Microsoft.VisualBasic.Constants.vbcrlf & Fields!Address1.Value & Microsoft.VisualBasic.Interaction.iif(Fields!Address2.Value <> "", Microsoft.VisualBasic.Constants.vbcrlf & Fields!Address2.Value, "") & Microsoft.VisualBasic.Constants.vbcrlf & Fields!City.Value & ", " & Fields!State.Value & " " & Fields!Zip.Value
+
+
+
+ Basic definition
+
+ <?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <Body>
+    <ReportItems>
+      <Tablix Name="Tablix1">
+        <TablixBody>
+          <TablixColumns>
+            <TablixColumn>
+              <Width>4.5625in</Width>
+            </TablixColumn>
+          </TablixColumns>
+          <TablixRows>
+            <TablixRow>
+              <Height>3.03125in</Height>
+              <TablixCells>
+                <TablixCell>
+                  <CellContents>
+                    <Rectangle Name="Rectangle1">
+                      <KeepTogether>true</KeepTogether>
+                      <Style>
+                        <Border>
+                          <Style>None</Style>
+                        </Border>
+                      </Style>
+                    </Rectangle>
+                  </CellContents>
+                </TablixCell>
+              </TablixCells>
+            </TablixRow>
+          </TablixRows>
+        </TablixBody>
+        <TablixColumnHierarchy>
+          <TablixMembers>
+            <TablixMember />
+          </TablixMembers>
+        </TablixColumnHierarchy>
+        <TablixRowHierarchy>
+          <TablixMembers>
+            <TablixMember>
+              <Group Name="Details" />
+            </TablixMember>
+          </TablixMembers>
+        </TablixRowHierarchy>
+        <Height>3.03125in</Height>
+        <Width>4.5625in</Width>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+        </Style>
+      </Tablix>
+    </ReportItems>
+    <Height>8.89458in</Height>
+    <Style />
+  </Body>
+  <Width>10.27208in</Width>
+  <Page>
+    <LeftMargin>1in</LeftMargin>
+    <RightMargin>1in</RightMargin>
+    <TopMargin>1in</TopMargin>
+    <BottomMargin>1in</BottomMargin>
+    <Style />
+  </Page>
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="ChkData">
+      <ConnectionProperties>
+        <DataProvider>System.Data.DataSet</DataProvider>
+        <ConnectString>/* Local Connection */</ConnectString>
+      </ConnectionProperties>
+      <rd:DataSourceID>1859794f-1ae2-453e-a057-0e57dd3a0d70</rd:DataSourceID>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="CheckData">
+      <Query>
+        <DataSourceName>ChkData</DataSourceName>
+        <CommandText>/* Local Query */</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="CkAmount">
+          <DataField>CkAmount</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="CkAmtLong">
+          <DataField>CkAmtLong</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="CkDate">
+          <DataField>CkDate</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="CkMemo">
+          <DataField>CkMemo</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="AcctName">
+          <DataField>AcctName</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Address1">
+          <DataField>Address1</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Address2">
+          <DataField>Address2</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="City">
+          <DataField>City</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="State">
+          <DataField>State</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Zip">
+          <DataField>Zip</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="CheckNbr">
+          <DataField>CheckNbr</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+      <rd:DataSetInfo>
+        <rd:DataSetName>ChkData</rd:DataSetName>
+        <rd:SchemaPath>C:\inetpub\wwwroot\DotNet\WorkRelease\Dev\Reports\App_Code\ChkData.xsd</rd:SchemaPath>
+        <rd:TableName>ChkAmt</rd:TableName>
+        <rd:TableAdapterFillMethod />
+        <rd:TableAdapterGetDataMethod />
+        <rd:TableAdapterName />
+      </rd:DataSetInfo>
+    </DataSet>
+  </DataSets>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportID>12866c00-7182-4179-8ffb-324de2292a45</rd:ReportID>
+</Report>
+
+
+
+
+second definition
+<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <Body>
+    <ReportItems>
+      <Tablix Name="Tablix1">
+        <TablixBody>
+          <TablixColumns>
+            <TablixColumn>
+              <Width>4.5625in</Width>
+            </TablixColumn>
+          </TablixColumns>
+          <TablixRows>
+            <TablixRow>
+              <Height>3.03125in</Height>
+              <TablixCells>
+                <TablixCell>
+                  <CellContents>
+                    <Rectangle Name="Rectangle1">
+                      <ReportItems>
+                        <Textbox Name="Textbox2">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox2</rd:DefaultName>
+                          <Top>0.57167in</Top>
+                          <Left>0.42583in</Left>
+                          <Height>0.25in</Height>
+                          <Width>1.49306in</Width>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                        <Textbox Name="Textbox3">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox3</rd:DefaultName>
+                          <Top>0.57167in</Top>
+                          <Left>1.98833in</Left>
+                          <Height>0.25in</Height>
+                          <Width>1in</Width>
+                          <ZIndex>1</ZIndex>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                        <Textbox Name="Textbox4">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox4</rd:DefaultName>
+                          <Top>0.57167in</Top>
+                          <Left>3.20708in</Left>
+                          <Height>0.25in</Height>
+                          <Width>1in</Width>
+                          <ZIndex>2</ZIndex>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                        <Textbox Name="Textbox5">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox5</rd:DefaultName>
+                          <Top>1.07167in</Top>
+                          <Left>0.42583in</Left>
+                          <Height>0.25in</Height>
+                          <Width>3.3125in</Width>
+                          <ZIndex>3</ZIndex>
+                          <Style>
+                            <Border>
+                              <Style>None</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </ReportItems>
+                      <KeepTogether>true</KeepTogether>
+                      <Style>
+                        <Border>
+                          <Style>None</Style>
+                        </Border>
+                      </Style>
+                    </Rectangle>
+                    <rd:Selected>true</rd:Selected>
+                  </CellContents>
+                </TablixCell>
+              </TablixCells>
+            </TablixRow>
+          </TablixRows>
+        </TablixBody>
+        <TablixColumnHierarchy>
+          <TablixMembers>
+            <TablixMember />
+          </TablixMembers>
+        </TablixColumnHierarchy>
+        <TablixRowHierarchy>
+          <TablixMembers>
+            <TablixMember>
+              <Group Name="Details" />
+            </TablixMember>
+          </TablixMembers>
+        </TablixRowHierarchy>
+        <KeepTogether>true</KeepTogether>
+        <PageBreak>
+          <BreakLocation>End</BreakLocation>
+        </PageBreak>
+        <Height>3.03125in</Height>
+        <Width>4.5625in</Width>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+        </Style>
+      </Tablix>
+    </ReportItems>
+    <Height>8.89458in</Height>
+    <Style />
+  </Body>
+  <Width>10.27208in</Width>
+  <Page>
+    <LeftMargin>1in</LeftMargin>
+    <RightMargin>1in</RightMargin>
+    <TopMargin>1in</TopMargin>
+    <BottomMargin>1in</BottomMargin>
+    <Style />
+  </Page>
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="ChkData">
+      <ConnectionProperties>
+        <DataProvider>System.Data.DataSet</DataProvider>
+        <ConnectString>/* Local Connection */</ConnectString>
+      </ConnectionProperties>
+      <rd:DataSourceID>1859794f-1ae2-453e-a057-0e57dd3a0d70</rd:DataSourceID>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="CheckData">
+      <Query>
+        <DataSourceName>ChkData</DataSourceName>
+        <CommandText>/* Local Query */</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="CkAmount">
+          <DataField>CkAmount</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="CkAmtLong">
+          <DataField>CkAmtLong</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="CkDate">
+          <DataField>CkDate</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="CkMemo">
+          <DataField>CkMemo</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="AcctName">
+          <DataField>AcctName</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Address1">
+          <DataField>Address1</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Address2">
+          <DataField>Address2</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="City">
+          <DataField>City</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="State">
+          <DataField>State</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Zip">
+          <DataField>Zip</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="CheckNbr">
+          <DataField>CheckNbr</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+      <rd:DataSetInfo>
+        <rd:DataSetName>ChkData</rd:DataSetName>
+        <rd:SchemaPath>C:\inetpub\wwwroot\DotNet\WorkRelease\Dev\Reports\App_Code\ChkData.xsd</rd:SchemaPath>
+        <rd:TableName>ChkAmt</rd:TableName>
+        <rd:TableAdapterFillMethod />
+        <rd:TableAdapterGetDataMethod />
+        <rd:TableAdapterName />
+      </rd:DataSetInfo>
+    </DataSet>
+  </DataSets>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportID>12866c00-7182-4179-8ffb-324de2292a45</rd:ReportID>
+</Report>

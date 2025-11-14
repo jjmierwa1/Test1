@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<preserve resultType="3" virtualPath="/PRD1/UserControls/BatchAdjustment.ascx" hash="90b41cf0f" filehash="6834d9e0626caafe" flags="110000" assembly="WorkReleaseDll" type="ASP.usercontrols_batchadjustment_ascx">
+  <filedeps>
+    <filedep name="/PRD1/UserControls/BatchAdjustment.ascx" />
+    <filedep name="/PRD1/UserControls/BatchAdjustment.ascx.vb" />
+  </filedeps>
+</preserve>

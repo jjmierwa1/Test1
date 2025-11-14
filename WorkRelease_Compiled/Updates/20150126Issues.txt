@@ -1,0 +1,54 @@
+﻿insert into wrk_CKProcess_Temp1(ProcessID,Schdid,acct_id,trans_code,inmateid,trans_amt,trans_note,processstatus,trans_type,updtby,processdt,SeqNbr,PayAmt)
+select '3368' as RunCtnlDB,RecptID as Schdid,AcctDBID as acct_id,ReferenceInfo as TransCode,InmateID,CkAMt,Notes,'P' as processstatus,'I' as TransType,'pfhawkins' as Updtby,getdate(),'0' as SeqNbr,CkAMt
+from vwReceipts_WF where processstatus = 'D'
+and InmateID in 
+(select * from wrk_CKProcess_Temp1 where ProcessID = 3368 and Trans_Code = 'c')
+select * from wrk_CKProcess_Temp1
+        '--Step 2 populate the check workflow into a processing status. Pulls the Deposit row and copies it into a processing row.
+Insert into wrk_Receipt_WF(InmateID,RecptID,ProcessStatus,ProcessID,EffDate,UpdtBy)
+select InmateID,Schdid,'P' as Status,ProcessID,getdate() as effdate,'1' as UpdtBY
+--select *
+from wrk_CKProcess_Temp1
+where ProcessID = 3368
+and Trans_code = 'C'
+--select * from wrk_Receipt_WF
+
+        'Set the flag to approved to pay for all checks input into the system.
+insert into ProcessingWF_Ln(CKProcDBID,ProcessID,InmateID,Status,EffDate)
+Select CKProcDBID,ProcessID,InmateID,'O' as ProcessStatus,getdate() as EffDate
+from wrk_CKProcess_Temp1
+where ProcessID = 3368
+and Trans_code = 'C'
+
+select * from wrk_receipts where RecptID >= 5032
+select * from wrk_Receipt_WF where RecptID  >= 5032 and ProcessStatus = 'D' and recptid not in
+(select RecptID from wrk_receipts where RecptID >= 5032)
+
+select * from wrk_receipts where RecptID >= 5032 and recptid not in (
+select recptid from wrk_Receipt_WF where RecptID  >= 5032 and ProcessStatus = 'D')
+
+
+
+select * from wrk_receipts where RecptID >= 5032 and recptid not in (
+select recptid from wrk_Receipt_WF where RecptID  >= 5032 and ProcessStatus = 'D')
+
+select * from vwReceipts_WF where recptid In (
+select * from wrk_receipts where RecptID >= 5032 and recptid not in (
+select recptid from wrk_Receipt_WF where RecptID  >= 5032 and ProcessStatus = 'D')
+)
+
+select * from wrk_receipts where RecptID >= 5032 and recptid not in (
+select distinct recptid from wrk_Receipt_WF)
+
+select * from vwReceipts_WF where recptid In (
+select * from wrk_receipts where RecptID >= 5032 and recptid not in (
+select recptid from wrk_Receipt_WF where RecptID  >= 5032 and ProcessStatus = 'D')
+)
+
+select * from wrk_receipts where RecptID >= 5032 and recptid in (
+select distinct recptid from wrk_Receipt_WF where RecptID >= 5032)
+
+
+select * from vwReceipts_WF where recptid In (
+select recptid from wrk_receipts where RecptID >= 5032)
+

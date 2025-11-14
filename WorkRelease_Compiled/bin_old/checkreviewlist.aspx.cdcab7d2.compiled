@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<preserve resultType="3" virtualPath="/PRD1/CheckReviewList.aspx" hash="90b41cf0f" filehash="f4f8bb17a3c7d14e" flags="110000" assembly="WorkReleaseDll" type="ASP.checkreviewlist_aspx">
+  <filedeps>
+    <filedep name="/PRD1/CheckReviewList.aspx" />
+    <filedep name="/PRD1/CheckReviewList.aspx.vb" />
+    <filedep name="/PRD1/MasterPage.master" />
+    <filedep name="/PRD1/MasterPage.master.vb" />
+    <filedep name="/PRD1/UserControls/CkBatchlist.ascx" />
+    <filedep name="/PRD1/UserControls/CkBatchlist.ascx.vb" />
+  </filedeps>
+</preserve>

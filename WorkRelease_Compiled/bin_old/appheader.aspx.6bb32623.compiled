@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<preserve resultType="3" virtualPath="/PRD1/UserControls/AppHeader.aspx" hash="90b41cf0f" filehash="2ee3ad8acdf6691b" flags="110000" assembly="WorkReleaseDll" type="ASP.usercontrols_appheader_aspx">
+  <filedeps>
+    <filedep name="/PRD1/UserControls/AppHeader.aspx" />
+    <filedep name="/PRD1/UserControls/AppHeader.aspx.vb" />
+  </filedeps>
+</preserve>

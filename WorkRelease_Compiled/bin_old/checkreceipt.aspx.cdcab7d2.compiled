@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<preserve resultType="3" virtualPath="/PRD1/CheckReceipt.aspx" hash="90b41cf0f" filehash="c67647a752c932d4" flags="110000" assembly="WorkReleaseDll" type="ASP.checkreceipt_aspx">
+  <filedeps>
+    <filedep name="/PRD1/CheckReceipt.aspx" />
+    <filedep name="/PRD1/CheckReceipt.aspx.vb" />
+    <filedep name="/PRD1/MasterPage.master" />
+    <filedep name="/PRD1/MasterPage.master.vb" />
+    <filedep name="/PRD1/UserControls/CkReceipt.ascx" />
+    <filedep name="/PRD1/UserControls/CkReceipt.ascx.vb" />
+    <filedep name="/PRD1/UserControls/Inmatesearch.ascx" />
+    <filedep name="/PRD1/UserControls/Inmatesearch.ascx.vb" />
+  </filedeps>
+</preserve>

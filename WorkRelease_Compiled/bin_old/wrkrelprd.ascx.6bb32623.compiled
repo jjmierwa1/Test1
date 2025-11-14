@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<preserve resultType="3" virtualPath="/PRD1/UserControls/WrkRelPrd.ascx" hash="90b41cf0f" filehash="d6fb002d412ed088" flags="110000" assembly="WorkReleaseDll" type="ASP.usercontrols_wrkrelprd_ascx">
+  <filedeps>
+    <filedep name="/PRD1/UserControls/WrkRelPrd.ascx" />
+    <filedep name="/PRD1/UserControls/WrkRelPrd.ascx.vb" />
+  </filedeps>
+</preserve>

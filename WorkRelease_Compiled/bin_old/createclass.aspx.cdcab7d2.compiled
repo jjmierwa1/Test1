@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<preserve resultType="3" virtualPath="/PRD1/CreateClass.aspx" hash="90b41cf0f" filehash="f5ec85cf12a91c1c" flags="110000" assembly="WorkReleaseDll" type="ASP.createclass_aspx">
+  <filedeps>
+    <filedep name="/PRD1/CreateClass.aspx" />
+    <filedep name="/PRD1/CreateClass.aspx.vb" />
+    <filedep name="/PRD1/MasterPage.master" />
+    <filedep name="/PRD1/MasterPage.master.vb" />
+  </filedeps>
+</preserve>

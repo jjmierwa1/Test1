@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<preserve resultType="3" virtualPath="/PRD1/Default2.aspx" hash="90b41cf0f" filehash="6a7826a970f940d7" flags="110000" assembly="WorkReleaseDll" type="ASP.default2_aspx">
+  <filedeps>
+    <filedep name="/PRD1/Default2.aspx" />
+    <filedep name="/PRD1/Default2.aspx.vb" />
+    <filedep name="/PRD1/MasterPage.master" />
+    <filedep name="/PRD1/MasterPage.master.vb" />
+  </filedeps>
+</preserve>

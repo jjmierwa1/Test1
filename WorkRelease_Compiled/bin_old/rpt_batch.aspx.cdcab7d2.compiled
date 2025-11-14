@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<preserve resultType="3" virtualPath="/PRD1/Rpt_Batch.aspx" hash="90b41cf0f" filehash="24d577c174a6931f" flags="110000" assembly="WorkReleaseDll" type="ASP.rpt_batch_aspx">
+  <filedeps>
+    <filedep name="/PRD1/MasterPage.master" />
+    <filedep name="/PRD1/MasterPage.master.vb" />
+    <filedep name="/PRD1/Rpt_Batch.aspx" />
+    <filedep name="/PRD1/Rpt_Batch.aspx.vb" />
+  </filedeps>
+</preserve>

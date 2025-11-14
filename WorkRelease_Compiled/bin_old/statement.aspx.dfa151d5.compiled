@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<preserve resultType="3" virtualPath="/PRD1/Reports/Statement.aspx" hash="90b41cf0f" filehash="dac6fac6d8c144c4" flags="110000" assembly="WorkReleaseDll" type="ASP.reports_statement_aspx">
+  <filedeps>
+    <filedep name="/PRD1/Reports/Statement.aspx" />
+    <filedep name="/PRD1/Reports/Statement.aspx.vb" />
+    <filedep name="/PRD1/UserControls/Statement2.ascx" />
+    <filedep name="/PRD1/UserControls/Statement2.ascx.vb" />
+  </filedeps>
+</preserve>

@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema id="ChkData" targetNamespace="http://tempuri.org/ChkData.xsd" xmlns:mstns="http://tempuri.org/ChkData.xsd" xmlns="http://tempuri.org/ChkData.xsd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop" attributeFormDefault="qualified" elementFormDefault="qualified">
+  <xs:annotation>
+    <xs:appinfo source="urn:schemas-microsoft-com:xml-msdatasource">
+      <DataSource DefaultConnectionIndex="0" FunctionsComponentName="QueriesTableAdapter" Modifier="AutoLayout, AnsiClass, Class, Public" SchemaSerializationMode="IncludeSchema" xmlns="urn:schemas-microsoft-com:xml-msdatasource">
+        <Connections />
+        <Tables />
+        <Sources />
+      </DataSource>
+    </xs:appinfo>
+  </xs:annotation>
+  <xs:element name="ChkData" msdata:IsDataSet="true" msdata:UseCurrentLocale="true" msprop:Generator_UserDSName="ChkData" msprop:Generator_DataSetName="ChkData">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="ChkAmt" msprop:Generator_TableClassName="ChkAmtDataTable" msprop:Generator_TableVarName="tableChkAmt" msprop:Generator_TablePropName="ChkAmt" msprop:Generator_RowDeletingName="ChkAmtRowDeleting" msprop:Generator_RowChangingName="ChkAmtRowChanging" msprop:Generator_RowEvHandlerName="ChkAmtRowChangeEventHandler" msprop:Generator_RowDeletedName="ChkAmtRowDeleted" msprop:Generator_UserTableName="ChkAmt" msprop:Generator_RowChangedName="ChkAmtRowChanged" msprop:Generator_RowEvArgName="ChkAmtRowChangeEvent" msprop:Generator_RowClassName="ChkAmtRow">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="CkAmount" msprop:Generator_ColumnVarNameInTable="columnCkAmount" msprop:Generator_ColumnPropNameInRow="CkAmount" msprop:Generator_ColumnPropNameInTable="CkAmountColumn" msprop:Generator_UserColumnName="CkAmount" type="xs:string" minOccurs="0" />
+              <xs:element name="CkAmtLong" msprop:Generator_ColumnVarNameInTable="columnCkAmtLong" msprop:Generator_ColumnPropNameInRow="CkAmtLong" msprop:Generator_ColumnPropNameInTable="CkAmtLongColumn" msprop:Generator_UserColumnName="CkAmtLong" type="xs:string" minOccurs="0" />
+              <xs:element name="CkDate" msprop:Generator_ColumnVarNameInTable="columnCkDate" msprop:Generator_ColumnPropNameInRow="CkDate" msprop:Generator_ColumnPropNameInTable="CkDateColumn" msprop:Generator_UserColumnName="CkDate" type="xs:string" minOccurs="0" />
+              <xs:element name="CkMemo" msprop:Generator_ColumnVarNameInTable="columnCkMemo" msprop:Generator_ColumnPropNameInRow="CkMemo" msprop:Generator_ColumnPropNameInTable="CkMemoColumn" msprop:Generator_UserColumnName="CkMemo" type="xs:string" minOccurs="0" />
+              <xs:element name="AcctName" msprop:Generator_ColumnVarNameInTable="columnAcctName" msprop:Generator_ColumnPropNameInRow="AcctName" msprop:Generator_ColumnPropNameInTable="AcctNameColumn" msprop:Generator_UserColumnName="AcctName" type="xs:string" minOccurs="0" />
+              <xs:element name="Address1" msprop:Generator_ColumnVarNameInTable="columnAddress1" msprop:Generator_ColumnPropNameInRow="Address1" msprop:Generator_ColumnPropNameInTable="Address1Column" msprop:Generator_UserColumnName="Address1" type="xs:string" minOccurs="0" />
+              <xs:element name="Address2" msprop:Generator_ColumnVarNameInTable="columnAddress2" msprop:Generator_ColumnPropNameInRow="Address2" msprop:Generator_ColumnPropNameInTable="Address2Column" msprop:Generator_UserColumnName="Address2" type="xs:string" minOccurs="0" />
+              <xs:element name="City" msprop:Generator_ColumnVarNameInTable="columnCity" msprop:Generator_ColumnPropNameInRow="City" msprop:Generator_ColumnPropNameInTable="CityColumn" msprop:Generator_UserColumnName="City" type="xs:string" minOccurs="0" />
+              <xs:element name="State" msprop:Generator_ColumnVarNameInTable="columnState" msprop:Generator_ColumnPropNameInRow="State" msprop:Generator_ColumnPropNameInTable="StateColumn" msprop:Generator_UserColumnName="State" type="xs:string" minOccurs="0" />
+              <xs:element name="Zip" msprop:Generator_ColumnVarNameInTable="columnZip" msprop:Generator_ColumnPropNameInRow="Zip" msprop:Generator_ColumnPropNameInTable="ZipColumn" msprop:Generator_UserColumnName="Zip" type="xs:string" minOccurs="0" />
+              <xs:element name="CheckNbr" msprop:Generator_ColumnVarNameInTable="columnCheckNbr" msprop:Generator_ColumnPropNameInRow="CheckNbr" msprop:Generator_ColumnPropNameInTable="CheckNbrColumn" msprop:Generator_UserColumnName="CheckNbr" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

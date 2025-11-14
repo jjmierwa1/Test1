@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<preserve resultType="3" virtualPath="/PRD1/ProcessRunCtnl.aspx" hash="90b41cf0f" filehash="2c448de79c393bcf" flags="110000" assembly="WorkReleaseDll" type="ASP.processrunctnl_aspx">
+  <filedeps>
+    <filedep name="/PRD1/MasterPage.master" />
+    <filedep name="/PRD1/MasterPage.master.vb" />
+    <filedep name="/PRD1/ProcessRunCtnl.aspx" />
+    <filedep name="/PRD1/ProcessRunCtnl.aspx.vb" />
+    <filedep name="/PRD1/UserControls/CkBatchlist.ascx" />
+    <filedep name="/PRD1/UserControls/CkBatchlist.ascx.vb" />
+    <filedep name="/PRD1/UserControls/CkDeposit.ascx" />
+    <filedep name="/PRD1/UserControls/CkDeposit.ascx.vb" />
+  </filedeps>
+</preserve>

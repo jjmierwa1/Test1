@@ -1,0 +1,121 @@
+﻿
+Insert into sp_xlat(instance,translatename,description,value_text,value_number,value_integer,value_longtext,orderbynbr,lstupdt)
+values('1','SysDefaults','LastProcessID','','0.0','1000','Increment ProcessID for deposits and Check Runs','0',getdate())
+
+---------------------------------------------------------------------------------------------------------------------------
+---Get a listing of Indexes in the database-----------------------------------------------------------------------------------
+ SELECT OBJECT_SCHEMA_NAME(T.[object_id],DB_ID()) AS [Schema],  
+  T.[name] AS [table_name], I.[name] AS [index_name], AC.[name] AS [column_name],  
+  I.[type_desc], I.[is_unique], I.[data_space_id], I.[ignore_dup_key], I.[is_primary_key], 
+  I.[is_unique_constraint], I.[fill_factor],    I.[is_padded], I.[is_disabled], I.[is_hypothetical], 
+  I.[allow_row_locks], I.[allow_page_locks], IC.[is_descending_key], IC.[is_included_column] 
+FROM sys.[tables] AS T  
+  INNER JOIN sys.[indexes] I ON T.[object_id] = I.[object_id]  
+  INNER JOIN sys.[index_columns] IC ON I.[object_id] = IC.[object_id] 
+  INNER JOIN sys.[all_columns] AC ON T.[object_id] = AC.[object_id] AND IC.[column_id] = AC.[column_id] 
+WHERE T.[is_ms_shipped] = 0 AND I.[type_desc] <> 'HEAP' 
+ORDER BY T.[name], I.[index_id], IC.[key_ordinal]
+---------------------------------------------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------------------------
+---------------------------------------------------------------------------------------------------------------------------
+
+---------------------------------------------------------------------------------------------------------------------------
+-----------Create an index
+CREATE INDEX index_name
+ ON table_name (column_name)
+---------------------------------------------------------------------------------------------------------------------------
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+---------------------------------------------------------------------------------------------------------------------------
+--Find the views that use a table name
+SELECT view_name, Table_Name
+FROM INFORMATION_SCHEMA.VIEW_TABLE_USAGE
+WHERE Table_Name= 'wrk_inmate'
+ORDER BY view_name, table_name
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+---------------------------------------------------------------------------------------------------------------------------
+--Get table layout information
+  SELECT a.[name] as 'Table',
+  b.[name] as 'Column',
+  c.[name] as 'Datatype',
+  b.[length] as 'Length',
+  CASE
+   WHEN b.[cdefault] > 0 THEN d.[text]
+   ELSE NULL
+  END as 'Default',
+  CASE
+   WHEN b.[isnullable] = 0 THEN 'No'
+   ELSE 'Yes'
+  END as 'Nullable'
+FROM  sysobjects a
+INNER JOIN syscolumns b
+ON  a.[id] = b.[id]
+INNER JOIN systypes c
+ON  b.[xtype] = c.[xtype]
+LEFT JOIN syscomments d
+ON  b.[cdefault] = d.[id]
+WHERE a.[xtype] = 'u'
+-- 'u' for user tables, 'v' for views.
+and a.[name]='sp_xlat'
+AND  a.[name] <> 'dtproperties'
+ORDER BY a.[name],b.[colorder]
+
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+---------------------------------------------------------------------------------------------------------------------------
+ ---get listing of tables with identity
+select o.name, c.name as identityField
+from sys.objects o inner join sys.columns c on o.object_id = c.object_id
+where c.is_identity = 1 
+
+select COLUMN_NAME, TABLE_NAME
+from INFORMATION_SCHEMA.COLUMNS
+where TABLE_SCHEMA = 'dbo'
+and COLUMNPROPERTY(object_id(TABLE_NAME), COLUMN_NAME, 'IsIdentity') = 1
+order by TABLE_NAME
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+---------------------------------------------------------------------------------------------------------------------------
+--table Primary Key
+ SELECT tc.TABLE_NAME,ccu.COLUMN_NAME
+    FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS tc
+        JOIN INFORMATION_SCHEMA.CONSTRAINT_COLUMN_USAGE ccu ON tc.CONSTRAINT_NAME = ccu.Constraint_name
+    WHERE tc.CONSTRAINT_TYPE = 'Primary Key'
+
+SELECT
+   schema_name(ta.schema_id)  SchemaName
+  ,ta.name  TableName
+  ,ind.name
+  ,indcol.key_ordinal Ord
+  ,col.name  ColumnName
+  ,ind.type_desc
+  ,ind.fill_factor
+ from sys.tables ta
+  inner join sys.indexes ind
+   on ind.object_id = ta.object_id
+  inner join sys.index_columns indcol
+   on indcol.object_id = ta.object_id
+    and indcol.index_id = ind.index_id
+  inner join sys.columns col
+   on col.object_id = ta.object_id
+    and col.column_id = indcol.column_id
+ where ind.is_primary_key = 1
+ order by
+   ta.name
+  ,indcol.key_ordinal
+
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////
+count tables and number of records in each table in database.
+SELECT
+    sysobjects.Name
+    , sysindexes.Rows
+FROM
+    sysobjects
+    INNER JOIN sysindexes
+    ON sysobjects.id = sysindexes.id
+WHERE
+    type = 'U'
+    AND sysindexes.IndId < 2

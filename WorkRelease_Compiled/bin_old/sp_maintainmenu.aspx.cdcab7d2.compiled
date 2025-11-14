@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<preserve resultType="3" virtualPath="/PRD1/sp_MaintainMenu.aspx" hash="90b41cf0f" filehash="c4c57ae042c6d4dd" flags="110000" assembly="WorkReleaseDll" type="ASP.sp_maintainmenu_aspx">
+  <filedeps>
+    <filedep name="/PRD1/MasterPage.master" />
+    <filedep name="/PRD1/MasterPage.master.vb" />
+    <filedep name="/PRD1/sp_MaintainMenu.aspx" />
+    <filedep name="/PRD1/sp_MaintainMenu.aspx.vb" />
+  </filedeps>
+</preserve>

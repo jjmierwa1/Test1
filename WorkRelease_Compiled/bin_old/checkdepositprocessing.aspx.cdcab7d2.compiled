@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<preserve resultType="3" virtualPath="/PRD1/CheckDepositProcessing.aspx" hash="90b41cf0f" filehash="550f251ee35c9e85" flags="110000" assembly="WorkReleaseDll" type="ASP.checkdepositprocessing_aspx">
+  <filedeps>
+    <filedep name="/PRD1/CheckDepositProcessing.aspx" />
+    <filedep name="/PRD1/CheckDepositProcessing.aspx.vb" />
+    <filedep name="/PRD1/MasterPage.master" />
+    <filedep name="/PRD1/MasterPage.master.vb" />
+    <filedep name="/PRD1/UserControls/CkDeposit.ascx" />
+    <filedep name="/PRD1/UserControls/CkDeposit.ascx.vb" />
+  </filedeps>
+</preserve>

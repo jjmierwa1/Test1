@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<preserve resultType="3" virtualPath="/PRD1/Rpt_InmateMemos.aspx" hash="90b41cf0f" filehash="f531d516b57ff178" flags="110000" assembly="WorkReleaseDll" type="ASP.rpt_inmatememos_aspx">
+  <filedeps>
+    <filedep name="/PRD1/Rpt_InmateMemos.aspx" />
+    <filedep name="/PRD1/Rpt_InmateMemos.aspx.vb" />
+  </filedeps>
+</preserve>

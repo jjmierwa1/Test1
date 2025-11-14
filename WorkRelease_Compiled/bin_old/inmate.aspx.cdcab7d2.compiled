@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<preserve resultType="3" virtualPath="/PRD1/Inmate.aspx" hash="90b41cf0f" filehash="4db142a480060b1b" flags="110000" assembly="WorkReleaseDll" type="ASP.inmate_aspx">
+  <filedeps>
+    <filedep name="/PRD1/Inmate.aspx" />
+    <filedep name="/PRD1/Inmate.aspx.vb" />
+    <filedep name="/PRD1/MasterPage.master" />
+    <filedep name="/PRD1/MasterPage.master.vb" />
+    <filedep name="/PRD1/UserControls/InmateCharges.ascx" />
+    <filedep name="/PRD1/UserControls/InmateCharges.ascx.vb" />
+    <filedep name="/PRD1/UserControls/InmateName.ascx" />
+    <filedep name="/PRD1/UserControls/InmateName.ascx.vb" />
+    <filedep name="/PRD1/UserControls/InmateSentence.ascx" />
+    <filedep name="/PRD1/UserControls/InmateSentence.ascx.vb" />
+    <filedep name="/PRD1/UserControls/InmateTransactions.ascx" />
+    <filedep name="/PRD1/UserControls/InmateTransactions.ascx.vb" />
+    <filedep name="/PRD1/UserControls/Memos.ascx" />
+    <filedep name="/PRD1/UserControls/Memos.ascx.vb" />
+    <filedep name="/PRD1/UserControls/PaySchedule.ascx" />
+    <filedep name="/PRD1/UserControls/PaySchedule.ascx.vb" />
+    <filedep name="/PRD1/UserControls/WrkRelPrd.ascx" />
+    <filedep name="/PRD1/UserControls/WrkRelPrd.ascx.vb" />
+  </filedeps>
+</preserve>

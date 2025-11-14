@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<preserve resultType="3" virtualPath="/PRD1/AdminScripts.aspx" hash="90b41cf0f" filehash="f612b2c2f60e6b82" flags="110000" assembly="WorkReleaseDll" type="ASP.adminscripts_aspx">
+  <filedeps>
+    <filedep name="/PRD1/AdminScripts.aspx" />
+    <filedep name="/PRD1/AdminScripts.aspx.vb" />
+    <filedep name="/PRD1/MasterPage.master" />
+    <filedep name="/PRD1/MasterPage.master.vb" />
+  </filedeps>
+</preserve>

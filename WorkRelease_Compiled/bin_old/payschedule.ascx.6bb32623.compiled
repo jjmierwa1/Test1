@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<preserve resultType="3" virtualPath="/PRD1/UserControls/PaySchedule.ascx" hash="90b41cf0f" filehash="12a30732826fb47c" flags="110000" assembly="WorkReleaseDll" type="ASP.usercontrols_payschedule_ascx">
+  <filedeps>
+    <filedep name="/PRD1/UserControls/PaySchedule.ascx" />
+    <filedep name="/PRD1/UserControls/PaySchedule.ascx.vb" />
+  </filedeps>
+</preserve>

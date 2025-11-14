@@ -1,0 +1,7 @@
+=Fields!AcctName.Value & vbcrlf & Fields!Address1.Value & 
+ iif( Fields!Address2.Value <> "", vbcrlf & Fields!Address2.Value , "")
+ & vbcrlf & Fields!City.Value & ", " & Fields!State.Value & " " & Fields!Zip.Value
+
+
+
+=Fields!AcctName.Value & Microsoft.VisualBasic.Constants.vbcrlf & Fields!Address1.Value & Microsoft.VisualBasic.Interaction.iif(Fields!Address2.Value <> "", Microsoft.VisualBasic.Constants.vbcrlf & Fields!Address2.Value, "") & Microsoft.VisualBasic.Constants.vbcrlf & Fields!City.Value & ", " & Fields!State.Value & " " & Fields!Zip.Value

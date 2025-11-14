@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<preserve resultType="3" virtualPath="/PRD1/SystemRates.aspx" hash="90b41cf0f" filehash="9aa6400eaf50eae1" flags="110000" assembly="WorkReleaseDll" type="ASP.systemrates_aspx">
+  <filedeps>
+    <filedep name="/PRD1/MasterPage.master" />
+    <filedep name="/PRD1/MasterPage.master.vb" />
+    <filedep name="/PRD1/SystemRates.aspx" />
+    <filedep name="/PRD1/SystemRates.aspx.vb" />
+  </filedeps>
+</preserve>

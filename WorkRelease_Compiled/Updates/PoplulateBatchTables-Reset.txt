@@ -1,0 +1,47 @@
+﻿--//////////////////////////////////////////////////////////////////////////////////////////
+--//////////////////////////////////////////////////////////////////////////////////////////
+select * from  WRK_PAYCALENDAR where CalendarID = 115
+ select * from sp_xlat where TranslateName = 'PayPeriods'
+ select * from wrk_CkProcess_Checks_hdr
+  select * from  wrk_RunCtnl
+
+update WRK_PAYCALENDAR set status = 'P' where Status = 'O'
+	update sp_xlat set value_text = 'C' where TranslateName = 'PayPeriods'
+	update wrk_CkProcess_Checks_hdr set ProcessStatus = 'C' where processid = '3368'
+	 update wrk_RunCtnl set batchstatus = 'C' where ProcessID =  '3368'
+
+--//////////////////////////////////////////////////////////////////////////////////////////
+--//////////////////////////////////////////////////////////////////////////////////////////
+This is the check processing section.
+
+		insert into wrk_Receipt_wf(inmateid,recptid,processstatus,ProcessID,effdate,updtby)
+	 select inmateid,recptid,'P' as processstatus,ProcessID,getdate() as mydate,'1' as updtby
+	 --select *
+	 from vwReceipts_wf 
+	 WHERE	processSTATUS = 'D' and checkdate <> '2014-12-16 00:00:00.000'
+
+	select * from wrk_Receipts
+	 select * from wrk_Receipt_wf where ProcessStatus = 'P' and ProcessID = '3369'  
+	 --Delete from wrk_Receipt_wf where ProcessStatus = 'P' and ProcessID = '3369'
+	 select * from vwReceipts where 
+	 select * from vwReceipts_wf where processstatus = 'D' order by checkdate
+
+	 select * from ProcessingWF_Ln where processid = '3369'
+	 select * from wrk_CkProcess_Checks_Hdr where processid >= '3369'
+	 select * from wrk_CkProcess_Checks_Ln where processid >= '3369'
+	 select * from wrk_CkProcess_Checks_Trans where processid >= '3369'
+	 select * from wrk_CKProcess_Temp1 where processid >= '3369'
+
+--//////////////////////////////////////////////////////////////////////////////////////////
+--//////////////////////////////////////////////////////////////////////////////////////////
+--Reset Checks
+	  Delete from ProcessingWF_Ln where processid = '3369'
+	 Delete  from wrk_CkProcess_Checks_Hdr where processid = '3369'
+	 Delete  from wrk_CkProcess_Checks_Ln where processid = '3369'
+	 Delete  from wrk_CkProcess_Checks_Trans where processid = '3369'
+	 Delete  from wrk_CKProcess_Temp1 where processid = '3369'
+	 delete from wrk_RunCtnl where Processid = 3369
+	 select * from ProcessingWF_ln
+	 
+	 
+	 select * from wrk_RunCtnl where Processid = 3369

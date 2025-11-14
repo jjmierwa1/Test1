@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<preserve resultType="3" virtualPath="/PRD1/UserControls/InmateSentence.ascx" hash="90b41cf0f" filehash="9884c44c56341fea" flags="110000" assembly="WorkReleaseDll" type="ASP.usercontrols_inmatesentence_ascx">
+  <filedeps>
+    <filedep name="/PRD1/UserControls/InmateSentence.ascx" />
+    <filedep name="/PRD1/UserControls/InmateSentence.ascx.vb" />
+  </filedeps>
+</preserve>

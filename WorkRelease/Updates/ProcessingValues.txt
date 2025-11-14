@@ -1,0 +1,426 @@
+﻿Check Processing.
+
+--//////////////////////////////////////////////////////////////////////////////////////////
+--//////////////////////////////////////////////////////////////////////////////////////////
+--Receive Checks from inmate
+select * from wrk_Receipts where recptid >9171 order by inmateid
+--Check Deposited by Inmate
+select * from wrk_Receipt_wf where recptid >9171 order by effdate
+--R=Received C=Cleared for Review D=Deposited X=Cancelled P=Processing Table
+
+--//////////////////////////////////////////////////////////////////////////////////////////
+--//////////////////////////////////////////////////////////////////////////////////////////
+--create the transactions for processing.
+Select * from wrk_PayCalendar where calendarid = 115
+--Set Flag to O=Open while processing the period.  P=Makes the periods available for processing and C=Completed or closed.
+select * from wrk_CkProcess_Checks_Hdr where processid = '5011'
+--Batch is created and all the processing flags are set
+select * from wrk_CkProcess_temp1 where processid = '5011' 
+--Pull all the transactions for the inmate in the processing group.  Pulls checks in and flags as in processing.
+--The PayAmt is updated and changed as processing occurs.  This is the value that goes to the check.
+---This table is the working table before processing for checks.  This is the temp table used for processing.  Values stay in this table. and workflow determines how they are processed.
+
+select * from ProcessingWF_Ln where ProcessID =  5011
+--As Transactions are cleared the workflow puts a O= Ok To Pay P=Pending before any process starts X=Cancel the row don't pay.
+
+
+SELECT	* FROM	PROCESSINGWF_LN  WHERE	PROCESSID = '5011'  AND	CKPROCDBID = -1
+--A -1 is put in the workflow table when the Inmate transactions are ready to go to the next step.
+--To process checks it pulls Processid with inmates flagged as -1.  THen pulls files that are flagged "O" from the same table.
+--This table controls what is done with the transaction.
+
+
+
+
+
+--//////////////////////////////////////////////////////////////////////////////////////////
+--//////////////////////////////////////////////////////////////////////////////////////////
+--Reset Testing Table
+Delete from wrk_Receipt_wf where  recptid > 9171 and processstatus = 'P'
+
+
+
+
+--//////////////////////////////////////////////////////////////////////////////////////////
+--//////////////////////////////////////////////////////////////////////////////////////////
+select * from  WRK_PAYCALENDAR
+ select * from sp_xlat where TranslateName = 'PayPeriods'
+ select * from wrk_CkProcess_Checks_hdr
+  select * from  wrk_RunCtnl
+
+update WRK_PAYCALENDAR set status = 'C' where Status = 'O'
+	update sp_xlat set value_text = 'C' where TranslateName = 'PayPeriods'
+	update wrk_CkProcess_Checks_hdr set ProcessStatus = 'C' where processid = '5008'
+	 update wrk_RunCtnl set batchstatus = 'C' where ProcessID =  '5008'
+
+--//////////////////////////////////////////////////////////////////////////////////////////
+--//////////////////////////////////////////////////////////////////////////////////////////
+This is the check processing section.
+
+		insert into wrk_Receipt_wf(inmateid,recptid,processstatus,ProcessID,effdate,updtby)
+	 select inmateid,recptid,'P' as processstatus,ProcessID,getdate() as mydate,'1' as updtby
+	 --select *
+	 from vwReceipts_wf 
+	 WHERE	processSTATUS = 'D' and checkdate <> '2014-12-16 00:00:00.000'
+
+	select * from wrk_Receipts
+	 select * from wrk_Receipt_wf
+	 select * from vwReceipts
+	 select * from vwReceipts_wf order by checkdate
+
+	 select * from ProcessingWF_Ln where processid >= '5004'
+	 select * from wrk_CkProcess_Checks_Hdr where processid >= '5004'
+	 select * from wrk_CkProcess_Checks_Ln where processid >= '5004'
+	 select * from wrk_CkProcess_Checks_Trans where processid >= '5004'
+	 select * from wrk_CKProcess_Temp1 where processid >= '5004'
+
+--//////////////////////////////////////////////////////////////////////////////////////////
+--//////////////////////////////////////////////////////////////////////////////////////////
+--Reset Checks
+	  Delete from ProcessingWF_Ln where processid = '5008'
+	 Delete  from wrk_CkProcess_Checks_Hdr where processid = '5008'
+	 Delete  from wrk_CkProcess_Checks_Ln where processid = '5008'
+	 Delete  from wrk_CkProcess_Checks_Trans where processid = '5008'
+	 Delete  from wrk_CKProcess_Temp1 where processid = '5008'
+
+
+
+
+
+
+--//////////////////////////////////////////////////////////////////////////////////////////
+--//////////////////////////////////////////////////////////////////////////////////////////
+
+-----Conversion scripts
+
+	 USE [DC_WorkRel_Convert]
+GO
+
+/****** Object:  Table [dbo].[wrk_CkProcess_Checks_Ln]    Script Date: 1/15/2015 1:46:04 PM ******/
+SET ANSI_NULLS ON
+GO
+
+SET QUOTED_IDENTIFIER ON
+GO
+
+SET ANSI_PADDING ON
+GO
+
+drop table wrk_CKProcess_Temp1 go
+drop table wrk_RunCtnl go
+drop table wrk_Receipt_WF go
+drop table wrk_Receipts go
+drop table wrk_CkProcess_Checks_Trans go
+drop table ProcessingWF_Ln go
+drop table wrk_CkProcess_Checks_Hdr go
+drop table wrk_CkProcess_Checks_Ln go
+drop table wrk_Process_Schedule go
+
+
+CREATE TABLE [dbo].[wrk_Process_Schedule](
+	[SchdID] [int] primary key IDENTITY(1,1) NOT NULL,
+	[ProcessID] [int] NULL,
+	[ProcessName] [varchar](20) NULL,
+	[ProcessDate] [datetime] NULL,
+	[AccrueThruDT] [datetime] NULL,
+	[EffDt] [datetime] NULL,
+	[UpDtBy] [varchar](15) NULL,
+	[Batchtotal] [decimal](9, 2) NULL)
+	go
+
+CREATE TABLE [dbo].[wrk_CKProcess_Temp1](
+	[CKProcDBID] [int] Primary Key IDENTITY(1,1) NOT NULL,
+	[ProcessID] [int] NULL,
+	[Schdid] [int] NULL,
+	[Trans_Code] [varchar](5) NULL,
+	[InmateID] [int] NULL,
+	[Trans_Amt] [decimal](9, 2) NULL,
+	[Trans_Note] [varchar](150) NULL,
+	[ProcessStatus] [varchar](1) NULL,
+	[Trans_Type] [varchar](1) NULL,
+	[UpDtBy] [varchar](15) NULL,
+	[ProcessDT] [datetime] NULL,
+	[SeqNbr] [int] NULL,
+	[payamt] [decimal](9, 2) NULL,
+	[Acct_id] [int] NULL)
+	go
+
+CREATE TABLE [dbo].[wrk_RunCtnl](
+	[RunCtnlDB] [int] Primary Key IDENTITY(1,1) NOT NULL,
+	[ProcessID] [int] NULL,
+	[FrequencyID] [int] NULL,
+	[StartDate] [datetime] NULL,
+	[AccrueThruDt] [datetime] NULL,
+	[EffDTOpen] [datetime] NULL,
+	[EffDTClosed] [datetime] NULL,
+	[BatchStatus] [varchar](1) NULL,
+	[UpDtBy] [varchar](15) NULL)
+	go
+
+CREATE TABLE [dbo].[wrk_Receipt_WF](
+	[RecWfDBID] [int] Primary Key IDENTITY(1,1) NOT NULL,
+	[InmateID] [int] NULL,
+	[RecptID] [int] NULL,
+	[ProcessStatus] [varchar](1) NULL,
+	[ProcessID] [int] NULL,
+	[EffDate] [datetime] NULL,
+	[UpdtBy] [int] NULL
+	)
+	go
+	
+CREATE TABLE [dbo].[wrk_Receipts](
+	[RecptID] [int] Primary Key IDENTITY(1,1) NOT NULL,
+	[InmateID] [int] NULL,
+	[InmateReceiptID] [int] NULL,
+	[CheckDate] [datetime] NULL,
+	[CkAmt] [decimal](9, 2) NULL,
+	[CkVendor] [varchar](100) NULL,
+	[CkNbr] [varchar](15) NULL,
+	[Notes] [varchar](250) NULL,
+	[ReferenceInfo] [varchar](30) NULL,
+	[ProcessStatus] [varchar](1) NULL
+	)
+	go
+
+CREATE TABLE [dbo].[wrk_CkProcess_Checks_Trans](
+	[CKTransDBID] [int] Primary Key IDENTITY(1,1) NOT NULL,
+	[CkProcDBID] [int] NULL,
+	[ProcessID] [int] NULL,
+	[InmateID] [int] NULL,
+	[Trans_Code] [varchar](5) NULL,
+	[Acct_ID] [int] NULL,
+	[PayAmt] [decimal](9, 2) NULL,
+	[Trans_Note] [varchar](150) NULL,
+	[ProcessorID] [varchar](15) NULL,
+	[ProcessDt] [datetime] NULL,
+	[cknbr] [varchar](20) NULL,
+	[Acct_ID_Temp] [varchar](20) NULL,
+	[ckref] [varchar](20) NULL
+	)
+
+	go
+
+CREATE TABLE [dbo].[ProcessingWF_Ln](
+	[IDLNWF] [int] Primary Key IDENTITY(1,1) NOT NULL,
+	[CkProcDBID] [int] NULL,
+	[ProcessID] [int] NULL,
+	[InmateID] [int] NULL,
+	[Status] [varchar](1) NULL,
+	[EffDate] [datetime] NULL)
+
+	go
+
+CREATE TABLE [dbo].[wrk_CkProcess_Checks_Hdr](
+	[CkHdrDBID] [int] Primary Key IDENTITY(1,1) NOT NULL,
+	[CheckStartNbr] [int] NULL,
+	[CheckEndNbr] [int] NULL,
+	[ProcessStatus] [varchar](1) NULL,
+	[Processid] [int] NULL,
+	[CkDate] [datetime] NULL,
+	[ProcessorID] [varchar](15) NULL,
+	[ProcessDt] [datetime] NULL,
+	[createtransactions] [int] NULL,
+	[createvendors] [int] NULL,
+	[createchecknbrs] [int] NULL
+) 
+GO
+
+
+CREATE TABLE [dbo].[wrk_CkProcess_Checks_Ln](
+	[CkLnDBID] [int] Primary Key IDENTITY(1,1) NOT NULL,
+	[CkHdrDBID] [int] NULL,
+	[ProcessID] [int] NULL,
+	[VendorAcctID] [int] NULL,
+	[CheckNbr] [int] NULL,
+	[Reference] [varchar](15) NULL,
+	[CkAmount] [decimal](9, 2) NULL,
+	[CkAmtLong] [varchar](250) NULL,
+	[CkDate] [varchar](15) NULL,
+	[CKMemo] [varchar](800) NULL,
+	[CKStatus] [varchar](1) NULL,
+	[EffDate] [datetime] NULL,
+	[POSPAY] [varchar](1) NULL,
+	[POSDate] [datetime] NULL
+ )
+
+
+ CREATE TABLE [dbo].[wrk_Account](
+	[AcctDBID] [int] IDENTITY(1,1) NOT NULL,
+	[Acct_ID] [varchar](10) NULL,
+	[AcctName] [varchar](50) NULL,
+	[Address1] [varchar](50) NULL,
+	[Address2] [varchar](50) NULL,
+	[Zip] [varchar](10) NULL,
+	[UniversalAcct] [varchar](1) NULL,
+	[EffDt] [datetime] NULL,
+	[PrintCk] [varchar](1) NULL,
+
+GO
+
+
+insert into [DC_Workrelease_Convert].[dbo].[wrk_Account]( [Acct_ID]
+      ,[AcctName]
+      ,[Address1]
+      ,[Address2]
+      ,[Zip]
+      ,[UniversalAcct]
+      ,[EffDt]
+      ,[PrintCk]
+)
+
+
+SELECT [Acct_ID]
+      ,[AcctName]
+      ,[Address1]
+      ,[Address2]
+      ,[Zip]
+      ,[UniversalAcct]
+      ,[EffDt]
+      ,[PrintCk]
+  FROM [DC_WorkRelease].[dbo].[wrk_Account]
+GO
+
+CREATE TABLE [dbo].[sp_Xlat](
+	[XlatDBID] [int] Primary Key IDENTITY(1,1) NOT NULL,
+	[Instance] [int] NULL,
+	[TranslateName] [varchar](50) NULL,
+	[Description] [varchar](100) NULL,
+	[Value_Text] [varchar](75) NULL,
+	[Value_Number] [decimal](10, 4) NULL,
+	[Value_Integer] [int] NULL,
+	[Value_Longtext] [varchar](5000) NULL,
+	[OrderByNbr] [int] NULL,
+	[Lstupdt] [datetime] NULL)
+go
+
+SET ANSI_PADDING OFF
+GO
+
+
+USE [DC_WorkRel_Convert]
+GO
+
+/****** Object:  Index [wrk_CkProcess_Checks_Ln_A]    Script Date: 1/15/2015 2:00:02 PM ******/
+CREATE NONCLUSTERED INDEX [wrk_CkProcess_Checks_Ln_A] ON [dbo].[wrk_CkProcess_Checks_Ln]
+(
+	[CheckNbr] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+GO
+
+
+CREATE NONCLUSTERED INDEX [wrk_CkProcess_Checks_Ln_B] ON [dbo].[wrk_CkProcess_Checks_Ln]
+(
+	[ProcessID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+GO
+
+
+CREATE NONCLUSTERED INDEX [wrk_CkProcess_Checks_Ln_C] ON [dbo].[wrk_CkProcess_Checks_Ln]
+(
+	[VendorAcctID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+GO
+
+
+CREATE NONCLUSTERED INDEX [wrk_CkProcess_Checks_Ln_D] ON [dbo].[wrk_CkProcess_Checks_Ln]
+(
+	[CkDate] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+GO
+
+
+CREATE NONCLUSTERED INDEX [wrk_CkProcess_Checks_Trans_A] ON [dbo].[wrk_CkProcess_Checks_Trans]
+(
+	[InmateID] ASC,
+	[Acct_ID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+GO
+
+
+CREATE NONCLUSTERED INDEX [wrk_CkProcess_Checks_Trans_B] ON [dbo].[wrk_CkProcess_Checks_Trans]
+(
+	[ProcessID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+GO
+
+
+CREATE NONCLUSTERED INDEX [wrk_CkProcess_Checks_Trans_C] ON [dbo].[wrk_CkProcess_Checks_Trans]
+(
+	[InmateID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+GO
+
+
+CREATE NONCLUSTERED INDEX [wrk_CkProcess_Checks_Trans_D] ON [dbo].[wrk_CkProcess_Checks_Trans]
+(
+	[InmateID] ASC,
+	[Acct_ID] ASC,
+	[Trans_Code] ASC,
+	[ProcessID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+GO
+
+
+CREATE NONCLUSTERED INDEX [wrk_CKProcess_Temp1_A] ON [dbo].[wrk_CKProcess_Temp1]
+(
+	[ProcessID] ASC,
+	[InmateID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+GO
+
+
+CREATE NONCLUSTERED INDEX [wrk_Receipt_wf_A] ON [dbo].[wrk_Receipt_WF]
+(
+	[InmateID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+GO
+
+
+CREATE NONCLUSTERED INDEX [wrk_Receipt_wf_B] ON [dbo].[wrk_Receipt_WF]
+(
+	[RecptID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+GO
+
+
+CREATE NONCLUSTERED INDEX [wrk_Receipt_wf_C] ON [dbo].[wrk_Receipt_WF]
+(
+	[ProcessStatus] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+GO
+
+
+CREATE NONCLUSTERED INDEX [wrk_Receipt_wf_D] ON [dbo].[wrk_Receipt_WF]
+(
+	[UpdtBy] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+GO
+
+
+CREATE NONCLUSTERED INDEX [wrk_Receipts_A] ON [dbo].[wrk_Receipts]
+(
+	[InmateID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+GO
+
+
+CREATE NONCLUSTERED INDEX [wrk_Receipts_B] ON [dbo].[wrk_Receipts]
+(
+	[InmateReceiptID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+GO
+
+
+CREATE NONCLUSTERED INDEX [wrk_Receipts_C] ON [dbo].[wrk_Receipts]
+(
+	[InmateReceiptID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+GO
+
+
+CREATE NONCLUSTERED INDEX [ProcessingWF_Ln_A] ON [dbo].[ProcessingWF_Ln]
+(
+	[ProcessID] ASC,
+	[InmateID] ASC
+)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]
+GO

@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<preserve resultType="3" virtualPath="/PRD1/SingleSignon.aspx" hash="90b41cf0f" filehash="9f0ad7ed5d418f91" flags="110000" assembly="WorkReleaseDll" type="ASP.singlesignon_aspx">
+  <filedeps>
+    <filedep name="/PRD1/SingleSignon.aspx" />
+    <filedep name="/PRD1/SingleSignon.aspx.vb" />
+  </filedeps>
+</preserve>

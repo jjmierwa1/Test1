@@ -1,0 +1,29 @@
+
+-------------------------------------------------------------------------------
+   ROBOCOPY     ::     Robust File Copy for Windows                              
+-------------------------------------------------------------------------------
+
+  Started : Wednesday, August 30, 2023 3:39:30 PM
+   Source : \\wh-fcgwebint\FCGInt\WorkRelease\1Backup\
+     Dest : \\wh-softrep\Repository\Production\FCG\WorkRelease\
+
+    Files : *.*
+	    
+  Options : *.* /NDL /NFL /S /E /COPYALL /PURGE /MIR /B /IM /R:0 /W:0 
+
+------------------------------------------------------------------------------
+
+
+------------------------------------------------------------------------------
+
+               Total    Copied   Skipped  Mismatch    FAILED    Extras
+    Dirs :         1         0         1         0         0         0
+   Files :         2         2         0         0         0         0
+   Bytes :   17.15 m   17.15 m         0         0         0         0
+   Times :   0:00:00   0:00:00                       0:00:00   0:00:00
+
+
+   Speed :            52280494 Bytes/sec.
+   Speed :            2991.513 MegaBytes/min.
+   Ended : Wednesday, August 30, 2023 3:39:30 PM
+

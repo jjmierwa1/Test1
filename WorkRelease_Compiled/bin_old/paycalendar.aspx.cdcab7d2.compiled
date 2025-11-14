@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<preserve resultType="3" virtualPath="/PRD1/PayCalendar.aspx" hash="90b41cf0f" filehash="d2cf49ec04d605eb" flags="110000" assembly="WorkReleaseDll" type="ASP.paycalendar_aspx">
+  <filedeps>
+    <filedep name="/PRD1/MasterPage.master" />
+    <filedep name="/PRD1/MasterPage.master.vb" />
+    <filedep name="/PRD1/PayCalendar.aspx" />
+    <filedep name="/PRD1/PayCalendar.aspx.vb" />
+  </filedeps>
+</preserve>

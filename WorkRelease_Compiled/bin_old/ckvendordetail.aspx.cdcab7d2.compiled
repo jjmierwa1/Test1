@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<preserve resultType="3" virtualPath="/PRD1/CkVendordetail.aspx" hash="90b41cf0f" filehash="a8a4ab3c3093b259" flags="110000" assembly="WorkReleaseDll" type="ASP.ckvendordetail_aspx">
+  <filedeps>
+    <filedep name="/PRD1/CkVendordetail.aspx" />
+    <filedep name="/PRD1/CkVendordetail.aspx.vb" />
+  </filedeps>
+</preserve>

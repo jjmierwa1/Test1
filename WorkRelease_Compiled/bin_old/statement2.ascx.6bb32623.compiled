@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<preserve resultType="3" virtualPath="/PRD1/UserControls/Statement2.ascx" hash="90b41cf0f" filehash="87eaf0996b1b7807" flags="110000" assembly="WorkReleaseDll" type="ASP.usercontrols_statement2_ascx">
+  <filedeps>
+    <filedep name="/PRD1/UserControls/Statement2.ascx" />
+    <filedep name="/PRD1/UserControls/Statement2.ascx.vb" />
+  </filedeps>
+</preserve>

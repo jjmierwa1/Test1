@@ -1,0 +1,1946 @@
+﻿**** 9/21/2015 1:18:48 PM ****
+Inner Exception Type: System.Exception
+Inner Exception: <SQLAccess:GetDataTable> DataAdapter.Fill(DateTable) failed.
+Inner Source: JustInTimeSolutions
+Inner Stack Trace: 
+   at JustInTimeSolutions.Functions.JNTS.QueryDataTable(String SQL, String DataSourceName, NameValueCollection Parameters, String UseDB, String Provider)
+   at ReceiptSearch.btnSearch_Click(Object sender, EventArgs e) in D:\WebRoot\FCGApps\WorkRelease\PRD1\ReceiptSearch.aspx.vb:line 21
+   at System.Web.UI.WebControls.Button.RaisePostBackEvent(String eventArgument)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+Exception Type: System.Web.HttpUnhandledException
+Exception: Exception of type 'System.Web.HttpUnhandledException' was thrown.
+Exception3: System.Data.SqlClient.SqlException (0x80131904): Invalid object name 'vwPrint_DepositReceipts'.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at System.Data.SqlClient.SqlDataReader.get_MetaData()
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, SqlDataReader ds)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean asyncWrite)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteReader(CommandBehavior behavior, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteDbDataReader(CommandBehavior behavior)
+   at System.Data.Common.DbCommand.System.Data.IDbCommand.ExecuteReader(CommandBehavior behavior)
+   at System.Data.Common.DbDataAdapter.FillInternal(DataSet dataset, DataTable[] datatables, Int32 startRecord, Int32 maxRecords, String srcTable, IDbCommand command, CommandBehavior behavior)
+   at System.Data.Common.DbDataAdapter.Fill(DataTable[] dataTables, Int32 startRecord, Int32 maxRecords, IDbCommand command, CommandBehavior behavior)
+   at System.Data.Common.DbDataAdapter.Fill(DataTable dataTable)
+   at JustInTimeSolutions.Functions.JNTS.QueryDataTable(String SQL, String DataSourceName, NameValueCollection Parameters, String UseDB, String Provider)
+ClientConnectionId:d4a6b4a9-272d-4d63-9a4e-38800bfc576c
+Exception4: System.Data.SqlClient.SqlException (0x80131904): Invalid object name 'vwPrint_DepositReceipts'.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.UI.Page.HandleError(Exception e)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest()
+   at System.Web.UI.Page.ProcessRequest(HttpContext context)
+   at ASP.receiptsearch_aspx.ProcessRequest(HttpContext context)
+   at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: Dan Cree
+Database ID: dcree
+
+
+**** 9/21/2015 1:34:42 PM ****
+Inner Exception Type: System.Exception
+Inner Exception: <SQLAccess:GetDataTable> DataAdapter.Fill(DateTable) failed.
+Inner Source: JustInTimeSolutions
+Inner Stack Trace: 
+   at JustInTimeSolutions.Functions.JNTS.QueryDataTable(String SQL, String DataSourceName, NameValueCollection Parameters, String UseDB, String Provider)
+   at ReceiptSearch.btnSearch_Click(Object sender, EventArgs e) in D:\WebRoot\FCGApps\WorkRelease\PRD1\ReceiptSearch.aspx.vb:line 21
+   at System.Web.UI.WebControls.Button.RaisePostBackEvent(String eventArgument)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+Exception Type: System.Web.HttpUnhandledException
+Exception: Exception of type 'System.Web.HttpUnhandledException' was thrown.
+Exception3: System.Data.SqlClient.SqlException (0x80131904): Invalid object name 'vwPrint_DepositReceipts'.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at System.Data.SqlClient.SqlDataReader.get_MetaData()
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, SqlDataReader ds)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean asyncWrite)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteReader(CommandBehavior behavior, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteDbDataReader(CommandBehavior behavior)
+   at System.Data.Common.DbCommand.System.Data.IDbCommand.ExecuteReader(CommandBehavior behavior)
+   at System.Data.Common.DbDataAdapter.FillInternal(DataSet dataset, DataTable[] datatables, Int32 startRecord, Int32 maxRecords, String srcTable, IDbCommand command, CommandBehavior behavior)
+   at System.Data.Common.DbDataAdapter.Fill(DataTable[] dataTables, Int32 startRecord, Int32 maxRecords, IDbCommand command, CommandBehavior behavior)
+   at System.Data.Common.DbDataAdapter.Fill(DataTable dataTable)
+   at JustInTimeSolutions.Functions.JNTS.QueryDataTable(String SQL, String DataSourceName, NameValueCollection Parameters, String UseDB, String Provider)
+ClientConnectionId:c0929455-9de2-4474-8a57-c0ef146c7793
+Exception4: System.Data.SqlClient.SqlException (0x80131904): Invalid object name 'vwPrint_DepositReceipts'.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.UI.Page.HandleError(Exception e)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest()
+   at System.Web.UI.Page.ProcessRequest(HttpContext context)
+   at ASP.receiptsearch_aspx.ProcessRequest(HttpContext context)
+   at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: Dan Cree
+Database ID: dcree
+
+
+**** 9/22/2015 9:25:00 AM ****
+Inner Exception Type: System.Exception
+Inner Exception: <SQLAccess:IdentityInsert> Insert Query failed.
+Inner Source: JustInTimeSolutions
+Inner Stack Trace: 
+   at JustInTimeSolutions.Functions.JNTS.QueryInsertAuto(String strSQL, String Datasource, NameValueCollection Parameters, String UseDB, String Provider)
+   at tbl_wrk_Inmate_PaySched.SaveChangesInsert() in D:\WebRoot\FCGApps\WorkRelease\PRD1\App_Code\Tables\tbl_wrk_Inmate_PaySched.vb:line 298
+   at UserControls_WrkRelPrd.btnAdd_Click(Object sender, EventArgs e) in D:\WebRoot\FCGApps\WorkRelease\PRD1\UserControls\WrkRelPrd.ascx.vb:line 184
+   at System.Web.UI.WebControls.Button.RaisePostBackEvent(String eventArgument)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+Exception Type: System.Web.HttpUnhandledException
+Exception: Exception of type 'System.Web.HttpUnhandledException' was thrown.
+Exception3: System.Data.SqlClient.SqlException (0x80131904): Error converting data type nvarchar to numeric.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at System.Data.SqlClient.SqlDataReader.get_MetaData()
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, SqlDataReader ds)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean asyncWrite)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteScalar()
+   at JustInTimeSolutions.Functions.JNTS.QueryInsertAuto(String strSQL, String Datasource, NameValueCollection Parameters, String UseDB, String Provider)
+ClientConnectionId:b74583a1-ebc4-46ab-bbd7-e10ec2a63921
+Exception4: System.Data.SqlClient.SqlException (0x80131904): Error converting data type nvarchar to numeric.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.UI.Page.HandleError(Exception e)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest()
+   at System.Web.UI.Page.ProcessRequest(HttpContext context)
+   at ASP.inmate_aspx.ProcessRequest(HttpContext context)
+   at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: Claudia Pearl
+Database ID: cpearl
+
+
+**** 9/22/2015 9:26:43 AM ****
+Inner Exception Type: System.Exception
+Inner Exception: <SQLAccess:NetQuery> Query failed.
+Inner Source: JustInTimeSolutions
+Inner Stack Trace: 
+   at JustInTimeSolutions.Functions.JNTS.QueryExec(String strSQL, String Datasource, NameValueCollection Parameters, String UseDB, String Provider)
+   at tbl_wrk_Inmate_PaySched.SaveChangesUpdate() in D:\WebRoot\FCGApps\WorkRelease\PRD1\App_Code\Tables\tbl_wrk_Inmate_PaySched.vb:line 330
+   at UserControls_PaySchedule.btnUpdateTrans_Click(Object sender, EventArgs e) in D:\WebRoot\FCGApps\WorkRelease\PRD1\UserControls\PaySchedule.ascx.vb:line 592
+   at System.Web.UI.WebControls.Button.RaisePostBackEvent(String eventArgument)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+Exception Type: System.Web.HttpUnhandledException
+Exception: Exception of type 'System.Web.HttpUnhandledException' was thrown.
+Exception3: System.Data.SqlClient.SqlException (0x80131904): Arithmetic overflow error converting nvarchar to data type numeric.
+The statement has been terminated.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, SqlDataReader ds)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean asyncWrite)
+   at System.Data.SqlClient.SqlCommand.InternalExecuteNonQuery(TaskCompletionSource`1 completion, String methodName, Boolean sendToPipe, Int32 timeout, Boolean asyncWrite)
+   at System.Data.SqlClient.SqlCommand.ExecuteNonQuery()
+   at JustInTimeSolutions.Functions.JNTS.QueryExec(String strSQL, String Datasource, NameValueCollection Parameters, String UseDB, String Provider)
+ClientConnectionId:6f6e6fe0-8099-4ed2-9d7c-ab95ad9e3e3d
+Exception4: System.Data.SqlClient.SqlException (0x80131904): Arithmetic overflow error converting nvarchar to data type numeric.
+The statement has been terminated.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.UI.Page.HandleError(Exception e)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest()
+   at System.Web.UI.Page.ProcessRequest(HttpContext context)
+   at ASP.inmate_aspx.ProcessRequest(HttpContext context)
+   at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: Claudia Pearl
+Database ID: cpearl
+
+
+**** 9/22/2015 9:26:43 AM ****
+Inner Exception Type: System.Exception
+Inner Exception: <SQLAccess:NetQuery> Query failed.
+Inner Source: JustInTimeSolutions
+Inner Stack Trace: 
+   at JustInTimeSolutions.Functions.JNTS.QueryExec(String strSQL, String Datasource, NameValueCollection Parameters, String UseDB, String Provider)
+   at tbl_wrk_Inmate_PaySched.SaveChangesUpdate() in D:\WebRoot\FCGApps\WorkRelease\PRD1\App_Code\Tables\tbl_wrk_Inmate_PaySched.vb:line 330
+   at UserControls_PaySchedule.btnUpdateTrans_Click(Object sender, EventArgs e) in D:\WebRoot\FCGApps\WorkRelease\PRD1\UserControls\PaySchedule.ascx.vb:line 592
+   at System.Web.UI.WebControls.Button.RaisePostBackEvent(String eventArgument)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+Exception Type: System.Web.HttpUnhandledException
+Exception: Exception of type 'System.Web.HttpUnhandledException' was thrown.
+Exception3: System.Data.SqlClient.SqlException (0x80131904): Arithmetic overflow error converting nvarchar to data type numeric.
+The statement has been terminated.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, SqlDataReader ds)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean asyncWrite)
+   at System.Data.SqlClient.SqlCommand.InternalExecuteNonQuery(TaskCompletionSource`1 completion, String methodName, Boolean sendToPipe, Int32 timeout, Boolean asyncWrite)
+   at System.Data.SqlClient.SqlCommand.ExecuteNonQuery()
+   at JustInTimeSolutions.Functions.JNTS.QueryExec(String strSQL, String Datasource, NameValueCollection Parameters, String UseDB, String Provider)
+ClientConnectionId:d37b3612-0840-403b-a8f3-fe9fa84185c9
+Exception4: System.Data.SqlClient.SqlException (0x80131904): Arithmetic overflow error converting nvarchar to data type numeric.
+The statement has been terminated.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.UI.Page.HandleError(Exception e)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest()
+   at System.Web.UI.Page.ProcessRequest(HttpContext context)
+   at ASP.inmate_aspx.ProcessRequest(HttpContext context)
+   at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: Claudia Pearl
+Database ID: cpearl
+
+
+**** 9/23/2015 2:57:43 PM ****
+Inner Exception Type: System.Exception
+Inner Exception: <SQLAccess:NetQuery> Query failed.
+Inner Source: JustInTimeSolutions
+Inner Stack Trace: 
+   at JustInTimeSolutions.Functions.JNTS.QueryExec(String strSQL, String Datasource, NameValueCollection Parameters, String UseDB, String Provider)
+   at tbl_wrk_Inmate_WR.SaveChangesUpdate() in D:\WebRoot\FCGApps\WorkRelease\PRD1\App_Code\Tables\tbl_wrk_Inmate_WR.vb:line 296
+   at UserControls_WrkRelPrd.btnUpdate_Click(Object sender, EventArgs e) in D:\WebRoot\FCGApps\WorkRelease\PRD1\UserControls\WrkRelPrd.ascx.vb:line 377
+   at System.Web.UI.WebControls.Button.RaisePostBackEvent(String eventArgument)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+Exception Type: System.Web.HttpUnhandledException
+Exception: Exception of type 'System.Web.HttpUnhandledException' was thrown.
+Exception3: System.Data.SqlClient.SqlException (0x80131904): The conversion of a nvarchar data type to a datetime data type resulted in an out-of-range value.
+The statement has been terminated.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, SqlDataReader ds)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean asyncWrite)
+   at System.Data.SqlClient.SqlCommand.InternalExecuteNonQuery(TaskCompletionSource`1 completion, String methodName, Boolean sendToPipe, Int32 timeout, Boolean asyncWrite)
+   at System.Data.SqlClient.SqlCommand.ExecuteNonQuery()
+   at JustInTimeSolutions.Functions.JNTS.QueryExec(String strSQL, String Datasource, NameValueCollection Parameters, String UseDB, String Provider)
+ClientConnectionId:5e207ee1-1374-4c34-85b6-188ca6a1495b
+Exception4: System.Data.SqlClient.SqlException (0x80131904): The conversion of a nvarchar data type to a datetime data type resulted in an out-of-range value.
+The statement has been terminated.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.UI.Page.HandleError(Exception e)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest()
+   at System.Web.UI.Page.ProcessRequest(HttpContext context)
+   at ASP.inmate_aspx.ProcessRequest(HttpContext context)
+   at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: Claudia Pearl
+Database ID: cpearl
+
+
+**** 9/30/2015 2:12:58 PM ****
+Inner Exception Type: System.Exception
+Inner Exception: <SQLAccess:IdentityInsert> Insert Query failed.
+Inner Source: JustInTimeSolutions
+Inner Stack Trace: 
+   at JustInTimeSolutions.Functions.JNTS.QueryInsertAuto(String strSQL, String Datasource, NameValueCollection Parameters, String UseDB, String Provider)
+   at tbl_wrk_Inmate_PaySched.SaveChangesInsert() in D:\WebRoot\FCGApps\WorkRelease\PRD1\App_Code\Tables\tbl_wrk_Inmate_PaySched.vb:line 298
+   at UserControls_WrkRelPrd.btnAdd_Click(Object sender, EventArgs e) in D:\WebRoot\FCGApps\WorkRelease\PRD1\UserControls\WrkRelPrd.ascx.vb:line 184
+   at System.Web.UI.WebControls.Button.RaisePostBackEvent(String eventArgument)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+Exception Type: System.Web.HttpUnhandledException
+Exception: Exception of type 'System.Web.HttpUnhandledException' was thrown.
+Exception3: System.Data.SqlClient.SqlException (0x80131904): Error converting data type nvarchar to numeric.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at System.Data.SqlClient.SqlDataReader.get_MetaData()
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, SqlDataReader ds)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean asyncWrite)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteScalar()
+   at JustInTimeSolutions.Functions.JNTS.QueryInsertAuto(String strSQL, String Datasource, NameValueCollection Parameters, String UseDB, String Provider)
+ClientConnectionId:9dac5c80-8bd0-4682-8f4a-6ee223b47cdf
+Exception4: System.Data.SqlClient.SqlException (0x80131904): Error converting data type nvarchar to numeric.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.UI.Page.HandleError(Exception e)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest()
+   at System.Web.UI.Page.ProcessRequest(HttpContext context)
+   at ASP.inmate_aspx.ProcessRequest(HttpContext context)
+   at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: Claudia Pearl
+Database ID: cpearl
+
+
+**** 9/30/2015 2:13:41 PM ****
+Inner Exception Type: System.Exception
+Inner Exception: <SQLAccess:IdentityInsert> Insert Query failed.
+Inner Source: JustInTimeSolutions
+Inner Stack Trace: 
+   at JustInTimeSolutions.Functions.JNTS.QueryInsertAuto(String strSQL, String Datasource, NameValueCollection Parameters, String UseDB, String Provider)
+   at tbl_wrk_Inmate_PaySched.SaveChangesInsert() in D:\WebRoot\FCGApps\WorkRelease\PRD1\App_Code\Tables\tbl_wrk_Inmate_PaySched.vb:line 298
+   at UserControls_WrkRelPrd.btnAdd_Click(Object sender, EventArgs e) in D:\WebRoot\FCGApps\WorkRelease\PRD1\UserControls\WrkRelPrd.ascx.vb:line 184
+   at System.Web.UI.WebControls.Button.RaisePostBackEvent(String eventArgument)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+Exception Type: System.Web.HttpUnhandledException
+Exception: Exception of type 'System.Web.HttpUnhandledException' was thrown.
+Exception3: System.Data.SqlClient.SqlException (0x80131904): Error converting data type nvarchar to numeric.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at System.Data.SqlClient.SqlDataReader.get_MetaData()
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, SqlDataReader ds)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean asyncWrite)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteScalar()
+   at JustInTimeSolutions.Functions.JNTS.QueryInsertAuto(String strSQL, String Datasource, NameValueCollection Parameters, String UseDB, String Provider)
+ClientConnectionId:77e2728b-3151-477e-85c1-7bdab6c4f650
+Exception4: System.Data.SqlClient.SqlException (0x80131904): Error converting data type nvarchar to numeric.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.UI.Page.HandleError(Exception e)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest()
+   at System.Web.UI.Page.ProcessRequest(HttpContext context)
+   at ASP.inmate_aspx.ProcessRequest(HttpContext context)
+   at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: Claudia Pearl
+Database ID: cpearl
+
+
+**** 9/30/2015 2:14:12 PM ****
+Inner Exception Type: System.Exception
+Inner Exception: <SQLAccess:IdentityInsert> Insert Query failed.
+Inner Source: JustInTimeSolutions
+Inner Stack Trace: 
+   at JustInTimeSolutions.Functions.JNTS.QueryInsertAuto(String strSQL, String Datasource, NameValueCollection Parameters, String UseDB, String Provider)
+   at tbl_wrk_Inmate_PaySched.SaveChangesInsert() in D:\WebRoot\FCGApps\WorkRelease\PRD1\App_Code\Tables\tbl_wrk_Inmate_PaySched.vb:line 298
+   at UserControls_WrkRelPrd.btnAdd_Click(Object sender, EventArgs e) in D:\WebRoot\FCGApps\WorkRelease\PRD1\UserControls\WrkRelPrd.ascx.vb:line 184
+   at System.Web.UI.WebControls.Button.RaisePostBackEvent(String eventArgument)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+Exception Type: System.Web.HttpUnhandledException
+Exception: Exception of type 'System.Web.HttpUnhandledException' was thrown.
+Exception3: System.Data.SqlClient.SqlException (0x80131904): Error converting data type nvarchar to numeric.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at System.Data.SqlClient.SqlDataReader.get_MetaData()
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, SqlDataReader ds)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean asyncWrite)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteScalar()
+   at JustInTimeSolutions.Functions.JNTS.QueryInsertAuto(String strSQL, String Datasource, NameValueCollection Parameters, String UseDB, String Provider)
+ClientConnectionId:faf4d755-23b6-4144-8afa-9311c1f5fa3d
+Exception4: System.Data.SqlClient.SqlException (0x80131904): Error converting data type nvarchar to numeric.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.UI.Page.HandleError(Exception e)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest()
+   at System.Web.UI.Page.ProcessRequest(HttpContext context)
+   at ASP.inmate_aspx.ProcessRequest(HttpContext context)
+   at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: Claudia Pearl
+Database ID: cpearl
+
+
+**** 10/1/2015 12:09:38 PM ****
+Inner Exception Type: System.Exception
+Inner Exception: <SQLAccess:NetQuery> Query failed.
+Inner Source: JustInTimeSolutions
+Inner Stack Trace: 
+   at JustInTimeSolutions.Functions.JNTS.QueryExec(String strSQL, String Datasource, NameValueCollection Parameters, String UseDB, String Provider)
+   at tbl_wrk_inmate_memo.SaveChangesUpdate() in D:\WebRoot\FCGApps\WorkRelease\PRD1\App_Code\Tables\tbl_wrk_inmate_memo.vb:line 170
+   at UserControls_Memos.Button1_Click(Object sender, EventArgs e) in D:\WebRoot\FCGApps\WorkRelease\PRD1\UserControls\Memos.ascx.vb:line 117
+   at System.Web.UI.WebControls.Button.RaisePostBackEvent(String eventArgument)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+Exception Type: System.Web.HttpUnhandledException
+Exception: Exception of type 'System.Web.HttpUnhandledException' was thrown.
+Exception3: System.Data.SqlClient.SqlException (0x80131904): The conversion of a nvarchar data type to a datetime data type resulted in an out-of-range value.
+The statement has been terminated.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, SqlDataReader ds)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean asyncWrite)
+   at System.Data.SqlClient.SqlCommand.InternalExecuteNonQuery(TaskCompletionSource`1 completion, String methodName, Boolean sendToPipe, Int32 timeout, Boolean asyncWrite)
+   at System.Data.SqlClient.SqlCommand.ExecuteNonQuery()
+   at JustInTimeSolutions.Functions.JNTS.QueryExec(String strSQL, String Datasource, NameValueCollection Parameters, String UseDB, String Provider)
+ClientConnectionId:fcd1b3e6-2bc7-4c27-aca5-6a9768114045
+Exception4: System.Data.SqlClient.SqlException (0x80131904): The conversion of a nvarchar data type to a datetime data type resulted in an out-of-range value.
+The statement has been terminated.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.UI.Page.HandleError(Exception e)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest()
+   at System.Web.UI.Page.ProcessRequest(HttpContext context)
+   at ASP.inmate_aspx.ProcessRequest(HttpContext context)
+   at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: Claudia Pearl
+Database ID: cpearl
+
+
+**** 10/1/2015 12:10:19 PM ****
+Inner Exception Type: System.Exception
+Inner Exception: <SQLAccess:NetQuery> Query failed.
+Inner Source: JustInTimeSolutions
+Inner Stack Trace: 
+   at JustInTimeSolutions.Functions.JNTS.QueryExec(String strSQL, String Datasource, NameValueCollection Parameters, String UseDB, String Provider)
+   at tbl_wrk_inmate_memo.SaveChangesUpdate() in D:\WebRoot\FCGApps\WorkRelease\PRD1\App_Code\Tables\tbl_wrk_inmate_memo.vb:line 170
+   at UserControls_Memos.Button1_Click(Object sender, EventArgs e) in D:\WebRoot\FCGApps\WorkRelease\PRD1\UserControls\Memos.ascx.vb:line 117
+   at System.Web.UI.WebControls.Button.RaisePostBackEvent(String eventArgument)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+Exception Type: System.Web.HttpUnhandledException
+Exception: Exception of type 'System.Web.HttpUnhandledException' was thrown.
+Exception3: System.Data.SqlClient.SqlException (0x80131904): The conversion of a nvarchar data type to a datetime data type resulted in an out-of-range value.
+The statement has been terminated.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, SqlDataReader ds)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean asyncWrite)
+   at System.Data.SqlClient.SqlCommand.InternalExecuteNonQuery(TaskCompletionSource`1 completion, String methodName, Boolean sendToPipe, Int32 timeout, Boolean asyncWrite)
+   at System.Data.SqlClient.SqlCommand.ExecuteNonQuery()
+   at JustInTimeSolutions.Functions.JNTS.QueryExec(String strSQL, String Datasource, NameValueCollection Parameters, String UseDB, String Provider)
+ClientConnectionId:4f6a9f1b-9231-4bdb-9d98-09bdcdf932c1
+Exception4: System.Data.SqlClient.SqlException (0x80131904): The conversion of a nvarchar data type to a datetime data type resulted in an out-of-range value.
+The statement has been terminated.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.UI.Page.HandleError(Exception e)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest()
+   at System.Web.UI.Page.ProcessRequest(HttpContext context)
+   at ASP.inmate_aspx.ProcessRequest(HttpContext context)
+   at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: Claudia Pearl
+Database ID: cpearl
+
+
+**** 10/19/2015 9:19:02 AM ****
+Inner Exception Type: System.Exception
+Inner Exception: <SQLAccess:NetQuery> Query failed.
+Inner Source: JustInTimeSolutions
+Inner Stack Trace: 
+   at JustInTimeSolutions.Functions.JNTS.QueryExec(String strSQL, String Datasource, NameValueCollection Parameters, String UseDB, String Provider)
+   at tbl_wrk_CKProcess_Temp1.SaveChangesUpdate() in D:\WebRoot\FCGApps\WorkRelease\PRD1\App_Code\Tables\tbl_wrk_CKProcess_Temp1.vb:line 330
+   at UserControls_ProcessPayDetail.btnUpdateTrans_Click(Object sender, EventArgs e) in D:\WebRoot\FCGApps\WorkRelease\PRD1\UserControls\ProcessPayDetail.ascx.vb:line 156
+   at System.Web.UI.WebControls.Button.RaisePostBackEvent(String eventArgument)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+Exception Type: System.Web.HttpUnhandledException
+Exception: Exception of type 'System.Web.HttpUnhandledException' was thrown.
+Exception3: System.Data.SqlClient.SqlException (0x80131904): String or binary data would be truncated.
+The statement has been terminated.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, SqlDataReader ds)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean asyncWrite)
+   at System.Data.SqlClient.SqlCommand.InternalExecuteNonQuery(TaskCompletionSource`1 completion, String methodName, Boolean sendToPipe, Int32 timeout, Boolean asyncWrite)
+   at System.Data.SqlClient.SqlCommand.ExecuteNonQuery()
+   at JustInTimeSolutions.Functions.JNTS.QueryExec(String strSQL, String Datasource, NameValueCollection Parameters, String UseDB, String Provider)
+ClientConnectionId:2267fd0a-8a7d-4f80-be16-f154c3704b69
+Exception4: System.Data.SqlClient.SqlException (0x80131904): String or binary data would be truncated.
+The statement has been terminated.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.UI.Page.HandleError(Exception e)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest()
+   at System.Web.UI.Page.ProcessRequest(HttpContext context)
+   at ASP.processbatch_aspx.ProcessRequest(HttpContext context)
+   at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: Patti Hawkins
+Database ID: pfhawkins
+
+
+**** 10/26/2015 2:46:32 PM ****
+Inner Exception Type: System.ArgumentOutOfRangeException
+Inner Exception: 'UniversalAccount' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value
+Inner Source: System.Web
+Inner Stack Trace: 
+   at System.Web.UI.WebControls.ListControl.set_SelectedValue(String value)
+   at UserControls_PaySchedule.lnkEditPayAccount_Click(Object sender, EventArgs e) in D:\WebRoot\FCGApps\WorkRelease\PRD1\UserControls\PaySchedule.ascx.vb:line 700
+   at System.Web.UI.WebControls.LinkButton.RaisePostBackEvent(String eventArgument)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+Exception Type: System.Web.HttpUnhandledException
+Exception: Exception of type 'System.Web.HttpUnhandledException' was thrown.
+Exception3: System.ArgumentOutOfRangeException: 'UniversalAccount' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value
+   at System.Web.UI.WebControls.ListControl.set_SelectedValue(String value)
+   at UserControls_PaySchedule.lnkEditPayAccount_Click(Object sender, EventArgs e) in D:\WebRoot\FCGApps\WorkRelease\PRD1\UserControls\PaySchedule.ascx.vb:line 700
+   at System.Web.UI.WebControls.LinkButton.RaisePostBackEvent(String eventArgument)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+Exception4: System.ArgumentOutOfRangeException: 'UniversalAccount' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.UI.Page.HandleError(Exception e)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest()
+   at System.Web.UI.Page.ProcessRequest(HttpContext context)
+   at ASP.inmate_aspx.ProcessRequest(HttpContext context)
+   at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: Claudia Pearl
+Database ID: cpearl
+
+
+**** 11/10/2015 11:18:51 AM ****
+Inner Exception Type: System.Exception
+Inner Exception: <SQLAccess:IdentityInsert> Insert Query failed.
+Inner Source: JustInTimeSolutions
+Inner Stack Trace: 
+   at JustInTimeSolutions.Functions.JNTS.QueryInsertAuto(String strSQL, String Datasource, NameValueCollection Parameters, String UseDB, String Provider)
+   at tbl_wrk_Inmate_Address.SaveChangesInsert() in D:\WebRoot\FCGApps\WorkRelease\PRD1\App_Code\Tables\tbl_wrk_Inmate_Address.vb:line 177
+   at UserControls_InmateName.btnUpdate_Click(Object sender, EventArgs e) in D:\WebRoot\FCGApps\WorkRelease\PRD1\UserControls\InmateName.ascx.vb:line 463
+   at System.Web.UI.WebControls.Button.RaisePostBackEvent(String eventArgument)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+Exception Type: System.Web.HttpUnhandledException
+Exception: Exception of type 'System.Web.HttpUnhandledException' was thrown.
+Exception3: System.Data.SqlClient.SqlException (0x80131904): String or binary data would be truncated.
+The statement has been terminated.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at System.Data.SqlClient.SqlDataReader.get_MetaData()
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, SqlDataReader ds)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean asyncWrite)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteScalar()
+   at JustInTimeSolutions.Functions.JNTS.QueryInsertAuto(String strSQL, String Datasource, NameValueCollection Parameters, String UseDB, String Provider)
+ClientConnectionId:7e1e6b70-1b0f-424f-b411-727f425e3eda
+Exception4: System.Data.SqlClient.SqlException (0x80131904): String or binary data would be truncated.
+The statement has been terminated.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.UI.Page.HandleError(Exception e)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest()
+   at System.Web.UI.Page.ProcessRequest(HttpContext context)
+   at ASP.inmate_aspx.ProcessRequest(HttpContext context)
+   at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: Claudia Pearl
+Database ID: cpearl
+
+
+**** 11/16/2015 6:07:02 PM ****
+Inner Exception Type: System.Exception
+Inner Exception: <SQLAccess:IdentityInsert> Insert Query failed.
+Inner Source: JustInTimeSolutions
+Inner Stack Trace: 
+   at JustInTimeSolutions.Functions.JNTS.QueryInsertAuto(String strSQL, String Datasource, NameValueCollection Parameters, String UseDB, String Provider)
+   at tbl_wrk_Receipts.SaveChangesInsert() in D:\WebRoot\FCGApps\WorkRelease\PRD1\App_Code\Tables\tbl_wrk_Receipts.vb:line 192
+   at UserControls_CkReciept.Button1_Click(Object sender, EventArgs e) in D:\WebRoot\FCGApps\WorkRelease\PRD1\UserControls\CkReceipt.ascx.vb:line 107
+   at System.Web.UI.WebControls.Button.RaisePostBackEvent(String eventArgument)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+Exception Type: System.Web.HttpUnhandledException
+Exception: Exception of type 'System.Web.HttpUnhandledException' was thrown.
+Exception3: System.Data.SqlClient.SqlException (0x80131904): String or binary data would be truncated.
+The statement has been terminated.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at System.Data.SqlClient.SqlDataReader.get_MetaData()
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, SqlDataReader ds)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean asyncWrite)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteScalar()
+   at JustInTimeSolutions.Functions.JNTS.QueryInsertAuto(String strSQL, String Datasource, NameValueCollection Parameters, String UseDB, String Provider)
+ClientConnectionId:e69d9ea3-422f-4187-b5e3-70ae5515563b
+Exception4: System.Data.SqlClient.SqlException (0x80131904): String or binary data would be truncated.
+The statement has been terminated.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.UI.Page.HandleError(Exception e)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest()
+   at System.Web.UI.Page.ProcessRequest(HttpContext context)
+   at ASP.checkreceipt_aspx.ProcessRequest(HttpContext context)
+   at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: Jason Moon
+Database ID: jmoon
+
+
+**** 11/18/2015 11:26:13 AM ****
+Inner Exception Type: System.ArgumentException
+Inner Exception: The (&(objectClass=user)(&objectCategory=person)(|)) search filter is invalid.
+Inner Source: System.DirectoryServices
+Inner Stack Trace: 
+   at System.DirectoryServices.SearchResultCollection.ResultsEnumerator.MoveNext()
+   at JustInTimeSolutions.Functions.JNTS.ActiveDirectory.ADSearch(String searchterm, String myCriteria)
+   at UserMaint.btnFind_Click(Object sender, EventArgs e) in D:\WebRoot\FCGApps\WorkRelease\PRD1\UserMaint.aspx.vb:line 68
+   at System.Web.UI.WebControls.Button.RaisePostBackEvent(String eventArgument)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+Exception Type: System.Web.HttpUnhandledException
+Exception: Exception of type 'System.Web.HttpUnhandledException' was thrown.
+Exception3: System.ArgumentException: The (&(objectClass=user)(&objectCategory=person)(|)) search filter is invalid.
+   at System.DirectoryServices.SearchResultCollection.ResultsEnumerator.MoveNext()
+   at JustInTimeSolutions.Functions.JNTS.ActiveDirectory.ADSearch(String searchterm, String myCriteria)
+   at UserMaint.btnFind_Click(Object sender, EventArgs e) in D:\WebRoot\FCGApps\WorkRelease\PRD1\UserMaint.aspx.vb:line 68
+   at System.Web.UI.WebControls.Button.RaisePostBackEvent(String eventArgument)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+Exception4: System.ArgumentException: The (&(objectClass=user)(&objectCategory=person)(|)) search filter is invalid.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.UI.Page.HandleError(Exception e)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest()
+   at System.Web.UI.Page.ProcessRequest(HttpContext context)
+   at ASP.usermaint_aspx.ProcessRequest(HttpContext context)
+   at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: Claudia Pearl
+Database ID: cpearl
+
+
+**** 11/22/2015 2:02:46 PM ****
+Inner Exception Type: System.Exception
+Inner Exception: <SQLAccess:IdentityInsert> Insert Query failed.
+Inner Source: JustInTimeSolutions
+Inner Stack Trace: 
+   at JustInTimeSolutions.Functions.JNTS.QueryInsertAuto(String strSQL, String Datasource, NameValueCollection Parameters, String UseDB, String Provider)
+   at tbl_wrk_Receipts.SaveChangesInsert() in D:\WebRoot\FCGApps\WorkRelease\PRD1\App_Code\Tables\tbl_wrk_Receipts.vb:line 192
+   at UserControls_CkReciept.Button1_Click(Object sender, EventArgs e) in D:\WebRoot\FCGApps\WorkRelease\PRD1\UserControls\CkReceipt.ascx.vb:line 107
+   at System.Web.UI.WebControls.Button.RaisePostBackEvent(String eventArgument)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+Exception Type: System.Web.HttpUnhandledException
+Exception: Exception of type 'System.Web.HttpUnhandledException' was thrown.
+Exception3: System.Data.SqlClient.SqlException (0x80131904): String or binary data would be truncated.
+The statement has been terminated.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlDataReader.TryConsumeMetaData()
+   at System.Data.SqlClient.SqlDataReader.get_MetaData()
+   at System.Data.SqlClient.SqlCommand.FinishExecuteReader(SqlDataReader ds, RunBehavior runBehavior, String resetOptionsString)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReaderTds(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, Boolean async, Int32 timeout, Task& task, Boolean asyncWrite, SqlDataReader ds)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method, TaskCompletionSource`1 completion, Int32 timeout, Task& task, Boolean asyncWrite)
+   at System.Data.SqlClient.SqlCommand.RunExecuteReader(CommandBehavior cmdBehavior, RunBehavior runBehavior, Boolean returnStream, String method)
+   at System.Data.SqlClient.SqlCommand.ExecuteScalar()
+   at JustInTimeSolutions.Functions.JNTS.QueryInsertAuto(String strSQL, String Datasource, NameValueCollection Parameters, String UseDB, String Provider)
+ClientConnectionId:b65ec0d7-827e-46bd-aeeb-503e065907f0
+Exception4: System.Data.SqlClient.SqlException (0x80131904): String or binary data would be truncated.
+The statement has been terminated.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.UI.Page.HandleError(Exception e)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest()
+   at System.Web.UI.Page.ProcessRequest(HttpContext context)
+   at ASP.checkreceipt_aspx.ProcessRequest(HttpContext context)
+   at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: Jason Moon
+Database ID: jmoon
+
+
+**** 11/30/2015 11:41:15 AM ****
+Inner Exception Type: System.Web.HttpException
+Inner Exception: Maximum request length exceeded.
+Inner Source: System.Web
+Inner Stack Trace: 
+   at System.Web.HttpRequest.GetEntireRawContent()
+   at System.Web.HttpRequest.FillInFormCollection()
+   at System.Web.HttpRequest.EnsureForm()
+   at System.Web.HttpRequest.get_HasForm()
+   at System.Web.UI.Page.GetCollectionBasedOnMethod(Boolean dontReturnNull)
+   at System.Web.UI.Page.DeterminePostBackMode()
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+Exception Type: System.Web.HttpUnhandledException
+Exception: Exception of type 'System.Web.HttpUnhandledException' was thrown.
+Exception3: System.Web.HttpException (0x80004005): Maximum request length exceeded.
+   at System.Web.HttpRequest.GetEntireRawContent()
+   at System.Web.HttpRequest.FillInFormCollection()
+   at System.Web.HttpRequest.EnsureForm()
+   at System.Web.HttpRequest.get_HasForm()
+   at System.Web.UI.Page.GetCollectionBasedOnMethod(Boolean dontReturnNull)
+   at System.Web.UI.Page.DeterminePostBackMode()
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+Exception4: System.Web.HttpException (0x80004005): Maximum request length exceeded.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.UI.Page.HandleError(Exception e)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest()
+   at System.Web.UI.Page.ProcessRequest(HttpContext context)
+   at ASP.inmate_aspx.ProcessRequest(HttpContext context)
+   at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: Claudia Pearl
+Database ID: cpearl
+
+
+**** 12/14/2015 8:51:23 AM ****
+Inner Exception Type: System.ArgumentOutOfRangeException
+Inner Exception: 'UniversalAccount' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value
+Inner Source: System.Web
+Inner Stack Trace: 
+   at System.Web.UI.WebControls.ListControl.set_SelectedValue(String value)
+   at UserControls_PaySchedule.lnkEditPayAccount_Click(Object sender, EventArgs e) in D:\WebRoot\FCGApps\WorkRelease\PRD1\usercontrols\PaySchedule.ascx.vb:line 700
+   at System.Web.UI.WebControls.LinkButton.RaisePostBackEvent(String eventArgument)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+Exception Type: System.Web.HttpUnhandledException
+Exception: Exception of type 'System.Web.HttpUnhandledException' was thrown.
+Exception3: System.ArgumentOutOfRangeException: 'UniversalAccount' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value
+   at System.Web.UI.WebControls.ListControl.set_SelectedValue(String value)
+   at UserControls_PaySchedule.lnkEditPayAccount_Click(Object sender, EventArgs e) in D:\WebRoot\FCGApps\WorkRelease\PRD1\usercontrols\PaySchedule.ascx.vb:line 700
+   at System.Web.UI.WebControls.LinkButton.RaisePostBackEvent(String eventArgument)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+Exception4: System.ArgumentOutOfRangeException: 'UniversalAccount' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.UI.Page.HandleError(Exception e)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest()
+   at System.Web.UI.Page.ProcessRequest(HttpContext context)
+   at ASP.inmate_aspx.ProcessRequest(HttpContext context)
+   at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: Claudia Pearl
+Database ID: cpearl
+
+
+**** 12/14/2015 9:11:29 AM ****
+Inner Exception Type: System.ArgumentOutOfRangeException
+Inner Exception: 'UniversalAccount' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value
+Inner Source: System.Web
+Inner Stack Trace: 
+   at System.Web.UI.WebControls.ListControl.set_SelectedValue(String value)
+   at UserControls_PaySchedule.lnkEditPayAccount_Click(Object sender, EventArgs e) in D:\WebRoot\FCGApps\WorkRelease\PRD1\usercontrols\PaySchedule.ascx.vb:line 700
+   at System.Web.UI.WebControls.LinkButton.RaisePostBackEvent(String eventArgument)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+Exception Type: System.Web.HttpUnhandledException
+Exception: Exception of type 'System.Web.HttpUnhandledException' was thrown.
+Exception3: System.ArgumentOutOfRangeException: 'UniversalAccount' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value
+   at System.Web.UI.WebControls.ListControl.set_SelectedValue(String value)
+   at UserControls_PaySchedule.lnkEditPayAccount_Click(Object sender, EventArgs e) in D:\WebRoot\FCGApps\WorkRelease\PRD1\usercontrols\PaySchedule.ascx.vb:line 700
+   at System.Web.UI.WebControls.LinkButton.RaisePostBackEvent(String eventArgument)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+Exception4: System.ArgumentOutOfRangeException: 'UniversalAccount' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.UI.Page.HandleError(Exception e)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest()
+   at System.Web.UI.Page.ProcessRequest(HttpContext context)
+   at ASP.inmate_aspx.ProcessRequest(HttpContext context)
+   at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: Claudia Pearl
+Database ID: cpearl
+
+
+**** 12/14/2015 9:11:39 AM ****
+Inner Exception Type: System.ArgumentOutOfRangeException
+Inner Exception: 'UniversalAccount' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value
+Inner Source: System.Web
+Inner Stack Trace: 
+   at System.Web.UI.WebControls.ListControl.set_SelectedValue(String value)
+   at UserControls_PaySchedule.lnkEditPayAccount_Click(Object sender, EventArgs e) in D:\WebRoot\FCGApps\WorkRelease\PRD1\usercontrols\PaySchedule.ascx.vb:line 700
+   at System.Web.UI.WebControls.LinkButton.RaisePostBackEvent(String eventArgument)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+Exception Type: System.Web.HttpUnhandledException
+Exception: Exception of type 'System.Web.HttpUnhandledException' was thrown.
+Exception3: System.ArgumentOutOfRangeException: 'UniversalAccount' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value
+   at System.Web.UI.WebControls.ListControl.set_SelectedValue(String value)
+   at UserControls_PaySchedule.lnkEditPayAccount_Click(Object sender, EventArgs e) in D:\WebRoot\FCGApps\WorkRelease\PRD1\usercontrols\PaySchedule.ascx.vb:line 700
+   at System.Web.UI.WebControls.LinkButton.RaisePostBackEvent(String eventArgument)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+Exception4: System.ArgumentOutOfRangeException: 'UniversalAccount' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.UI.Page.HandleError(Exception e)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest()
+   at System.Web.UI.Page.ProcessRequest(HttpContext context)
+   at ASP.inmate_aspx.ProcessRequest(HttpContext context)
+   at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: Claudia Pearl
+Database ID: cpearl
+
+
+**** 12/14/2015 9:28:26 AM ****
+Inner Exception Type: System.ArgumentOutOfRangeException
+Inner Exception: 'UniversalAccount' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value
+Inner Source: System.Web
+Inner Stack Trace: 
+   at System.Web.UI.WebControls.ListControl.set_SelectedValue(String value)
+   at UserControls_PaySchedule.lnkEditPayAccount_Click(Object sender, EventArgs e) in D:\WebRoot\FCGApps\WorkRelease\PRD1\usercontrols\PaySchedule.ascx.vb:line 700
+   at System.Web.UI.WebControls.LinkButton.RaisePostBackEvent(String eventArgument)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+Exception Type: System.Web.HttpUnhandledException
+Exception: Exception of type 'System.Web.HttpUnhandledException' was thrown.
+Exception3: System.ArgumentOutOfRangeException: 'UniversalAccount' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value
+   at System.Web.UI.WebControls.ListControl.set_SelectedValue(String value)
+   at UserControls_PaySchedule.lnkEditPayAccount_Click(Object sender, EventArgs e) in D:\WebRoot\FCGApps\WorkRelease\PRD1\usercontrols\PaySchedule.ascx.vb:line 700
+   at System.Web.UI.WebControls.LinkButton.RaisePostBackEvent(String eventArgument)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+Exception4: System.ArgumentOutOfRangeException: 'UniversalAccount' has a SelectedValue which is invalid because it does not exist in the list of items.
+Parameter name: value
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.UI.Page.HandleError(Exception e)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest()
+   at System.Web.UI.Page.ProcessRequest(HttpContext context)
+   at ASP.inmate_aspx.ProcessRequest(HttpContext context)
+   at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: Claudia Pearl
+Database ID: cpearl
+
+
+**** 1/11/2016 9:46:29 AM ****
+Inner Exception Type: System.Exception
+Inner Exception: <SQLAccess:NetQuery> Query failed.
+Inner Source: JustInTimeSolutions
+Inner Stack Trace: 
+   at JustInTimeSolutions.Functions.JNTS.QueryExec(String strSQL, String Datasource, NameValueCollection Parameters, String UseDB, String Provider)
+   at ChkRunCtnl.Button1_Click(Object sender, EventArgs e) in D:\WebRoot\FCGApps\WorkRelease\PRD1\ChkRunCtnl.aspx.vb:line 180
+   at System.Web.UI.WebControls.Button.RaisePostBackEvent(String eventArgument)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+Exception Type: System.Web.HttpUnhandledException
+Exception: Exception of type 'System.Web.HttpUnhandledException' was thrown.
+Exception3: System.Data.SqlClient.SqlException (0x80131904): Incorrect syntax near '='.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlCommand.RunExecuteNonQueryTds(String methodName, Boolean async, Int32 timeout, Boolean asyncWrite)
+   at System.Data.SqlClient.SqlCommand.InternalExecuteNonQuery(TaskCompletionSource`1 completion, String methodName, Boolean sendToPipe, Int32 timeout, Boolean asyncWrite)
+   at System.Data.SqlClient.SqlCommand.ExecuteNonQuery()
+   at JustInTimeSolutions.Functions.JNTS.QueryExec(String strSQL, String Datasource, NameValueCollection Parameters, String UseDB, String Provider)
+ClientConnectionId:bc138733-d257-4b86-8938-7d823384adb9
+Exception4: System.Data.SqlClient.SqlException (0x80131904): Incorrect syntax near '='.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.UI.Page.HandleError(Exception e)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest()
+   at System.Web.UI.Page.ProcessRequest(HttpContext context)
+   at ASP.chkrunctnl_aspx.ProcessRequest(HttpContext context)
+   at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: Patti Hawkins
+Database ID: pfhawkins
+
+
+**** 1/11/2016 9:47:19 AM ****
+Inner Exception Type: System.Exception
+Inner Exception: <SQLAccess:NetQuery> Query failed.
+Inner Source: JustInTimeSolutions
+Inner Stack Trace: 
+   at JustInTimeSolutions.Functions.JNTS.QueryExec(String strSQL, String Datasource, NameValueCollection Parameters, String UseDB, String Provider)
+   at ChkRunCtnl.Button1_Click(Object sender, EventArgs e) in D:\WebRoot\FCGApps\WorkRelease\PRD1\ChkRunCtnl.aspx.vb:line 180
+   at System.Web.UI.WebControls.Button.RaisePostBackEvent(String eventArgument)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+Exception Type: System.Web.HttpUnhandledException
+Exception: Exception of type 'System.Web.HttpUnhandledException' was thrown.
+Exception3: System.Data.SqlClient.SqlException (0x80131904): Incorrect syntax near '='.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlCommand.RunExecuteNonQueryTds(String methodName, Boolean async, Int32 timeout, Boolean asyncWrite)
+   at System.Data.SqlClient.SqlCommand.InternalExecuteNonQuery(TaskCompletionSource`1 completion, String methodName, Boolean sendToPipe, Int32 timeout, Boolean asyncWrite)
+   at System.Data.SqlClient.SqlCommand.ExecuteNonQuery()
+   at JustInTimeSolutions.Functions.JNTS.QueryExec(String strSQL, String Datasource, NameValueCollection Parameters, String UseDB, String Provider)
+ClientConnectionId:81f81868-512e-4dbd-a132-5c5d78651bdf
+Exception4: System.Data.SqlClient.SqlException (0x80131904): Incorrect syntax near '='.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.UI.Page.HandleError(Exception e)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest()
+   at System.Web.UI.Page.ProcessRequest(HttpContext context)
+   at ASP.chkrunctnl_aspx.ProcessRequest(HttpContext context)
+   at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: Patti Hawkins
+Database ID: pfhawkins
+
+
+**** 1/11/2016 9:47:43 AM ****
+Inner Exception Type: System.Exception
+Inner Exception: <SQLAccess:NetQuery> Query failed.
+Inner Source: JustInTimeSolutions
+Inner Stack Trace: 
+   at JustInTimeSolutions.Functions.JNTS.QueryExec(String strSQL, String Datasource, NameValueCollection Parameters, String UseDB, String Provider)
+   at ChkRunCtnl.Button1_Click(Object sender, EventArgs e) in D:\WebRoot\FCGApps\WorkRelease\PRD1\ChkRunCtnl.aspx.vb:line 180
+   at System.Web.UI.WebControls.Button.RaisePostBackEvent(String eventArgument)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+Exception Type: System.Web.HttpUnhandledException
+Exception: Exception of type 'System.Web.HttpUnhandledException' was thrown.
+Exception3: System.Data.SqlClient.SqlException (0x80131904): Incorrect syntax near '='.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlCommand.RunExecuteNonQueryTds(String methodName, Boolean async, Int32 timeout, Boolean asyncWrite)
+   at System.Data.SqlClient.SqlCommand.InternalExecuteNonQuery(TaskCompletionSource`1 completion, String methodName, Boolean sendToPipe, Int32 timeout, Boolean asyncWrite)
+   at System.Data.SqlClient.SqlCommand.ExecuteNonQuery()
+   at JustInTimeSolutions.Functions.JNTS.QueryExec(String strSQL, String Datasource, NameValueCollection Parameters, String UseDB, String Provider)
+ClientConnectionId:bc138733-d257-4b86-8938-7d823384adb9
+Exception4: System.Data.SqlClient.SqlException (0x80131904): Incorrect syntax near '='.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.UI.Page.HandleError(Exception e)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest()
+   at System.Web.UI.Page.ProcessRequest(HttpContext context)
+   at ASP.chkrunctnl_aspx.ProcessRequest(HttpContext context)
+   at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: Patti Hawkins
+Database ID: pfhawkins
+
+
+**** 1/11/2016 9:48:39 AM ****
+Inner Exception Type: System.Exception
+Inner Exception: <SQLAccess:NetQuery> Query failed.
+Inner Source: JustInTimeSolutions
+Inner Stack Trace: 
+   at JustInTimeSolutions.Functions.JNTS.QueryExec(String strSQL, String Datasource, NameValueCollection Parameters, String UseDB, String Provider)
+   at ChkRunCtnl.Button1_Click(Object sender, EventArgs e) in D:\WebRoot\FCGApps\WorkRelease\PRD1\ChkRunCtnl.aspx.vb:line 180
+   at System.Web.UI.WebControls.Button.RaisePostBackEvent(String eventArgument)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+Exception Type: System.Web.HttpUnhandledException
+Exception: Exception of type 'System.Web.HttpUnhandledException' was thrown.
+Exception3: System.Data.SqlClient.SqlException (0x80131904): Incorrect syntax near '='.
+   at System.Data.SqlClient.SqlConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at System.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at System.Data.SqlClient.TdsParser.TryRun(RunBehavior runBehavior, SqlCommand cmdHandler, SqlDataReader dataStream, BulkCopySimpleResultSet bulkCopyHandler, TdsParserStateObject stateObj, Boolean& dataReady)
+   at System.Data.SqlClient.SqlCommand.RunExecuteNonQueryTds(String methodName, Boolean async, Int32 timeout, Boolean asyncWrite)
+   at System.Data.SqlClient.SqlCommand.InternalExecuteNonQuery(TaskCompletionSource`1 completion, String methodName, Boolean sendToPipe, Int32 timeout, Boolean asyncWrite)
+   at System.Data.SqlClient.SqlCommand.ExecuteNonQuery()
+   at JustInTimeSolutions.Functions.JNTS.QueryExec(String strSQL, String Datasource, NameValueCollection Parameters, String UseDB, String Provider)
+ClientConnectionId:48421518-1c29-473e-8632-9dfd9c48ed80
+Exception4: System.Data.SqlClient.SqlException (0x80131904): Incorrect syntax near '='.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.UI.Page.HandleError(Exception e)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest()
+   at System.Web.UI.Page.ProcessRequest(HttpContext context)
+   at ASP.chkrunctnl_aspx.ProcessRequest(HttpContext context)
+   at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: Patti Hawkins
+Database ID: pfhawkins
+
+
+**** 2/4/2016 9:55:44 AM ****
+Inner Exception Type: System.Web.HttpException
+Inner Exception: A field or property with the name 'Book_No' was not found on the selected data source.
+Inner Source: System.Web
+Inner Stack Trace: 
+   at System.Web.UI.WebControls.BoundField.TryGetSimplePropertyValue(Object dataItem, Object& data)
+   at System.Web.UI.WebControls.BoundField.GetValue(Control controlContainer)
+   at System.Web.UI.WebControls.BoundField.OnDataBindField(Object sender, EventArgs e)
+   at System.Web.UI.Control.DataBind(Boolean raiseOnDataBinding)
+   at System.Web.UI.Control.DataBindChildren()
+   at System.Web.UI.Control.DataBind(Boolean raiseOnDataBinding)
+   at System.Web.UI.WebControls.GridView.CreateRow(Int32 rowIndex, Int32 dataSourceIndex, DataControlRowType rowType, DataControlRowState rowState, Boolean dataBind, Object dataItem, DataControlField[] fields, TableRowCollection rows, PagedDataSource pagedDataSource)
+   at System.Web.UI.WebControls.GridView.CreateChildControls(IEnumerable dataSource, Boolean dataBinding)
+   at System.Web.UI.WebControls.CompositeDataBoundControl.PerformDataBinding(IEnumerable data)
+   at System.Web.UI.WebControls.GridView.PerformDataBinding(IEnumerable data)
+   at System.Web.UI.WebControls.DataBoundControl.OnDataSourceViewSelectCallback(IEnumerable data)
+   at System.Web.UI.WebControls.DataBoundControl.PerformSelect()
+   at RptProcessing.GridView3_SelectedIndexChanged(Object sender, EventArgs e) in D:\WebRoot\FCGApps\WorkRelease\PRD1\RptProcessing.aspx.vb:line 130
+   at System.Web.UI.WebControls.GridView.HandleEvent(EventArgs e, Boolean causesValidation, String validationGroup)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+Exception Type: System.Web.HttpUnhandledException
+Exception: Exception of type 'System.Web.HttpUnhandledException' was thrown.
+Exception3: System.Web.HttpException (0x80004005): A field or property with the name 'Book_No' was not found on the selected data source.
+   at System.Web.UI.WebControls.BoundField.TryGetSimplePropertyValue(Object dataItem, Object& data)
+   at System.Web.UI.WebControls.BoundField.GetValue(Control controlContainer)
+   at System.Web.UI.WebControls.BoundField.OnDataBindField(Object sender, EventArgs e)
+   at System.Web.UI.Control.DataBind(Boolean raiseOnDataBinding)
+   at System.Web.UI.Control.DataBindChildren()
+   at System.Web.UI.Control.DataBind(Boolean raiseOnDataBinding)
+   at System.Web.UI.WebControls.GridView.CreateRow(Int32 rowIndex, Int32 dataSourceIndex, DataControlRowType rowType, DataControlRowState rowState, Boolean dataBind, Object dataItem, DataControlField[] fields, TableRowCollection rows, PagedDataSource pagedDataSource)
+   at System.Web.UI.WebControls.GridView.CreateChildControls(IEnumerable dataSource, Boolean dataBinding)
+   at System.Web.UI.WebControls.CompositeDataBoundControl.PerformDataBinding(IEnumerable data)
+   at System.Web.UI.WebControls.GridView.PerformDataBinding(IEnumerable data)
+   at System.Web.UI.WebControls.DataBoundControl.OnDataSourceViewSelectCallback(IEnumerable data)
+   at System.Web.UI.WebControls.DataBoundControl.PerformSelect()
+   at RptProcessing.GridView3_SelectedIndexChanged(Object sender, EventArgs e) in D:\WebRoot\FCGApps\WorkRelease\PRD1\RptProcessing.aspx.vb:line 130
+   at System.Web.UI.WebControls.GridView.HandleEvent(EventArgs e, Boolean causesValidation, String validationGroup)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+Exception4: System.Web.HttpException (0x80004005): A field or property with the name 'Book_No' was not found on the selected data source.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.UI.Page.HandleError(Exception e)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest()
+   at System.Web.UI.Page.ProcessRequest(HttpContext context)
+   at ASP.rptprocessing_aspx.ProcessRequest(HttpContext context)
+   at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: Claudia Pearl
+Database ID: cpearl
+
+
+**** 3/7/2016 10:42:17 AM ****
+Exception Type: System.Web.HttpException
+Exception: Server cannot modify cookies after HTTP headers have been sent.
+Exception3: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+Exception4: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: 
+Database ID: 
+
+
+**** 3/7/2016 10:42:27 AM ****
+Exception Type: System.Web.HttpException
+Exception: Server cannot modify cookies after HTTP headers have been sent.
+Exception3: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+Exception4: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: 
+Database ID: 
+
+
+**** 3/28/2016 1:04:08 PM ****
+Exception Type: System.Web.HttpException
+Exception: Server cannot modify cookies after HTTP headers have been sent.
+Exception3: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+Exception4: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: 
+Database ID: 
+
+
+**** 3/28/2016 1:04:21 PM ****
+Exception Type: System.Web.HttpException
+Exception: Server cannot modify cookies after HTTP headers have been sent.
+Exception3: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+Exception4: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: 
+Database ID: 
+
+
+**** 3/28/2016 2:07:44 PM ****
+Exception Type: System.Web.HttpException
+Exception: Server cannot modify cookies after HTTP headers have been sent.
+Exception3: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+Exception4: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: 
+Database ID: 
+
+
+**** 3/28/2016 2:07:51 PM ****
+Exception Type: System.Web.HttpException
+Exception: Server cannot modify cookies after HTTP headers have been sent.
+Exception3: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+Exception4: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: 
+Database ID: 
+
+
+**** 4/1/2016 8:05:16 AM ****
+Exception Type: System.Web.HttpException
+Exception: Server cannot modify cookies after HTTP headers have been sent.
+Exception3: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+Exception4: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: 
+Database ID: 
+
+
+**** 4/1/2016 8:05:24 AM ****
+Exception Type: System.Web.HttpException
+Exception: Server cannot modify cookies after HTTP headers have been sent.
+Exception3: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+Exception4: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: 
+Database ID: 
+
+
+**** 4/1/2016 8:55:26 AM ****
+Exception Type: System.Web.HttpException
+Exception: Server cannot modify cookies after HTTP headers have been sent.
+Exception3: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+Exception4: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: 
+Database ID: 
+
+
+**** 4/1/2016 8:55:52 AM ****
+Exception Type: System.Web.HttpException
+Exception: Server cannot modify cookies after HTTP headers have been sent.
+Exception3: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+Exception4: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: 
+Database ID: 
+
+
+**** 4/1/2016 8:55:58 AM ****
+Exception Type: System.Web.HttpException
+Exception: Server cannot modify cookies after HTTP headers have been sent.
+Exception3: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+Exception4: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: 
+Database ID: 
+
+
+**** 4/1/2016 8:56:08 AM ****
+Exception Type: System.Web.HttpException
+Exception: Server cannot modify cookies after HTTP headers have been sent.
+Exception3: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+Exception4: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: 
+Database ID: 
+
+
+**** 4/1/2016 9:29:26 AM ****
+Exception Type: System.Web.HttpException
+Exception: Server cannot modify cookies after HTTP headers have been sent.
+Exception3: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+Exception4: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: 
+Database ID: 
+
+
+**** 4/1/2016 9:29:42 AM ****
+Exception Type: System.Web.HttpException
+Exception: Server cannot modify cookies after HTTP headers have been sent.
+Exception3: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+Exception4: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: 
+Database ID: 
+
+
+**** 4/1/2016 9:31:35 AM ****
+Exception Type: System.Configuration.ConfigurationErrorsException
+Exception: The entry 'db111.dsn' has already been added. (D:\Storage\Web\WorkRelease\PRD1\web.config line 94)
+Exception3: System.Configuration.ConfigurationErrorsException: The entry 'db111.dsn' has already been added. (D:\Storage\Web\WorkRelease\PRD1\web.config line 94)
+   at System.Configuration.BaseConfigurationRecord.EvaluateOne(String[] keys, SectionInput input, Boolean isTrusted, FactoryRecord factoryRecord, SectionRecord sectionRecord, Object parentResult)
+   at System.Configuration.BaseConfigurationRecord.Evaluate(FactoryRecord factoryRecord, SectionRecord sectionRecord, Object parentResult, Boolean getLkg, Boolean getRuntimeObject, Object& result, Object& resultRuntimeObject)
+   at System.Configuration.BaseConfigurationRecord.GetSectionRecursive(String configKey, Boolean getLkg, Boolean checkPermission, Boolean getRuntimeObject, Boolean requestIsHere, Object& result, Object& resultRuntimeObject)
+   at System.Configuration.BaseConfigurationRecord.GetSection(String configKey)
+   at System.Configuration.ConfigurationManager.get_ConnectionStrings()
+   at JustInTimeSolutions.Functions.JNTS.QueryDataTable(String SQL, String DataSourceName, NameValueCollection Parameters, String UseDB, String Provider)
+   at SysDefaults..ctor() in D:\Storage\Web\WorkRelease\PRD1\App_Code\SysDefaults.vb:line 23
+   at MasterPage.Page_Load(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\MasterPage.master.vb:line 42
+   at System.Web.UI.Control.OnLoad(EventArgs e)
+   at System.Web.UI.Control.LoadRecursive()
+   at System.Web.UI.Control.LoadRecursive()
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest()
+   at System.Web.UI.Page.ProcessRequest(HttpContext context)
+   at ASP.inmate_aspx.ProcessRequest(HttpContext context)
+   at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+Exception4: System.Configuration.ConfigurationErrorsException: The entry 'db111.dsn' has already been added. (D:\Storage\Web\WorkRelease\PRD1\web.config line 94)
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Configuration.BaseConfigurationRecord.EvaluateOne(String[] keys, SectionInput input, Boolean isTrusted, FactoryRecord factoryRecord, SectionRecord sectionRecord, Object parentResult)
+   at System.Configuration.BaseConfigurationRecord.Evaluate(FactoryRecord factoryRecord, SectionRecord sectionRecord, Object parentResult, Boolean getLkg, Boolean getRuntimeObject, Object& result, Object& resultRuntimeObject)
+   at System.Configuration.BaseConfigurationRecord.GetSectionRecursive(String configKey, Boolean getLkg, Boolean checkPermission, Boolean getRuntimeObject, Boolean requestIsHere, Object& result, Object& resultRuntimeObject)
+   at System.Configuration.BaseConfigurationRecord.GetSection(String configKey)
+   at System.Configuration.ConfigurationManager.get_ConnectionStrings()
+   at JustInTimeSolutions.Functions.JNTS.QueryDataTable(String SQL, String DataSourceName, NameValueCollection Parameters, String UseDB, String Provider)
+   at SysDefaults..ctor() in D:\Storage\Web\WorkRelease\PRD1\App_Code\SysDefaults.vb:line 23
+   at MasterPage.Page_Load(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\MasterPage.master.vb:line 42
+   at System.Web.UI.Control.OnLoad(EventArgs e)
+   at System.Web.UI.Control.LoadRecursive()
+   at System.Web.UI.Control.LoadRecursive()
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest()
+   at System.Web.UI.Page.ProcessRequest(HttpContext context)
+   at ASP.inmate_aspx.ProcessRequest(HttpContext context)
+   at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: Dan Cree
+Database ID: dcree
+
+
+**** 4/1/2016 9:31:42 AM ****
+Exception Type: System.Web.HttpException
+Exception: Server cannot modify cookies after HTTP headers have been sent.
+Exception3: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+Exception4: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: Dan Cree
+Database ID: dcree
+
+
+**** 4/1/2016 9:31:50 AM ****
+Exception Type: System.Web.HttpException
+Exception: Server cannot modify cookies after HTTP headers have been sent.
+Exception3: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+Exception4: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: 
+Database ID: 
+
+
+**** 4/1/2016 9:32:20 AM ****
+Exception Type: System.Web.HttpException
+Exception: Server cannot modify cookies after HTTP headers have been sent.
+Exception3: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+Exception4: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: 
+Database ID: 
+
+
+**** 4/1/2016 9:32:26 AM ****
+Exception Type: System.Web.HttpException
+Exception: Server cannot modify cookies after HTTP headers have been sent.
+Exception3: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+Exception4: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: 
+Database ID: 
+
+
+**** 4/1/2016 9:34:55 AM ****
+Exception Type: System.Web.HttpException
+Exception: Server cannot modify cookies after HTTP headers have been sent.
+Exception3: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+Exception4: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: 
+Database ID: 
+
+
+**** 4/1/2016 9:35:02 AM ****
+Exception Type: System.Web.HttpException
+Exception: Server cannot modify cookies after HTTP headers have been sent.
+Exception3: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+Exception4: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: 
+Database ID: 
+
+
+**** 4/1/2016 10:00:41 AM ****
+Exception Type: System.Web.HttpException
+Exception: Server cannot modify cookies after HTTP headers have been sent.
+Exception3: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+Exception4: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: 
+Database ID: 
+
+
+**** 4/1/2016 10:00:43 AM ****
+Exception Type: System.Web.HttpException
+Exception: Server cannot modify cookies after HTTP headers have been sent.
+Exception3: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+Exception4: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: 
+Database ID: 
+
+
+**** 4/1/2016 10:00:49 AM ****
+Exception Type: System.Web.HttpException
+Exception: Server cannot modify cookies after HTTP headers have been sent.
+Exception3: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+Exception4: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: 
+Database ID: 
+
+
+**** 4/1/2016 10:01:38 AM ****
+Exception Type: System.Web.HttpException
+Exception: Server cannot modify cookies after HTTP headers have been sent.
+Exception3: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+Exception4: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: 
+Database ID: 
+
+
+**** 4/1/2016 10:08:41 AM ****
+Exception Type: System.Web.HttpException
+Exception: Server cannot modify cookies after HTTP headers have been sent.
+Exception3: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+Exception4: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: Dan Cree
+Database ID: dcree
+
+
+**** 4/1/2016 10:08:58 AM ****
+Exception Type: System.Web.HttpException
+Exception: Server cannot modify cookies after HTTP headers have been sent.
+Exception3: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+Exception4: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: 
+Database ID: 
+
+
+**** 4/1/2016 10:12:05 AM ****
+Exception Type: System.Configuration.ConfigurationErrorsException
+Exception: The entry 'db34.dsn' has already been added. (D:\Storage\Web\WorkRelease\PRD1\web.config line 95)
+Exception3: System.Configuration.ConfigurationErrorsException: The entry 'db34.dsn' has already been added. (D:\Storage\Web\WorkRelease\PRD1\web.config line 95)
+   at System.Configuration.BaseConfigurationRecord.EvaluateOne(String[] keys, SectionInput input, Boolean isTrusted, FactoryRecord factoryRecord, SectionRecord sectionRecord, Object parentResult)
+   at System.Configuration.BaseConfigurationRecord.Evaluate(FactoryRecord factoryRecord, SectionRecord sectionRecord, Object parentResult, Boolean getLkg, Boolean getRuntimeObject, Object& result, Object& resultRuntimeObject)
+   at System.Configuration.BaseConfigurationRecord.GetSectionRecursive(String configKey, Boolean getLkg, Boolean checkPermission, Boolean getRuntimeObject, Boolean requestIsHere, Object& result, Object& resultRuntimeObject)
+   at System.Configuration.BaseConfigurationRecord.GetSection(String configKey)
+   at System.Configuration.ConfigurationManager.get_ConnectionStrings()
+   at JustInTimeSolutions.Functions.JNTS.QueryDataTable(String SQL, String DataSourceName, NameValueCollection Parameters, String UseDB, String Provider)
+   at Default2.Page_Load(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\Default2.aspx.vb:line 33
+   at System.Web.UI.Control.OnLoad(EventArgs e)
+   at System.Web.UI.Control.LoadRecursive()
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest()
+   at System.Web.UI.Page.ProcessRequest(HttpContext context)
+   at ASP.default2_aspx.ProcessRequest(HttpContext context)
+   at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+Exception4: System.Configuration.ConfigurationErrorsException: The entry 'db34.dsn' has already been added. (D:\Storage\Web\WorkRelease\PRD1\web.config line 95)
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Configuration.BaseConfigurationRecord.EvaluateOne(String[] keys, SectionInput input, Boolean isTrusted, FactoryRecord factoryRecord, SectionRecord sectionRecord, Object parentResult)
+   at System.Configuration.BaseConfigurationRecord.Evaluate(FactoryRecord factoryRecord, SectionRecord sectionRecord, Object parentResult, Boolean getLkg, Boolean getRuntimeObject, Object& result, Object& resultRuntimeObject)
+   at System.Configuration.BaseConfigurationRecord.GetSectionRecursive(String configKey, Boolean getLkg, Boolean checkPermission, Boolean getRuntimeObject, Boolean requestIsHere, Object& result, Object& resultRuntimeObject)
+   at System.Configuration.BaseConfigurationRecord.GetSection(String configKey)
+   at System.Configuration.ConfigurationManager.get_ConnectionStrings()
+   at JustInTimeSolutions.Functions.JNTS.QueryDataTable(String SQL, String DataSourceName, NameValueCollection Parameters, String UseDB, String Provider)
+   at Default2.Page_Load(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\Default2.aspx.vb:line 33
+   at System.Web.UI.Control.OnLoad(EventArgs e)
+   at System.Web.UI.Control.LoadRecursive()
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+   at System.Web.UI.Page.ProcessRequest()
+   at System.Web.UI.Page.ProcessRequest(HttpContext context)
+   at ASP.default2_aspx.ProcessRequest(HttpContext context)
+   at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: Dan Cree
+Database ID: dcree
+
+
+**** 4/1/2016 10:12:11 AM ****
+Exception Type: System.Web.HttpException
+Exception: Server cannot modify cookies after HTTP headers have been sent.
+Exception3: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+Exception4: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: Dan Cree
+Database ID: dcree
+
+
+**** 4/1/2016 10:12:16 AM ****
+Exception Type: System.Web.HttpException
+Exception: Server cannot modify cookies after HTTP headers have been sent.
+Exception3: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+Exception4: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: 
+Database ID: 
+
+
+**** 4/1/2016 10:12:41 AM ****
+Exception Type: System.Web.HttpException
+Exception: Server cannot modify cookies after HTTP headers have been sent.
+Exception3: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+Exception4: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: 
+Database ID: 
+
+
+**** 4/1/2016 10:14:49 AM ****
+Inner Exception Type: System.Exception
+Inner Exception: <SQLAccess:GetDataTable> DataAdapter.Fill(DateTable) failed.
+Inner Source: JustInTimeSolutions
+Inner Stack Trace: 
+   at JustInTimeSolutions.Functions.JNTS.QueryDataTable(String SQL, String DataSourceName, NameValueCollection Parameters, String UseDB, String Provider)
+   at RPT_RBHDSK.GetTransactions(String ProcessID, String StartDate, String enddate) in D:\Storage\Web\WorkRelease\PRD1\RPT_RBHDSK.aspx.vb:line 93
+   at RPT_RBHDSK.Button2_Click(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\RPT_RBHDSK.aspx.vb:line 184
+   at System.Web.UI.WebControls.Button.OnClick(EventArgs e)
+   at System.Web.UI.WebControls.Button.RaisePostBackEvent(String eventArgument)
+   at System.Web.UI.Page.ProcessRequestMain(Boolean includeStagesBeforeAsyncPoint, Boolean includeStagesAfterAsyncPoint)
+Exception Type: System.Web.HttpUnhandledException
+Exception: Exception of type 'System.Web.HttpUnhandledException' was thrown.**** 4/1/2016 10:15:08 AM ****
+Exception Type: System.Web.HttpException
+Exception: Server cannot modify cookies after HTTP headers have been sent.
+Exception3: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+Exception4: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: 
+Database ID: 
+
+
+**** 6/2/2016 10:18:56 AM ****
+Exception Type: System.Web.HttpException
+Exception: Server cannot modify cookies after HTTP headers have been sent.
+Exception3: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+Exception4: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: 
+Database ID: 
+
+
+**** 6/2/2016 10:19:06 AM ****
+Exception Type: System.Web.HttpException
+Exception: Server cannot modify cookies after HTTP headers have been sent.
+Exception3: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+Exception4: System.Web.HttpException (0x80004005): Server cannot modify cookies after HTTP headers have been sent.
+   
+Source: WorkRelease
+Stack Trace: 
+   at System.Web.HttpResponse.BeforeCookieCollectionChange()
+   at System.Web.HttpCookieCollection.Add(HttpCookie cookie)
+   at JustInTimeSolutions.Functions.JNTS.CookieSet(String CookieName, String CookieValue, Int32 Nbrdays)
+   at ASP.global_asax.Application_PostRequestHandlerExecute(Object sender, EventArgs e) in D:\Storage\Web\WorkRelease\PRD1\global.asax:line 79
+   at System.Web.HttpApplication.SyncEventExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+User Name: 
+Database ID: 
+
+

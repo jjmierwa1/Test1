@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<preserve resultType="3" virtualPath="/PRD1/UserControls/CkBatchlist.ascx" hash="90b41cf0f" filehash="225fb17dd83ee697" flags="110000" assembly="WorkReleaseDll" type="ASP.usercontrols_ckbatchlist_ascx">
+  <filedeps>
+    <filedep name="/PRD1/UserControls/CkBatchlist.ascx" />
+    <filedep name="/PRD1/UserControls/CkBatchlist.ascx.vb" />
+  </filedeps>
+</preserve>

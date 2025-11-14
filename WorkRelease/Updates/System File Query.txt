@@ -1,0 +1,92 @@
+﻿select 'select * from ' + name as myquery from sys.tables order by name
+
+'Set for home location'
+update sp_Xlat set Value_Longtext = 'C:\inetpub\wwwroot\WorkRelease\xxNotes' where XlatDBID = 127
+
+
+---Check Deposits
+select * from wrk_Receipts --Check gets deposited here from inmate
+select * from wrk_Receipt_WF order by RecptID,RecWfDBID-- Current Status of check deposit R=Received C=Reviewed X=Cancelled D=Deposited P=Transferred to the check run Processing
+select * from vwReceipts_Temp --Current Status
+
+select * from wrk_Process_Schedule --Total Amount of Check Deposit. Reconcilement processid as D from wrk_Receipt_WF
+select * from vwReceipts_Temp2 order by ProcessID--C and D status --Used to get batch detail information
+
+--Start Processing Here.
+
+select * from vw_CKProcess_Temp1_Checks --Total Checks in Processing Table
+select * from vw_CKProcess_Temp1_Expenses --Total Expense in Processing.  Scheduled and Expense Reallocated.
+select * from vw_CKProcess_Temp1_ChkExp --Combine Checks and Expenses into one table.
+select * from vw_CKProcess_Temp1_Calculated --Do the final math for checks and expenses.
+
+
+select * from wrk_RunCtnl --Process ID only one batch can be open for processing. Created and the transactions from inmate are pulled in
+select * from wrk_CKProcess_Temp1 --Transaction to be paid. Processid from wrk_RunCtnl table
+---Deposited Checks will come in when populating this table from receipts.wrk_Receipt_WF will have a "P" and the ProcessID is from wrk_RunCtnl
+select * from ProcessingWF_Ln --Tracks the status of each line in wrk_CKProcess_Temp1.  The ID travels forward from the temp1 table.
+
+select * from wrk_CkProcess_Checks_Trans - --Put the approved transactions to be paid in this table. from wrk_CKProcess_Temp1
+Select * from vwCkProcessing_ProcessingBal Where ProcessDiff = 0  --Used to pull rows that have been cleared to pay.
+select * from wrk_CkProcess_Checks_Ln --Check amount to be printed to vendor. Sum of amounts from wrk_CkProcess_Checks_Trans by vendor
+select * from wrk_CkProcess_Checks_Hdr --Put check range for printing and loop thru wrk_CkProcess_Checks_Ln to put check numbers on vendor cks.
+
+--View Information
+select * from vwPaySchedule_Balances --Schedule amounts and amount paid by account, transcode with vendor names.
+select * from vwCkProcess_Checks_Trans --Approved Transactions.  Use for Inmate statements.
+select * from vwCkFinal_InmateBalance --Total deposits, Expenses,Accruals,SecurityDeposit by Inmate Summary Information
+select * from vwCkFinal_InmateBalance_wNames --With Name information.
+select * from vwInmate_WR order by CkRunDt,LastName,FirstName --Use for Pay Tracking Report and to select people to process.
+select * from vwInmate_WR_Active --Current Active Inmates
+select * from vwInmate_WR_InActive --Current Inactive Inmates
+
+
+
+
+---System Tables
+select * from sp_Menu
+select * from sp_MenuList
+select * from sp_Role
+select * from sp_User
+select * from sp_Xlat --Translate values. System values for views and other system values.
+select * from sp_ZipCode --zip Codes
+select * from wrk_TransCode --Transaction codes
+
+--Inmate Setup Tables
+select * from wrk_xxSearchName --Used to bring name over from Ileads.
+select * from wrk_Account --Vendor Account.  Must be here to get a check. Set up inmate account when coming over from Ileads and before processing.
+
+select * from wrk_Inmate
+select * from wrk_Inmate_Address
+select * from wrk_Inmate_Charges
+select * from wrk_Inmate_Court
+select * from wrk_Inmate_Memo
+select * from wrk_Inmate_PaySched
+select * from wrk_Inmate_Sentence
+select * from wrk_Inmate_WR
+
+--Audit table
+select * from wrk_Audit --Write old and new values for transaction during transaction processing.
+
+--Not Used Delete
+select * from wrk_PayCalendar
+select * from wrk_PaySchedule
+select * from wrk_PayTo
+select * from xx_delete
+select * from wrk_CkProcess_Checks_Proc --Put the last check issued to the transaction.  Could have a cancelled check and Issued check
+select * from ProcessingWF
+
+
+-----Reset transactions for testing process
+delete from wrk_Receipts --Check gets deposited here from inmate
+delete from wrk_Receipt_WF -- Current Status of check deposit R=Received X=Cancelled D=Deposited P=Transferred to the check run Processing
+delete from wrk_Process_Schedule --Total Amount of Check Deposit. Reconcilement processid as D from wrk_Receipt_WF
+
+--Start Processing Here.
+delete from wrk_RunCtnl --Process ID only one batch can be open for processing. Created and the transactions from inmate are pulled in
+delete from wrk_CKProcess_Temp1 --Transaction to be paid. Processid from wrk_RunCtnl table
+---Deposited Checks will come in when populating this table from receipts.wrk_Receipt_WF will have a "P" and the ProcessID is from wrk_RunCtnl
+delete from ProcessingWF_Ln --Tracks the status of each line in wrk_CKProcess_Temp1.  The ID travels forward from the temp1 table.
+
+delete from wrk_CkProcess_Checks_Trans --Put the approved transactions to be paid in this table. from wrk_CKProcess_Temp1
+delete from wrk_CkProcess_Checks_Ln --Check amount to be printed to vendor. Sum of amounts from wrk_CkProcess_Checks_Trans by vendor
+delete from wrk_CkProcess_Checks_Hdr --Put check range for printing and loop thru wrk_CkProcess_Checks_Ln to put check numbers on vendor cks.

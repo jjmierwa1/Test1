@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<preserve resultType="3" virtualPath="/PRD1/MasterPage.master" hash="90b41cf0f" filehash="206aaf96a9497059" flags="110000" assembly="WorkReleaseDll" type="ASP.masterpage_master">
+  <filedeps>
+    <filedep name="/PRD1/MasterPage.master" />
+    <filedep name="/PRD1/MasterPage.master.vb" />
+  </filedeps>
+</preserve>

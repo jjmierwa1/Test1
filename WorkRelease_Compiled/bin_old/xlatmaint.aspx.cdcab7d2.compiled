@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<preserve resultType="3" virtualPath="/PRD1/XlatMaint.aspx" hash="90b41cf0f" filehash="e1382aac8ca7e9fe" flags="110000" assembly="WorkReleaseDll" type="ASP.xlatmaint_aspx">
+  <filedeps>
+    <filedep name="/PRD1/MasterPage.master" />
+    <filedep name="/PRD1/MasterPage.master.vb" />
+    <filedep name="/PRD1/XlatMaint.aspx" />
+    <filedep name="/PRD1/XlatMaint.aspx.vb" />
+  </filedeps>
+</preserve>

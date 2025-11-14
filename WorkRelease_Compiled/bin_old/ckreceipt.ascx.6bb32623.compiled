@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<preserve resultType="3" virtualPath="/PRD1/UserControls/CkReceipt.ascx" hash="90b41cf0f" filehash="54f4c6004a6dcd2d" flags="110000" assembly="WorkReleaseDll" type="ASP.usercontrols_ckreceipt_ascx">
+  <filedeps>
+    <filedep name="/PRD1/UserControls/CkReceipt.ascx" />
+    <filedep name="/PRD1/UserControls/CkReceipt.ascx.vb" />
+  </filedeps>
+</preserve>

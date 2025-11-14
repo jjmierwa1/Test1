@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<preserve resultType="3" virtualPath="/PRD1/xxTest2.aspx" hash="90b41cf0f" filehash="c5e49c04f3473e95" flags="110000" assembly="WorkReleaseDll" type="ASP.xxtest2_aspx">
+  <filedeps>
+    <filedep name="/PRD1/xxTest2.aspx" />
+    <filedep name="/PRD1/xxTest2.aspx.vb" />
+  </filedeps>
+</preserve>

@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<preserve resultType="3" virtualPath="/PRD1/ReviewDeposit.aspx" hash="90b41cf0f" filehash="775ab94e5d454789" flags="110000" assembly="WorkReleaseDll" type="ASP.reviewdeposit_aspx">
+  <filedeps>
+    <filedep name="/PRD1/MasterPage.master" />
+    <filedep name="/PRD1/MasterPage.master.vb" />
+    <filedep name="/PRD1/ReviewDeposit.aspx" />
+    <filedep name="/PRD1/ReviewDeposit.aspx.vb" />
+    <filedep name="/PRD1/UserControls/CkBatchlist.ascx" />
+    <filedep name="/PRD1/UserControls/CkBatchlist.ascx.vb" />
+    <filedep name="/PRD1/UserControls/CkDeposit.ascx" />
+    <filedep name="/PRD1/UserControls/CkDeposit.ascx.vb" />
+  </filedeps>
+</preserve>

@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<preserve resultType="3" virtualPath="/PRD1/TransCodes.aspx" hash="90b41cf0f" filehash="51ae1716e347bdea" flags="110000" assembly="WorkReleaseDll" type="ASP.transcodes_aspx">
+  <filedeps>
+    <filedep name="/PRD1/MasterPage.master" />
+    <filedep name="/PRD1/MasterPage.master.vb" />
+    <filedep name="/PRD1/TransCodes.aspx" />
+    <filedep name="/PRD1/TransCodes.aspx.vb" />
+  </filedeps>
+</preserve>

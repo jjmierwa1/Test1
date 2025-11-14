@@ -1,0 +1,30 @@
+﻿---Check Deposits
+select * from wrk_Receipts --Check gets deposited here from inmate
+select * from wrk_Receipt_WF order by RecptID,RecWfDBID-- Current Status of check deposit R=Received C=Reviewed X=Cancelled D=Deposited P=Transferred to the check run Processing
+delete from wrk_Receipt_WF where EffDate > '2014-08-08'
+select * from vwReceipts_Temp --Current Status
+
+-----------------------------------------------------------------------
+------This query will get the next batch number to be posted in the WRK_PROCESS_SCHEDULE table
+select Value_Integer from sp_xlat where TranslateName = 'SysDefaults' and Description = 'LastProcessID'
+
+----Batch Listing --This row is created for Review Process and Deposits totals.  The totals of each batch are posted to this table.
+ SELECT	*
+ FROM	WRK_PROCESS_SCHEDULE
+ ORDER BY	PROCESSDATE DESC,SCHDID DESC
+
+---Recieved for processing - Step 1 when the inmate turns the check in and gets a receipt.
+insert into wrk_Receipt_WF(InmateID,RecptID,ProcessStatus,ProcessID,EffDate,UpdtBy)
+select InmateID,RecptID,'R' as status,'0' as ProcessID,GETDATE(),'1' from wrk_Receipts where CheckDate = '2014-08-08 00:00:00.000'
+
+---Transactions Reviewed - The transactions are reviewed against what is in the safe.  "C" is cleared the review process
+insert into wrk_Receipt_WF(InmateID,RecptID,ProcessStatus,ProcessID,EffDate,UpdtBy)
+select InmateID,RecptID,'C' as status,'1056' as ProcessID,GETDATE(),'1' from wrk_Receipts where CheckDate = '2014-08-08 00:00:00.000'
+
+---Deposit Transactions - The check deposit is created based on reviewed checks. "D" is deposited checks
+insert into wrk_Receipt_WF(InmateID,RecptID,ProcessStatus,ProcessID,EffDate,UpdtBy)
+select InmateID,RecptID,'D' as status,'1057' as ProcessID,GETDATE(),'1' from wrk_Receipts where CheckDate = '2014-08-08 00:00:00.000'
+
+---Deposit Transactions - The check deposit is created based on reviewed checks. "P" is posted to processing table 
+insert into wrk_Receipt_WF(InmateID,RecptID,ProcessStatus,ProcessID,EffDate,UpdtBy)
+select InmateID,RecptID,'P' as status,'1057' as ProcessID,GETDATE(),'1' from wrk_Receipts where CheckDate = '2014-08-08 00:00:00.000'
